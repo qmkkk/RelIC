@@ -1,0 +1,12 @@
+group,config,kind,runs,solved,sat,unsat,par2_s
+author,ABC-PDR,config,8,7,4,3,900.2877229858423
+author,Sym,config,8,7,4,3,900.1977791684913
+author,AoN,config,8,8,4,4,58.96130766579881
+author,Maximal,config,8,7,4,3,900.5205933374818
+author,Maximum,config,8,8,4,4,20.697519580135122
+author,Sym+AoN,config,8,8,4,4,47.55917950696312
+author,Sym+Maximal,config,8,7,4,3,900.3126726980554
+author,Sym+Maximum,config,8,8,4,4,1.2089670215500519
+ours,SymLift_Full,config,8,8,4,4,0.7399126033997163
+author,Virtual best (author),virtual_best,8,8,4,4,1.0691277398727834
+ours,Virtual best (ours),virtual_best,8,8,4,4,0.7399126033997163

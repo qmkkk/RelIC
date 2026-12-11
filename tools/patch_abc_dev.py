@@ -8,17 +8,15 @@ import os
 import shutil
 from pathlib import Path
 
-SOURCES = Path(__file__).resolve().parents[1] / "sources"
-
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--exp", type=Path,
-    default=os.getenv("SYMLIFT_ABC_EXP") or os.getenv("ABC_EXP_DIR") or SOURCES / "abc_exp",
+    default=os.getenv("SYMLIFT_ABC_EXP", os.getenv("ABC_EXP_DIR", "/home/k/work/FormalSecIC3_build/abc_exp")),
     help="frozen ABC source tree (default override: SYMLIFT_ABC_EXP)",
 )
 parser.add_argument(
     "--dev", type=Path,
-    default=os.getenv("SYMLIFT_ABC_DEV") or os.getenv("ABC_DEV_DIR") or SOURCES / "abc_dev",
+    default=os.getenv("SYMLIFT_ABC_DEV", os.getenv("ABC_DEV_DIR", "/home/k/work/FormalSecIC3_build/abc_dev")),
     help="development ABC source tree (default override: SYMLIFT_ABC_DEV)",
 )
 args = parser.parse_args()
@@ -54,9 +52,9 @@ def replace_once(path: Path, old: str, new: str):
 # -------------------------------------------------------------------------
 replace_once(
     DEV / "src/proof/pdr/pdr.h",
-    """  int fIncrPred;                        // Silence all predicate variables and release them incrementally\x20\x20\x20\x20\x20\x20\x20\x20
+    """  int fIncrPred;                        // Silence all predicate variables and release them incrementally        
   char *pInvFileName;                   // invariable file name""",
-    """  int fIncrPred;                        // Silence all predicate variables and release them incrementally\x20\x20\x20\x20\x20\x20\x20\x20
+    """  int fIncrPred;                        // Silence all predicate variables and release them incrementally        
   int fOrbitInd;                        // SymLift M1 (-O): Orbit-strengthened relative induction
   int fWitnessLift;                     // SymLift M2 (-W): Multi-relational witness-pruned & core-minimized predicate lifting
   int fCtlLift;                         // SymLift M3 (-K): Co-inductive CTL-guided recursive predicate lifting

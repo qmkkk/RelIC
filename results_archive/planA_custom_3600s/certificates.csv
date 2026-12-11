@@ -1,0 +1,73 @@
+run_id,benchmark,config,seed,repeat,status,certificate,reference_sha256,details
+ct_gf_round_miter/ABC-PDR/default-1,ct_gf_round_miter,ABC-PDR,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/AoN/default-1,ct_gf_round_miter,AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Maximal/default-1,ct_gf_round_miter,Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Maximum/default-1,ct_gf_round_miter,Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Sym+AoN/default-1,ct_gf_round_miter,Sym+AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Sym+Maximal/default-1,ct_gf_round_miter,Sym+Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Sym+Maximum/default-1,ct_gf_round_miter,Sym+Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/Sym/default-1,ct_gf_round_miter,Sym,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_gf_round_miter/SymLift_Full/default-1,ct_gf_round_miter,SymLift_Full,,1,UNSAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,"{'valid': True, 'n_lat': 179, 'n_po': 1, 'raw_cubes': 130, 'closed_cubes': 910, 'raw_output': 'ld;  write_aiger ""/tmp/secic3-cert-pqx3_4tz/tmp5iqq1s9b/check.aig""; &read ""/tmp/secic3-cert-pqx3_4tz/tmp5iqq1s9b/check.aig""; read ""/tmp/secic3-cert-pqx3_4tz/tmp5iqq1s9b/closed.pla""; inv_put; inv_check;""\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.07 sec'}"
+ct_mac_pipe_miter/ABC-PDR/default-1,ct_mac_pipe_miter,ABC-PDR,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/AoN/default-1,ct_mac_pipe_miter,AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Maximal/default-1,ct_mac_pipe_miter,Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Maximum/default-1,ct_mac_pipe_miter,Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Sym+AoN/default-1,ct_mac_pipe_miter,Sym+AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Sym+Maximal/default-1,ct_mac_pipe_miter,Sym+Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Sym+Maximum/default-1,ct_mac_pipe_miter,Sym+Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/Sym/default-1,ct_mac_pipe_miter,Sym,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_mac_pipe_miter/SymLift_Full/default-1,ct_mac_pipe_miter,SymLift_Full,,1,UNSAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,"{'valid': True, 'n_lat': 288, 'n_po': 1, 'raw_cubes': 65, 'closed_cubes': 1214, 'raw_output': 'ld;  write_aiger ""/tmp/secic3-cert-l0pu0mqj/tmpt39za1q9/check.aig""; &read ""/tmp/secic3-cert-l0pu0mqj/tmpt39za1q9/check.aig""; read ""/tmp/secic3-cert-l0pu0mqj/tmpt39za1q9/closed.pla""; inv_put; inv_check;""\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.09 sec'}"
+ct_sqrt_iter_miter/ABC-PDR/default-1,ct_sqrt_iter_miter,ABC-PDR,,1,TIMEOUT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/AoN/default-1,ct_sqrt_iter_miter,AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Maximal/default-1,ct_sqrt_iter_miter,Maximal,,1,TIMEOUT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Maximum/default-1,ct_sqrt_iter_miter,Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Sym+AoN/default-1,ct_sqrt_iter_miter,Sym+AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Sym+Maximal/default-1,ct_sqrt_iter_miter,Sym+Maximal,,1,TIMEOUT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Sym+Maximum/default-1,ct_sqrt_iter_miter,Sym+Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/Sym/default-1,ct_sqrt_iter_miter,Sym,,1,TIMEOUT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+ct_sqrt_iter_miter/SymLift_Full/default-1,ct_sqrt_iter_miter,SymLift_Full,,1,UNSAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,"{'valid': True, 'n_lat': 230, 'n_po': 1, 'raw_cubes': 52, 'closed_cubes': 947, 'raw_output': 'ld;  write_aiger ""/tmp/secic3-cert-1ibde9ec/tmpd587k0ve/check.aig""; &read ""/tmp/secic3-cert-1ibde9ec/tmpd587k0ve/check.aig""; read ""/tmp/secic3-cert-1ibde9ec/tmpd587k0ve/closed.pla""; inv_put; inv_check;""\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.33 sec'}"
+dualrail_spad_miter/ABC-PDR/default-1,dualrail_spad_miter,ABC-PDR,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/AoN/default-1,dualrail_spad_miter,AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Maximal/default-1,dualrail_spad_miter,Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Maximum/default-1,dualrail_spad_miter,Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Sym+AoN/default-1,dualrail_spad_miter,Sym+AoN,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Sym+Maximal/default-1,dualrail_spad_miter,Sym+Maximal,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Sym+Maximum/default-1,dualrail_spad_miter,Sym+Maximum,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/Sym/default-1,dualrail_spad_miter,Sym,,1,UNSAT,SKIP,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,
+dualrail_spad_miter/SymLift_Full/default-1,dualrail_spad_miter,SymLift_Full,,1,UNSAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,"{'valid': True, 'n_lat': 163, 'n_po': 1, 'raw_cubes': 4, 'closed_cubes': 466, 'raw_output': 'ld;  write_aiger ""/tmp/secic3-cert-hcturcv0/tmpx13m2fr2/check.aig""; &read ""/tmp/secic3-cert-hcturcv0/tmpx13m2fr2/check.aig""; read ""/tmp/secic3-cert-hcturcv0/tmpx13m2fr2/closed.pla""; inv_put; inv_check;""\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.02 sec'}"
+leaky_gcd_miter/ABC-PDR/default-1,leaky_gcd_miter,ABC-PDR,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/AoN/default-1,leaky_gcd_miter,AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Maximal/default-1,leaky_gcd_miter,Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Maximum/default-1,leaky_gcd_miter,Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Sym+AoN/default-1,leaky_gcd_miter,Sym+AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Sym+Maximal/default-1,leaky_gcd_miter,Sym+Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Sym+Maximum/default-1,leaky_gcd_miter,Sym+Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/Sym/default-1,leaky_gcd_miter,Sym,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_gcd_miter/SymLift_Full/default-1,leaky_gcd_miter,SymLift_Full,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/ABC-PDR/default-1,leaky_mac_miter,ABC-PDR,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/AoN/default-1,leaky_mac_miter,AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Maximal/default-1,leaky_mac_miter,Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Maximum/default-1,leaky_mac_miter,Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Sym+AoN/default-1,leaky_mac_miter,Sym+AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Sym+Maximal/default-1,leaky_mac_miter,Sym+Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Sym+Maximum/default-1,leaky_mac_miter,Sym+Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/Sym/default-1,leaky_mac_miter,Sym,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_mac_miter/SymLift_Full/default-1,leaky_mac_miter,SymLift_Full,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 3
+leaky_spad_miter/ABC-PDR/default-1,leaky_spad_miter,ABC-PDR,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/AoN/default-1,leaky_spad_miter,AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Maximal/default-1,leaky_spad_miter,Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Maximum/default-1,leaky_spad_miter,Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Sym+AoN/default-1,leaky_spad_miter,Sym+AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Sym+Maximal/default-1,leaky_spad_miter,Sym+Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Sym+Maximum/default-1,leaky_spad_miter,Sym+Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/Sym/default-1,leaky_spad_miter,Sym,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_spad_miter/SymLift_Full/default-1,leaky_spad_miter,SymLift_Full,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 2
+leaky_sqrt_miter/ABC-PDR/default-1,leaky_sqrt_miter,ABC-PDR,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/AoN/default-1,leaky_sqrt_miter,AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Maximal/default-1,leaky_sqrt_miter,Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Maximum/default-1,leaky_sqrt_miter,Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Sym+AoN/default-1,leaky_sqrt_miter,Sym+AoN,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Sym+Maximal/default-1,leaky_sqrt_miter,Sym+Maximal,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Sym+Maximum/default-1,leaky_sqrt_miter,Sym+Maximum,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/Sym/default-1,leaky_sqrt_miter,Sym,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1
+leaky_sqrt_miter/SymLift_Full/default-1,leaky_sqrt_miter,SymLift_Full,,1,SAT,PASS,e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585,Output 0 asserted at frame 1

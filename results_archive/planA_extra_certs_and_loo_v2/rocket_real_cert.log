@@ -1,0 +1,26 @@
+[2026-12-11T23:23:18+08:00] Running REAL verify_invariant.py on rocket_clean/SymLift_Full (results/planA_author_large_3600s/runs/rocket_clean/SymLift_Full/default-1/attempt-es2slswi/invariant.pla), cap 900s...
+{'valid': True, 'n_lat': 9701, 'n_po': 1, 'raw_cubes': 112, 'closed_cubes': 36894, 'raw_output': 'ABC command line "read "aig_cache/rocket_clean/rel_aug.aig"; fold;  write_aiger "/tmp/tmplle600ht/check.aig"; &read "/tmp/tmplle600ht/check.aig"; read "/tmp/tmplle600ht/closed.pla"; inv_put; inv_check;"\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.84 sec'}
+	Command being timed: "timeout 900 python3 tools/verify_invariant.py --aig aig_cache/rocket_clean/rel_aug.aig --pla results/planA_author_large_3600s/runs/rocket_clean/SymLift_Full/default-1/attempt-es2slswi/invariant.pla --rel aig_cache/rocket_clean/rel_aug.relation --sym --sem --abc tools/ref_abc"
+	User time (seconds): 242.19
+	System time (seconds): 1.20
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:03.41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 746060
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 442254
+	Voluntary context switches: 13
+	Involuntary context switches: 42
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 715136
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+REAL_ROCKET_CERT=PASS

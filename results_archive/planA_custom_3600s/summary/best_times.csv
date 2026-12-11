@@ -1,0 +1,89 @@
+benchmark,group,config,kind,solved_runs,best_wall_s,winning_config,status,seed,repeat
+ct_mac_pipe_miter,author,ABC-PDR,config,1,1.0078294929116964,ABC-PDR,UNSAT,,1
+ct_sqrt_iter_miter,author,ABC-PDR,config,0,,,,,
+dualrail_spad_miter,author,ABC-PDR,config,1,0.16549585666507483,ABC-PDR,UNSAT,,1
+ct_gf_round_miter,author,ABC-PDR,config,1,0.6653830464929342,ABC-PDR,UNSAT,,1
+leaky_mac_miter,author,ABC-PDR,config,1,0.11505644302815199,ABC-PDR,SAT,,1
+leaky_sqrt_miter,author,ABC-PDR,config,1,0.11565188877284527,ABC-PDR,SAT,,1
+leaky_spad_miter,author,ABC-PDR,config,1,0.11561574134975672,ABC-PDR,SAT,,1
+leaky_gcd_miter,author,ABC-PDR,config,1,0.11675141751766205,ABC-PDR,SAT,,1
+ct_mac_pipe_miter,author,Sym,config,1,0.540821548551321,Sym,UNSAT,,1
+ct_sqrt_iter_miter,author,Sym,config,0,,,,,
+dualrail_spad_miter,author,Sym,config,1,0.11516066361218691,Sym,UNSAT,,1
+ct_gf_round_miter,author,Sym,config,1,0.5085769239813089,Sym,UNSAT,,1
+leaky_mac_miter,author,Sym,config,1,0.1171645512804389,Sym,SAT,,1
+leaky_sqrt_miter,author,Sym,config,1,0.11697100475430489,Sym,SAT,,1
+leaky_spad_miter,author,Sym,config,1,0.06789203453809023,Sym,SAT,,1
+leaky_gcd_miter,author,Sym,config,1,0.11564662121236324,Sym,SAT,,1
+ct_mac_pipe_miter,author,AoN,config,1,2.0420280480757356,AoN,UNSAT,,1
+ct_sqrt_iter_miter,author,AoN,config,1,468.0061066932976,AoN,UNSAT,,1
+dualrail_spad_miter,author,AoN,config,1,0.21521553583443165,AoN,UNSAT,,1
+ct_gf_round_miter,author,AoN,config,1,0.7157550463452935,AoN,UNSAT,,1
+leaky_mac_miter,author,AoN,config,1,0.415351384319365,AoN,SAT,,1
+leaky_sqrt_miter,author,AoN,config,1,0.11606755759567022,AoN,SAT,,1
+leaky_spad_miter,author,AoN,config,1,0.11550447531044483,AoN,SAT,,1
+leaky_gcd_miter,author,AoN,config,1,0.06443258561193943,AoN,SAT,,1
+ct_mac_pipe_miter,author,Maximal,config,1,2.572390037588775,Maximal,UNSAT,,1
+ct_sqrt_iter_miter,author,Maximal,config,0,,,,,
+dualrail_spad_miter,author,Maximal,config,1,0.21540053933858871,Maximal,UNSAT,,1
+ct_gf_round_miter,author,Maximal,config,1,0.715794705785811,Maximal,UNSAT,,1
+leaky_mac_miter,author,Maximal,config,1,0.3652213281020522,Maximal,SAT,,1
+leaky_sqrt_miter,author,Maximal,config,1,0.11537852231413126,Maximal,SAT,,1
+leaky_spad_miter,author,Maximal,config,1,0.11534394603222609,Maximal,SAT,,1
+leaky_gcd_miter,author,Maximal,config,1,0.06521762069314718,Maximal,SAT,,1
+ct_mac_pipe_miter,author,Maximum,config,1,2.6230483036488295,Maximum,UNSAT,,1
+ct_sqrt_iter_miter,author,Maximum,config,1,161.46454094909132,Maximum,UNSAT,,1
+dualrail_spad_miter,author,Maximum,config,1,0.21647712215781212,Maximum,UNSAT,,1
+ct_gf_round_miter,author,Maximum,config,1,0.5656246189028025,Maximum,UNSAT,,1
+leaky_mac_miter,author,Maximum,config,1,0.41537935845553875,Maximum,SAT,,1
+leaky_sqrt_miter,author,Maximum,config,1,0.11521677859127522,Maximum,SAT,,1
+leaky_spad_miter,author,Maximum,config,1,0.11494670994579792,Maximum,SAT,,1
+leaky_gcd_miter,author,Maximum,config,1,0.06492280028760433,Maximum,SAT,,1
+ct_mac_pipe_miter,author,Sym+AoN,config,1,1.4706495301797986,Sym+AoN,UNSAT,,1
+ct_sqrt_iter_miter,author,Sym+AoN,config,1,377.6572663336992,Sym+AoN,UNSAT,,1
+dualrail_spad_miter,author,Sym+AoN,config,1,0.16616125032305717,Sym+AoN,UNSAT,,1
+ct_gf_round_miter,author,Sym+AoN,config,1,0.4152411939576268,Sym+AoN,UNSAT,,1
+leaky_mac_miter,author,Sym+AoN,config,1,0.4153898824006319,Sym+AoN,SAT,,1
+leaky_sqrt_miter,author,Sym+AoN,config,1,0.1158855827525258,Sym+AoN,SAT,,1
+leaky_spad_miter,author,Sym+AoN,config,1,0.11668016947805882,Sym+AoN,SAT,,1
+leaky_gcd_miter,author,Sym+AoN,config,1,0.11616211291402578,Sym+AoN,SAT,,1
+ct_mac_pipe_miter,author,Sym+Maximal,config,1,1.2580185709521174,Sym+Maximal,UNSAT,,1
+ct_sqrt_iter_miter,author,Sym+Maximal,config,0,,,,,
+dualrail_spad_miter,author,Sym+Maximal,config,1,0.11499281227588654,Sym+Maximal,UNSAT,,1
+ct_gf_round_miter,author,Sym+Maximal,config,1,0.41563526075333357,Sym+Maximal,UNSAT,,1
+leaky_mac_miter,author,Sym+Maximal,config,1,0.3652017945423722,Sym+Maximal,SAT,,1
+leaky_sqrt_miter,author,Sym+Maximal,config,1,0.1151563748717308,Sym+Maximal,SAT,,1
+leaky_spad_miter,author,Sym+Maximal,config,1,0.11511661112308502,Sym+Maximal,SAT,,1
+leaky_gcd_miter,author,Sym+Maximal,config,1,0.11726015992462635,Sym+Maximal,SAT,,1
+ct_mac_pipe_miter,author,Sym+Maximum,config,1,1.25754826515913,Sym+Maximum,UNSAT,,1
+ct_sqrt_iter_miter,author,Sym+Maximum,config,1,7.169220901094377,Sym+Maximum,UNSAT,,1
+dualrail_spad_miter,author,Sym+Maximum,config,1,0.1667973306030035,Sym+Maximum,UNSAT,,1
+ct_gf_round_miter,author,Sym+Maximum,config,1,0.3654492190107703,Sym+Maximum,UNSAT,,1
+leaky_mac_miter,author,Sym+Maximum,config,1,0.41576785407960415,Sym+Maximum,SAT,,1
+leaky_sqrt_miter,author,Sym+Maximum,config,1,0.11706131137907505,Sym+Maximum,SAT,,1
+leaky_spad_miter,author,Sym+Maximum,config,1,0.115033108741045,Sym+Maximum,SAT,,1
+leaky_gcd_miter,author,Sym+Maximum,config,1,0.06485818233340979,Sym+Maximum,SAT,,1
+ct_mac_pipe_miter,ours,SymLift_Full,config,1,0.5105905020609498,SymLift_Full,UNSAT,,1
+ct_sqrt_iter_miter,ours,SymLift_Full,config,1,4.567471162416041,SymLift_Full,UNSAT,,1
+dualrail_spad_miter,ours,SymLift_Full,config,1,0.11529420129954815,SymLift_Full,UNSAT,,1
+ct_gf_round_miter,ours,SymLift_Full,config,1,0.3650713721290231,SymLift_Full,UNSAT,,1
+leaky_mac_miter,ours,SymLift_Full,config,1,0.11620480567216873,SymLift_Full,SAT,,1
+leaky_sqrt_miter,ours,SymLift_Full,config,1,0.11582752037793398,SymLift_Full,SAT,,1
+leaky_spad_miter,ours,SymLift_Full,config,1,0.06448964308947325,SymLift_Full,SAT,,1
+leaky_gcd_miter,ours,SymLift_Full,config,1,0.06435162015259266,SymLift_Full,SAT,,1
+ct_mac_pipe_miter,author,Virtual best (author),virtual_best,1,0.540821548551321,Sym,UNSAT,,1
+ct_sqrt_iter_miter,author,Virtual best (author),virtual_best,1,7.169220901094377,Sym+Maximum,UNSAT,,1
+dualrail_spad_miter,author,Virtual best (author),virtual_best,1,0.11499281227588654,Sym+Maximal,UNSAT,,1
+ct_gf_round_miter,author,Virtual best (author),virtual_best,1,0.3654492190107703,Sym+Maximum,UNSAT,,1
+leaky_mac_miter,author,Virtual best (author),virtual_best,1,0.11505644302815199,ABC-PDR,SAT,,1
+leaky_sqrt_miter,author,Virtual best (author),virtual_best,1,0.1151563748717308,Sym+Maximal,SAT,,1
+leaky_spad_miter,author,Virtual best (author),virtual_best,1,0.06789203453809023,Sym,SAT,,1
+leaky_gcd_miter,author,Virtual best (author),virtual_best,1,0.06443258561193943,AoN,SAT,,1
+ct_mac_pipe_miter,ours,Virtual best (ours),virtual_best,1,0.5105905020609498,SymLift_Full,UNSAT,,1
+ct_sqrt_iter_miter,ours,Virtual best (ours),virtual_best,1,4.567471162416041,SymLift_Full,UNSAT,,1
+dualrail_spad_miter,ours,Virtual best (ours),virtual_best,1,0.11529420129954815,SymLift_Full,UNSAT,,1
+ct_gf_round_miter,ours,Virtual best (ours),virtual_best,1,0.3650713721290231,SymLift_Full,UNSAT,,1
+leaky_mac_miter,ours,Virtual best (ours),virtual_best,1,0.11620480567216873,SymLift_Full,SAT,,1
+leaky_sqrt_miter,ours,Virtual best (ours),virtual_best,1,0.11582752037793398,SymLift_Full,SAT,,1
+leaky_spad_miter,ours,Virtual best (ours),virtual_best,1,0.06448964308947325,SymLift_Full,SAT,,1
+leaky_gcd_miter,ours,Virtual best (ours),virtual_best,1,0.06435162015259266,SymLift_Full,SAT,,1

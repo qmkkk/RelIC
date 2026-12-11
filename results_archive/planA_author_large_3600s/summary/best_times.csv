@@ -1,0 +1,49 @@
+benchmark,group,config,kind,solved_runs,best_wall_s,winning_config,status,seed,repeat
+sodor5_miter_clean,author,ABC-PDR,config,1,12.123823162168264,ABC-PDR,UNSAT,,1
+SE_leakymul_miter,author,ABC-PDR,config,0,,,,,
+rocket_clean,author,ABC-PDR,config,1,8.369724885560572,ABC-PDR,UNSAT,,1
+sodor5_miter_clean,author,Sym,config,1,6.670791088603437,Sym,UNSAT,,1
+SE_leakymul_miter,author,Sym,config,1,1011.0434570731595,Sym,UNSAT,,1
+rocket_clean,author,Sym,config,1,4.769199583679438,Sym,UNSAT,,1
+sodor5_miter_clean,author,AoN,config,1,2.518983233720064,AoN,UNSAT,,1
+SE_leakymul_miter,author,AoN,config,1,3.867445830255747,AoN,UNSAT,,1
+rocket_clean,author,AoN,config,1,8.01290284935385,AoN,UNSAT,,1
+sodor5_miter_clean,author,Maximal,config,1,2.034195792861283,Maximal,UNSAT,,1
+SE_leakymul_miter,author,Maximal,config,1,3.8185703651979566,Maximal,UNSAT,,1
+rocket_clean,author,Maximal,config,1,6.368465014733374,Maximal,UNSAT,,1
+sodor5_miter_clean,author,Maximum,config,1,2.0662515042349696,Maximum,UNSAT,,1
+SE_leakymul_miter,author,Maximum,config,1,3.917155091650784,Maximum,UNSAT,,1
+rocket_clean,author,Maximum,config,1,6.0368296187371016,Maximum,UNSAT,,1
+sodor5_miter_clean,author,Sym+AoN,config,1,1.0018808348104358,Sym+AoN,UNSAT,,1
+SE_leakymul_miter,author,Sym+AoN,config,1,3.534654289484024,Sym+AoN,UNSAT,,1
+rocket_clean,author,Sym+AoN,config,1,3.717374810948968,Sym+AoN,UNSAT,,1
+sodor5_miter_clean,author,Sym+Maximal,config,1,0.8151289084926248,Sym+Maximal,UNSAT,,1
+SE_leakymul_miter,author,Sym+Maximal,config,1,3.616920399479568,Sym+Maximal,UNSAT,,1
+rocket_clean,author,Sym+Maximal,config,1,3.8670126628130674,Sym+Maximal,UNSAT,,1
+sodor5_miter_clean,author,Sym+Maximum,config,1,1.0015889257192612,Sym+Maximum,UNSAT,,1
+SE_leakymul_miter,author,Sym+Maximum,config,1,3.503402378410101,Sym+Maximum,UNSAT,,1
+rocket_clean,author,Sym+Maximum,config,1,3.784860910847783,Sym+Maximum,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_Sym,config,1,11.759064562618732,SymLift_Sym,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_Sym,config,1,3.466507012024522,SymLift_Sym,UNSAT,,1
+rocket_clean,ours,SymLift_Sym,config,1,10.370805226266384,SymLift_Sym,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_OSRI,config,1,38.02372682467103,SymLift_OSRI,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_OSRI,config,1,4.167696359567344,SymLift_OSRI,UNSAT,,1
+rocket_clean,ours,SymLift_OSRI,config,1,9.369990712031722,SymLift_OSRI,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_CP,config,1,21.727361847646534,SymLift_CP,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_CP,config,1,4.167376932688057,SymLift_CP,UNSAT,,1
+rocket_clean,ours,SymLift_CP,config,1,4.785606119781733,SymLift_CP,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_CTL,config,1,10.17167891934514,SymLift_CTL,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_CTL,config,1,3.617064584977925,SymLift_CTL,UNSAT,,1
+rocket_clean,ours,SymLift_CTL,config,1,4.367885326035321,SymLift_CTL,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_ACCC,config,1,8.56983801163733,SymLift_ACCC,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_ACCC,config,1,3.6173360319808125,SymLift_ACCC,UNSAT,,1
+rocket_clean,ours,SymLift_ACCC,config,1,4.003599646501243,SymLift_ACCC,UNSAT,,1
+sodor5_miter_clean,ours,SymLift_Full,config,1,8.670206953771412,SymLift_Full,UNSAT,,1
+SE_leakymul_miter,ours,SymLift_Full,config,1,3.617012608796358,SymLift_Full,UNSAT,,1
+rocket_clean,ours,SymLift_Full,config,1,4.006923615001142,SymLift_Full,UNSAT,,1
+sodor5_miter_clean,author,Virtual best (author),virtual_best,1,0.8151289084926248,Sym+Maximal,UNSAT,,1
+SE_leakymul_miter,author,Virtual best (author),virtual_best,1,3.503402378410101,Sym+Maximum,UNSAT,,1
+rocket_clean,author,Virtual best (author),virtual_best,1,3.717374810948968,Sym+AoN,UNSAT,,1
+sodor5_miter_clean,ours,Virtual best (ours),virtual_best,1,8.56983801163733,SymLift_ACCC,UNSAT,,1
+SE_leakymul_miter,ours,Virtual best (ours),virtual_best,1,3.466507012024522,SymLift_Sym,UNSAT,,1
+rocket_clean,ours,Virtual best (ours),virtual_best,1,4.003599646501243,SymLift_ACCC,UNSAT,,1

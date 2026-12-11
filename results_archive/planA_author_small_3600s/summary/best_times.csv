@@ -1,0 +1,113 @@
+benchmark,group,config,kind,solved_runs,best_wall_s,winning_config,status,seed,repeat
+multiplier_miter,author,ABC-PDR,config,1,17.331338153220713,ABC-PDR,UNSAT,,1
+rsa_modexp_miter,author,ABC-PDR,config,1,1.9683036571368575,ABC-PDR,UNSAT,,1
+gcd_miter,author,ABC-PDR,config,1,130.07190326508135,ABC-PDR,UNSAT,,1
+single_adder_ws_miter,author,ABC-PDR,config,0,,,,,
+single_multiplier_ws_miter,author,ABC-PDR,config,0,,,,,
+single_divider_ws_miter,author,ABC-PDR,config,0,,,,,
+cache_miter,author,ABC-PDR,config,1,2799.5666850609705,ABC-PDR,UNSAT,,1
+multiplier_miter,author,Sym,config,1,6.430362133309245,Sym,UNSAT,,1
+rsa_modexp_miter,author,Sym,config,1,0.753513197414577,Sym,UNSAT,,1
+gcd_miter,author,Sym,config,1,131.8255472611636,Sym,UNSAT,,1
+single_adder_ws_miter,author,Sym,config,0,,,,,
+single_multiplier_ws_miter,author,Sym,config,0,,,,,
+single_divider_ws_miter,author,Sym,config,0,,,,,
+cache_miter,author,Sym,config,1,724.1221552556381,Sym,UNSAT,,1
+multiplier_miter,author,AoN,config,1,0.22629241738468409,AoN,UNSAT,,1
+rsa_modexp_miter,author,AoN,config,1,1.87262546364218,AoN,UNSAT,,1
+gcd_miter,author,AoN,config,1,25.265850163064897,AoN,UNSAT,,1
+single_adder_ws_miter,author,AoN,config,1,528.8210463225842,AoN,UNSAT,,1
+single_multiplier_ws_miter,author,AoN,config,0,,,,,
+single_divider_ws_miter,author,AoN,config,0,,,,,
+cache_miter,author,AoN,config,1,1487.3252482032403,AoN,UNSAT,,1
+multiplier_miter,author,Maximal,config,1,0.22793663665652275,Maximal,UNSAT,,1
+rsa_modexp_miter,author,Maximal,config,1,2.0152700068429112,Maximal,UNSAT,,1
+gcd_miter,author,Maximal,config,1,64.45447027124465,Maximal,UNSAT,,1
+single_adder_ws_miter,author,Maximal,config,0,,,,,
+single_multiplier_ws_miter,author,Maximal,config,0,,,,,
+single_divider_ws_miter,author,Maximal,config,0,,,,,
+cache_miter,author,Maximal,config,0,,,,,
+multiplier_miter,author,Maximum,config,1,0.22680076491087675,Maximum,UNSAT,,1
+rsa_modexp_miter,author,Maximum,config,1,2.066279422491789,Maximum,UNSAT,,1
+gcd_miter,author,Maximum,config,1,191.77986322902143,Maximum,UNSAT,,1
+single_adder_ws_miter,author,Maximum,config,1,208.53018785454333,Maximum,UNSAT,,1
+single_multiplier_ws_miter,author,Maximum,config,0,,,,,
+single_divider_ws_miter,author,Maximum,config,0,,,,,
+cache_miter,author,Maximum,config,1,2491.8856659624726,Maximum,UNSAT,,1
+multiplier_miter,author,Sym+AoN,config,1,0.226750947535038,Sym+AoN,UNSAT,,1
+rsa_modexp_miter,author,Sym+AoN,config,1,1.4660104988142848,Sym+AoN,UNSAT,,1
+gcd_miter,author,Sym+AoN,config,1,61.46371368225664,Sym+AoN,UNSAT,,1
+single_adder_ws_miter,author,Sym+AoN,config,1,151.58391995169222,Sym+AoN,UNSAT,,1
+single_multiplier_ws_miter,author,Sym+AoN,config,0,,,,,
+single_divider_ws_miter,author,Sym+AoN,config,0,,,,,
+cache_miter,author,Sym+AoN,config,1,2343.3275468600914,Sym+AoN,UNSAT,,1
+multiplier_miter,author,Sym+Maximal,config,1,0.2244214154779911,Sym+Maximal,UNSAT,,1
+rsa_modexp_miter,author,Sym+Maximal,config,1,1.4674229752272367,Sym+Maximal,UNSAT,,1
+gcd_miter,author,Sym+Maximal,config,1,242.1608710307628,Sym+Maximal,UNSAT,,1
+single_adder_ws_miter,author,Sym+Maximal,config,1,209.03287982847542,Sym+Maximal,UNSAT,,1
+single_multiplier_ws_miter,author,Sym+Maximal,config,0,,,,,
+single_divider_ws_miter,author,Sym+Maximal,config,0,,,,,
+cache_miter,author,Sym+Maximal,config,1,315.64399224705994,Sym+Maximal,UNSAT,,1
+multiplier_miter,author,Sym+Maximum,config,1,0.22646585572510958,Sym+Maximum,UNSAT,,1
+rsa_modexp_miter,author,Sym+Maximum,config,1,1.5021257381886244,Sym+Maximum,UNSAT,,1
+gcd_miter,author,Sym+Maximum,config,1,100.23356900271028,Sym+Maximum,UNSAT,,1
+single_adder_ws_miter,author,Sym+Maximum,config,0,,,,,
+single_multiplier_ws_miter,author,Sym+Maximum,config,0,,,,,
+single_divider_ws_miter,author,Sym+Maximum,config,0,,,,,
+cache_miter,author,Sym+Maximum,config,1,470.20725452993065,Sym+Maximum,UNSAT,,1
+multiplier_miter,ours,SymLift_Sym,config,1,9.127950296737254,SymLift_Sym,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_Sym,config,1,0.7517230324447155,SymLift_Sym,UNSAT,,1
+gcd_miter,ours,SymLift_Sym,config,1,246.29849398415536,SymLift_Sym,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_Sym,config,0,,,,,
+single_multiplier_ws_miter,ours,SymLift_Sym,config,0,,,,,
+single_divider_ws_miter,ours,SymLift_Sym,config,0,,,,,
+cache_miter,ours,SymLift_Sym,config,1,532.9415189400315,SymLift_Sym,UNSAT,,1
+multiplier_miter,ours,SymLift_OSRI,config,1,8.76369537319988,SymLift_OSRI,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_OSRI,config,1,0.9658391727134585,SymLift_OSRI,UNSAT,,1
+gcd_miter,ours,SymLift_OSRI,config,1,56.993753337301314,SymLift_OSRI,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_OSRI,config,0,,,,,
+single_multiplier_ws_miter,ours,SymLift_OSRI,config,0,,,,,
+single_divider_ws_miter,ours,SymLift_OSRI,config,0,,,,,
+cache_miter,ours,SymLift_OSRI,config,1,341.87797768972814,SymLift_OSRI,UNSAT,,1
+multiplier_miter,ours,SymLift_CP,config,1,0.25269193574786186,SymLift_CP,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_CP,config,1,0.8655882524326444,SymLift_CP,UNSAT,,1
+gcd_miter,ours,SymLift_CP,config,1,12.510683194734156,SymLift_CP,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_CP,config,1,234.40649935323745,SymLift_CP,UNSAT,,1
+single_multiplier_ws_miter,ours,SymLift_CP,config,0,,,,,
+single_divider_ws_miter,ours,SymLift_CP,config,0,,,,,
+cache_miter,ours,SymLift_CP,config,1,69.95860663894564,SymLift_CP,UNSAT,,1
+multiplier_miter,ours,SymLift_CTL,config,1,0.2524547856301069,SymLift_CTL,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_CTL,config,1,1.115009649656713,SymLift_CTL,UNSAT,,1
+gcd_miter,ours,SymLift_CTL,config,1,5.117099163122475,SymLift_CTL,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_CTL,config,1,11.12498426437378,SymLift_CTL,UNSAT,,1
+single_multiplier_ws_miter,ours,SymLift_CTL,config,0,,,,,
+single_divider_ws_miter,ours,SymLift_CTL,config,0,,,,,
+cache_miter,ours,SymLift_CTL,config,1,73.57378058787435,SymLift_CTL,UNSAT,,1
+multiplier_miter,ours,SymLift_ACCC,config,1,0.22119874693453312,SymLift_ACCC,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_ACCC,config,1,1.1156066749244928,SymLift_ACCC,UNSAT,,1
+gcd_miter,ours,SymLift_ACCC,config,1,44.80462915636599,SymLift_ACCC,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_ACCC,config,1,14.221594173461199,SymLift_ACCC,UNSAT,,1
+single_multiplier_ws_miter,ours,SymLift_ACCC,config,1,4.7554846573621035,SymLift_ACCC,UNSAT,,1
+single_divider_ws_miter,ours,SymLift_ACCC,config,0,,,,,
+cache_miter,ours,SymLift_ACCC,config,1,45.64061239827424,SymLift_ACCC,UNSAT,,1
+multiplier_miter,ours,SymLift_Full,config,1,0.22053603176027536,SymLift_Full,UNSAT,,1
+rsa_modexp_miter,ours,SymLift_Full,config,1,1.1657612109556794,SymLift_Full,UNSAT,,1
+gcd_miter,ours,SymLift_Full,config,1,4.966770192608237,SymLift_Full,UNSAT,,1
+single_adder_ws_miter,ours,SymLift_Full,config,1,5.668212150223553,SymLift_Full,UNSAT,,1
+single_multiplier_ws_miter,ours,SymLift_Full,config,1,5.668610127642751,SymLift_Full,UNSAT,,1
+single_divider_ws_miter,ours,SymLift_Full,config,1,5.86816921364516,SymLift_Full,UNSAT,,1
+cache_miter,ours,SymLift_Full,config,1,1.1658429522067308,SymLift_Full,UNSAT,,1
+multiplier_miter,author,Virtual best (author),virtual_best,1,0.2244214154779911,Sym+Maximal,UNSAT,,1
+rsa_modexp_miter,author,Virtual best (author),virtual_best,1,0.753513197414577,Sym,UNSAT,,1
+gcd_miter,author,Virtual best (author),virtual_best,1,25.265850163064897,AoN,UNSAT,,1
+single_adder_ws_miter,author,Virtual best (author),virtual_best,1,151.58391995169222,Sym+AoN,UNSAT,,1
+single_multiplier_ws_miter,author,Virtual best (author),virtual_best,0,,,,,
+single_divider_ws_miter,author,Virtual best (author),virtual_best,0,,,,,
+cache_miter,author,Virtual best (author),virtual_best,1,315.64399224705994,Sym+Maximal,UNSAT,,1
+multiplier_miter,ours,Virtual best (ours),virtual_best,1,0.22053603176027536,SymLift_Full,UNSAT,,1
+rsa_modexp_miter,ours,Virtual best (ours),virtual_best,1,0.7517230324447155,SymLift_Sym,UNSAT,,1
+gcd_miter,ours,Virtual best (ours),virtual_best,1,4.966770192608237,SymLift_Full,UNSAT,,1
+single_adder_ws_miter,ours,Virtual best (ours),virtual_best,1,5.668212150223553,SymLift_Full,UNSAT,,1
+single_multiplier_ws_miter,ours,Virtual best (ours),virtual_best,1,4.7554846573621035,SymLift_ACCC,UNSAT,,1
+single_divider_ws_miter,ours,Virtual best (ours),virtual_best,1,5.86816921364516,SymLift_Full,UNSAT,,1
+cache_miter,ours,Virtual best (ours),virtual_best,1,1.1658429522067308,SymLift_Full,UNSAT,,1

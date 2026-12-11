@@ -1,0 +1,23 @@
+YOSYS_TAG=v0.52
+YOSYS_COMMIT=fee39a3284c90249e1d9684cf6944ffbbcbb8f90
+REF_ABC_COMMIT=fbaae01487b05982739a5636df30687f41a10a2d
+ABC_EXP_COMMIT=be511b87643ea8dae5d1db6c4b0f6e436bad3156
+SECIC3_COMMIT=00d269e0cc0fbcbe00dd172af24ffac259ad3af1
+RIC3_COMMIT=49a72b6bddd3fce56c355a0de5d93a5218995f35
+HAVE_RIC3=0
+Yosys 0.52 (git sha1 fee39a328, g++ 11.4.0-1ubuntu1~22.04.3 -fPIC -O3)
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Python 3.12.3
+Z3 version 4.8.12 - 64 bit
+Linux autodl-container-nqn4gltvka-713fb083 5.4.0-153-generic #170-Ubuntu SMP Fri Jun 16 13:43:31 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+f280d603b470e39f3dae844350d88a6deb750590b23d030b36500884dbc22f54  tools/yosys/bin/yosys
+bdb174cd866598ed4e486f49683992ae6f6cca6c0c1853a2d94f338d5d184f84  tools/yosys/bin/yosys-abc
+e211c9027a2e121583730e3ff2de800a649a0f73bb582acb81fca653f1eb9585  tools/ref_abc
+66a9ccc284dcaa4a3832e4b93630ee93e938acd20ea2f0ddcb730fa2caa2f993  tools/abc_exp
+02a167c26e23b4d2a1a7629d19587e22c5783c29a87ac41259a3dcc7e3d236cd  tools/abc_dev
+7c33ac3cd8f1862792e2720a207184c6a34a57680619bb747ffc86e752cbf571  tools/augment_aig_rel.py
+9886e7812dccba5e3875ad5fe1dd0af9c0608f3180a1b4f6e160fcb8f41cf793  tools/certify_compositional.py
+c805d2dc1cf4bd57742462f3ee0c7e77a306d012984d69486120e0612b5b82d2  tools/certify_fpmul_w520_btor.py
+6fc8589747caf1ba5597afa43b3bf694a1a123bfc83d700ee243da53cb20e6e9  tools/discover_signed_rel.py
+7930945f34c9d13818598cfeb06523b0d9690854668eed3fc3221c5b1c9b753c  tools/patch_abc_dev.py
+d24e541e25d05ca8ddcd093c29f68fd1c0eef7f742a9d465aaca1210b66ccbff  tools/verify_invariant.py

@@ -39,7 +39,7 @@ def sample_valid_traces(aig, sticky, n_traces=64, n_cycles=64, seed=42):
     """Use Z3 CLI on ONLY the tiny combinational cone of viol_lit to sample valid PI assignments,
     then run 64-way bit-parallel simulation of original.aig!"""
     import subprocess, shutil
-    z3_bin = shutil.which("z3") or "z3"
+    z3_bin = shutil.which("z3") or "/home/k/tools/oss-cad-suite-20261112/oss-cad-suite/bin/z3"
     rng = random.Random(seed)
     I, L = aig["I"], aig["L"]
     ands = aig["ands"]

@@ -1,0 +1,17 @@
+group,config,kind,runs,solved,sat,unsat,par2_s
+author,ABC-PDR,config,3,2,0,2,2406.831182682576
+author,Sym,config,3,3,0,3,340.8278159151475
+author,AoN,config,3,3,0,3,4.799777304443221
+author,Maximal,config,3,3,0,3,4.0737437242642045
+author,Maximum,config,3,3,0,3,4.006745404874285
+author,Sym+AoN,config,3,3,0,3,2.7513033117478094
+author,Sym+Maximal,config,3,3,0,3,2.7663539902617535
+author,Sym+Maximum,config,3,3,0,3,2.7632840716590485
+ours,SymLift_Sym,config,3,3,0,3,8.532125600303212
+ours,SymLift_OSRI,config,3,3,0,3,17.187137965423364
+ours,SymLift_CP,config,3,3,0,3,10.226781633372108
+ours,SymLift_CTL,config,3,3,0,3,6.052209610119462
+ours,SymLift_ACCC,config,3,3,0,3,5.396924563373129
+ours,SymLift_Full,config,3,3,0,3,5.431381059189637
+author,Virtual best (author),virtual_best,3,3,0,3,2.6786353659505644
+ours,Virtual best (ours),virtual_best,3,3,0,3,5.346648223387699

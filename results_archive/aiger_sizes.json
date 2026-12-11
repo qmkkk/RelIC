@@ -1,0 +1,646 @@
+{
+  "server_pkg/aig_cache/.workspace/yosys_output/backup/invariant.aig": {
+    "M": 14,
+    "I": 5,
+    "L": 0,
+    "O": 1,
+    "A": 9
+  },
+  "server_pkg/aig_cache/.workspace/yosys_output/backup/multiplier_sc.aig": {
+    "M": 136,
+    "I": 5,
+    "L": 18,
+    "O": 0,
+    "A": 113
+  },
+  "server_pkg/aig_cache/.workspace/yosys_output/backup/noninterference.aig": {
+    "M": 26,
+    "I": 5,
+    "L": 5,
+    "O": 0,
+    "A": 16
+  },
+  "server_pkg/aig_cache/.workspace/yosys_output/self_composition_multiplier.aig": {
+    "M": 383,
+    "I": 14,
+    "L": 40,
+    "O": 0,
+    "A": 329
+  },
+  "server_pkg/aig_cache/.workspace/yosys_output/self_composition_multiplier_shortcut.aig": {
+    "M": 375,
+    "I": 14,
+    "L": 40,
+    "O": 0,
+    "A": 321
+  },
+  "server_pkg/aig_cache/SE_leakymul_miter/original.aig": {
+    "M": 1204995,
+    "I": 524,
+    "L": 3195,
+    "O": 0,
+    "A": 1201276
+  },
+  "server_pkg/aig_cache/SE_leakymul_miter/rel_aug.aig": {
+    "M": 1216157,
+    "I": 524,
+    "L": 3550,
+    "O": 0,
+    "A": 1212083
+  },
+  "server_pkg/aig_cache/SE_leakymul_miter/shortcut.aig": {
+    "M": 1211539,
+    "I": 524,
+    "L": 3351,
+    "O": 0,
+    "A": 1207664
+  },
+  "server_pkg/aig_cache/cache_miter/original.aig": {
+    "M": 6640,
+    "I": 220,
+    "L": 719,
+    "O": 0,
+    "A": 5701
+  },
+  "server_pkg/aig_cache/cache_miter/rel_aug.aig": {
+    "M": 8812,
+    "I": 220,
+    "L": 804,
+    "O": 0,
+    "A": 7788
+  },
+  "server_pkg/aig_cache/cache_miter/shortcut.aig": {
+    "M": 8123,
+    "I": 220,
+    "L": 742,
+    "O": 0,
+    "A": 7161
+  },
+  "server_pkg/aig_cache/ct_gf_round_miter/original.aig": {
+    "M": 3160,
+    "I": 100,
+    "L": 157,
+    "O": 0,
+    "A": 2903
+  },
+  "server_pkg/aig_cache/ct_gf_round_miter/rel_aug.aig": {
+    "M": 3704,
+    "I": 100,
+    "L": 179,
+    "O": 0,
+    "A": 3425
+  },
+  "server_pkg/aig_cache/ct_gf_round_miter/shortcut.aig": {
+    "M": 3478,
+    "I": 100,
+    "L": 163,
+    "O": 0,
+    "A": 3215
+  },
+  "server_pkg/aig_cache/ct_mac_pipe_miter/original.aig": {
+    "M": 7571,
+    "I": 51,
+    "L": 263,
+    "O": 0,
+    "A": 7257
+  },
+  "server_pkg/aig_cache/ct_mac_pipe_miter/rel_aug.aig": {
+    "M": 8489,
+    "I": 51,
+    "L": 288,
+    "O": 0,
+    "A": 8150
+  },
+  "server_pkg/aig_cache/ct_mac_pipe_miter/shortcut.aig": {
+    "M": 8101,
+    "I": 51,
+    "L": 269,
+    "O": 0,
+    "A": 7781
+  },
+  "server_pkg/aig_cache/ct_sqrt_iter_miter/original.aig": {
+    "M": 4860,
+    "I": 68,
+    "L": 205,
+    "O": 0,
+    "A": 4587
+  },
+  "server_pkg/aig_cache/ct_sqrt_iter_miter/rel_aug.aig": {
+    "M": 5575,
+    "I": 68,
+    "L": 230,
+    "O": 0,
+    "A": 5277
+  },
+  "server_pkg/aig_cache/ct_sqrt_iter_miter/shortcut.aig": {
+    "M": 5273,
+    "I": 68,
+    "L": 210,
+    "O": 0,
+    "A": 4995
+  },
+  "server_pkg/aig_cache/dualrail_spad_miter/original.aig": {
+    "M": 1319,
+    "I": 43,
+    "L": 146,
+    "O": 0,
+    "A": 1130
+  },
+  "server_pkg/aig_cache/dualrail_spad_miter/rel_aug.aig": {
+    "M": 1752,
+    "I": 43,
+    "L": 163,
+    "O": 0,
+    "A": 1546
+  },
+  "server_pkg/aig_cache/dualrail_spad_miter/shortcut.aig": {
+    "M": 1611,
+    "I": 43,
+    "L": 150,
+    "O": 0,
+    "A": 1418
+  },
+  "server_pkg/aig_cache/gcd_miter/original.aig": {
+    "M": 909,
+    "I": 27,
+    "L": 39,
+    "O": 0,
+    "A": 843
+  },
+  "server_pkg/aig_cache/gcd_miter/rel_aug.aig": {
+    "M": 1043,
+    "I": 27,
+    "L": 52,
+    "O": 0,
+    "A": 964
+  },
+  "server_pkg/aig_cache/gcd_miter/shortcut.aig": {
+    "M": 988,
+    "I": 27,
+    "L": 42,
+    "O": 0,
+    "A": 919
+  },
+  "server_pkg/aig_cache/leaky_gcd_miter/original.aig": {
+    "M": 737,
+    "I": 27,
+    "L": 54,
+    "O": 0,
+    "A": 656
+  },
+  "server_pkg/aig_cache/leaky_gcd_miter/rel_aug.aig": {
+    "M": 927,
+    "I": 27,
+    "L": 71,
+    "O": 0,
+    "A": 829
+  },
+  "server_pkg/aig_cache/leaky_gcd_miter/shortcut.aig": {
+    "M": 845,
+    "I": 27,
+    "L": 58,
+    "O": 0,
+    "A": 760
+  },
+  "server_pkg/aig_cache/leaky_mac_miter/original.aig": {
+    "M": 7991,
+    "I": 51,
+    "L": 263,
+    "O": 0,
+    "A": 7677
+  },
+  "server_pkg/aig_cache/leaky_mac_miter/rel_aug.aig": {
+    "M": 8909,
+    "I": 51,
+    "L": 288,
+    "O": 0,
+    "A": 8570
+  },
+  "server_pkg/aig_cache/leaky_mac_miter/shortcut.aig": {
+    "M": 8521,
+    "I": 51,
+    "L": 269,
+    "O": 0,
+    "A": 8201
+  },
+  "server_pkg/aig_cache/leaky_spad_miter/original.aig": {
+    "M": 1223,
+    "I": 43,
+    "L": 146,
+    "O": 0,
+    "A": 1034
+  },
+  "server_pkg/aig_cache/leaky_spad_miter/rel_aug.aig": {
+    "M": 1656,
+    "I": 43,
+    "L": 163,
+    "O": 0,
+    "A": 1450
+  },
+  "server_pkg/aig_cache/leaky_spad_miter/shortcut.aig": {
+    "M": 1515,
+    "I": 43,
+    "L": 150,
+    "O": 0,
+    "A": 1322
+  },
+  "server_pkg/aig_cache/leaky_sqrt_miter/original.aig": {
+    "M": 5906,
+    "I": 68,
+    "L": 207,
+    "O": 0,
+    "A": 5631
+  },
+  "server_pkg/aig_cache/leaky_sqrt_miter/rel_aug.aig": {
+    "M": 6625,
+    "I": 68,
+    "L": 229,
+    "O": 0,
+    "A": 6328
+  },
+  "server_pkg/aig_cache/leaky_sqrt_miter/shortcut.aig": {
+    "M": 6324,
+    "I": 68,
+    "L": 213,
+    "O": 0,
+    "A": 6043
+  },
+  "server_pkg/aig_cache/multiplier_miter/original.aig": {
+    "M": 8652,
+    "I": 194,
+    "L": 531,
+    "O": 0,
+    "A": 7927
+  },
+  "server_pkg/aig_cache/multiplier_miter/rel_aug.aig": {
+    "M": 10502,
+    "I": 194,
+    "L": 554,
+    "O": 0,
+    "A": 9754
+  },
+  "server_pkg/aig_cache/multiplier_miter/shortcut.aig": {
+    "M": 9718,
+    "I": 194,
+    "L": 537,
+    "O": 0,
+    "A": 8987
+  },
+  "server_pkg/aig_cache/rocket_clean/original.aig": {
+    "M": 140355,
+    "I": 521,
+    "L": 9072,
+    "O": 0,
+    "A": 130762
+  },
+  "server_pkg/aig_cache/rocket_clean/rel_aug.aig": {
+    "M": 171741,
+    "I": 521,
+    "L": 9701,
+    "O": 0,
+    "A": 161519
+  },
+  "server_pkg/aig_cache/rocket_clean/shortcut.aig": {
+    "M": 158732,
+    "I": 521,
+    "L": 9301,
+    "O": 0,
+    "A": 148910
+  },
+  "server_pkg/aig_cache/rsa_modexp_miter/original.aig": {
+    "M": 1692,
+    "I": 258,
+    "L": 133,
+    "O": 0,
+    "A": 1301
+  },
+  "server_pkg/aig_cache/rsa_modexp_miter/rel_aug.aig": {
+    "M": 2155,
+    "I": 258,
+    "L": 142,
+    "O": 0,
+    "A": 1755
+  },
+  "server_pkg/aig_cache/rsa_modexp_miter/shortcut.aig": {
+    "M": 1958,
+    "I": 258,
+    "L": 135,
+    "O": 0,
+    "A": 1565
+  },
+  "server_pkg/aig_cache/single_adder_ws_miter/original.aig": {
+    "M": 9412,
+    "I": 197,
+    "L": 489,
+    "O": 0,
+    "A": 8726
+  },
+  "server_pkg/aig_cache/single_adder_ws_miter/rel_aug.aig": {
+    "M": 11097,
+    "I": 197,
+    "L": 542,
+    "O": 0,
+    "A": 10358
+  },
+  "server_pkg/aig_cache/single_adder_ws_miter/shortcut.aig": {
+    "M": 10278,
+    "I": 197,
+    "L": 507,
+    "O": 0,
+    "A": 9574
+  },
+  "server_pkg/aig_cache/single_divider_ws_miter/original.aig": {
+    "M": 10618,
+    "I": 197,
+    "L": 837,
+    "O": 0,
+    "A": 9584
+  },
+  "server_pkg/aig_cache/single_divider_ws_miter/rel_aug.aig": {
+    "M": 13527,
+    "I": 197,
+    "L": 904,
+    "O": 0,
+    "A": 12426
+  },
+  "server_pkg/aig_cache/single_divider_ws_miter/shortcut.aig": {
+    "M": 12186,
+    "I": 197,
+    "L": 861,
+    "O": 0,
+    "A": 11128
+  },
+  "server_pkg/aig_cache/single_multiplier_ws_miter/original.aig": {
+    "M": 18893,
+    "I": 197,
+    "L": 513,
+    "O": 0,
+    "A": 18183
+  },
+  "server_pkg/aig_cache/single_multiplier_ws_miter/rel_aug.aig": {
+    "M": 20668,
+    "I": 197,
+    "L": 564,
+    "O": 0,
+    "A": 19907
+  },
+  "server_pkg/aig_cache/single_multiplier_ws_miter/shortcut.aig": {
+    "M": 19807,
+    "I": 197,
+    "L": 531,
+    "O": 0,
+    "A": 19079
+  },
+  "server_pkg/aig_cache/sodor5_miter_clean/original.aig": {
+    "M": 55254,
+    "I": 132,
+    "L": 4004,
+    "O": 0,
+    "A": 51118
+  },
+  "server_pkg/aig_cache/sodor5_miter_clean/rel_aug.aig": {
+    "M": 69166,
+    "I": 132,
+    "L": 4329,
+    "O": 0,
+    "A": 64705
+  },
+  "server_pkg/aig_cache/sodor5_miter_clean/shortcut.aig": {
+    "M": 63347,
+    "I": 132,
+    "L": 4109,
+    "O": 0,
+    "A": 59106
+  },
+  "server_pkg/sources/SecIC3/yosys_output/backup/invariant.aig": {
+    "M": 14,
+    "I": 5,
+    "L": 0,
+    "O": 1,
+    "A": 9
+  },
+  "server_pkg/sources/SecIC3/yosys_output/backup/multiplier_sc.aig": {
+    "M": 136,
+    "I": 5,
+    "L": 18,
+    "O": 0,
+    "A": 113
+  },
+  "server_pkg/sources/SecIC3/yosys_output/backup/noninterference.aig": {
+    "M": 26,
+    "I": 5,
+    "L": 5,
+    "O": 0,
+    "A": 16
+  },
+  "server_pkg/sources/SecIC3/yosys_output/self_composition_multiplier.aig": {
+    "M": 383,
+    "I": 14,
+    "L": 40,
+    "O": 0,
+    "A": 329
+  },
+  "server_pkg/sources/SecIC3/yosys_output/self_composition_multiplier_shortcut.aig": {
+    "M": 375,
+    "I": 14,
+    "L": 40,
+    "O": 0,
+    "A": 321
+  },
+  "server_pkg/sources/abc_dev/i10.aig": {
+    "M": 2932,
+    "I": 257,
+    "L": 0,
+    "O": 224,
+    "A": 2675
+  },
+  "server_pkg/sources/abc_exp/i10.aig": {
+    "M": 2932,
+    "I": 257,
+    "L": 0,
+    "O": 224,
+    "A": 2675
+  },
+  "server_pkg/sources/rIC3_exp/deps/abc-rs/abc/i10.aig": {
+    "M": 2932,
+    "I": 257,
+    "L": 0,
+    "O": 224,
+    "A": 2675
+  },
+  "server_pkg/sources/rIC3_exp/deps/aig-rs/aiger/examples/smv/mult2.aig": {
+    "M": 15,
+    "I": 2,
+    "L": 2,
+    "O": 0,
+    "A": 11
+  },
+  "server_pkg/sources/rIC3_exp/deps/aig-rs/aiger/examples/smv/s2cfair.aig": {
+    "M": 86,
+    "I": 8,
+    "L": 14,
+    "O": 0,
+    "A": 64
+  },
+  "server_pkg/sources/rIC3_exp/deps/aig-rs/aiger/examples/smv/s2cunfair.aig": {
+    "M": 84,
+    "I": 8,
+    "L": 14,
+    "O": 0,
+    "A": 62
+  },
+  "server_pkg/sources/rIC3_exp/examples/counter/counter_l0.aig": {
+    "M": 74,
+    "I": 3,
+    "L": 14,
+    "O": 0,
+    "A": 57
+  },
+  "server_pkg/sources/rIC3_exp/examples/counter/counter_l1.aig": {
+    "M": 75,
+    "I": 3,
+    "L": 14,
+    "O": 0,
+    "A": 58
+  },
+  "server_pkg/sources/rIC3_exp/examples/counter/counter_s0.aig": {
+    "M": 67,
+    "I": 2,
+    "L": 12,
+    "O": 0,
+    "A": 53
+  },
+  "server_pkg/sources/rIC3_exp/examples/fifo/fifo.aig": {
+    "M": 95,
+    "I": 12,
+    "L": 9,
+    "O": 0,
+    "A": 74
+  },
+  "server_pkg/sources/ref_abc/i10.aig": {
+    "M": 2932,
+    "I": 257,
+    "L": 0,
+    "O": 224,
+    "A": 2675
+  },
+  "server_pkg/sources/yosys/abc/i10.aig": {
+    "M": 2932,
+    "I": 257,
+    "L": 0,
+    "O": 224,
+    "A": 2675
+  },
+  "server_pkg/sources/yosys/tests/aiger/and_.aig": {
+    "M": 3,
+    "I": 2,
+    "L": 0,
+    "O": 1,
+    "A": 1
+  },
+  "server_pkg/sources/yosys/tests/aiger/and_to_bad_out.aig": {
+    "M": 3,
+    "I": 2,
+    "L": 0,
+    "O": 0,
+    "A": 1
+  },
+  "server_pkg/sources/yosys/tests/aiger/buffer.aig": {
+    "M": 1,
+    "I": 1,
+    "L": 0,
+    "O": 1,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/cnt1.aig": {
+    "M": 1,
+    "I": 0,
+    "L": 1,
+    "O": 0,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/cnt1e.aig": {
+    "M": 5,
+    "I": 1,
+    "L": 1,
+    "O": 0,
+    "A": 3
+  },
+  "server_pkg/sources/yosys/tests/aiger/empty.aig": {
+    "M": 0,
+    "I": 0,
+    "L": 0,
+    "O": 0,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/false.aig": {
+    "M": 0,
+    "I": 0,
+    "L": 0,
+    "O": 1,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/halfadder.aig": {
+    "M": 5,
+    "I": 2,
+    "L": 0,
+    "O": 2,
+    "A": 3
+  },
+  "server_pkg/sources/yosys/tests/aiger/inverter.aig": {
+    "M": 1,
+    "I": 1,
+    "L": 0,
+    "O": 1,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/notcnt1.aig": {
+    "M": 1,
+    "I": 0,
+    "L": 1,
+    "O": 0,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/notcnt1e.aig": {
+    "M": 5,
+    "I": 1,
+    "L": 1,
+    "O": 0,
+    "A": 3
+  },
+  "server_pkg/sources/yosys/tests/aiger/or_.aig": {
+    "M": 3,
+    "I": 2,
+    "L": 0,
+    "O": 1,
+    "A": 1
+  },
+  "server_pkg/sources/yosys/tests/aiger/symbols.aig": {
+    "M": 2,
+    "I": 1,
+    "L": 1,
+    "O": 1,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/toggle-re.aig": {
+    "M": 7,
+    "I": 2,
+    "L": 1,
+    "O": 2,
+    "A": 4
+  },
+  "server_pkg/sources/yosys/tests/aiger/toggle.aig": {
+    "M": 1,
+    "I": 0,
+    "L": 1,
+    "O": 2,
+    "A": 0
+  },
+  "server_pkg/sources/yosys/tests/aiger/true.aig": {
+    "M": 0,
+    "I": 0,
+    "L": 0,
+    "O": 1,
+    "A": 0
+  }
+}

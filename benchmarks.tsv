@@ -1,0 +1,10 @@
+multiplier_miter	Standard build. Measure peak RSS in the stage time logs.
+rsa_modexp_miter	Standard build. Allow extra time for synthesis.
+gcd_miter	Small smoke-test candidate.
+single_adder_ws_miter	Small smoke-test candidate.
+single_multiplier_ws_miter	Standard build. Measure peak RSS in the stage time logs.
+single_divider_ws_miter	Standard build. Allow extra time for synthesis.
+cache_miter	Standard build. Measure peak RSS in the stage time logs.
+sodor5_miter_clean	CPU netlist. Watch synthesis and augmentation peak RSS.
+SE_leakymul_miter	High RAM. Budget an otherwise idle 64 GiB host initially and move to 128–256 GiB if needed. No local WSL synthesis.
+rocket_clean	High RAM. Budget an otherwise idle 128 GiB host initially and move to 256 GiB if needed. No local WSL synthesis.

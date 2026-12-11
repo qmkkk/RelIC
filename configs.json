@@ -1,0 +1,18 @@
+{
+  "configs": [
+    {"name": "ABC-PDR", "group": "author", "author_id": "abc_orig", "input": "original", "flags": []},
+    {"name": "Sym", "group": "author", "author_id": "sc", "input": "original", "flags": ["-s"]},
+    {"name": "AoN", "group": "author", "author_id": "ept", "input": "shortcut", "flags": ["-l"]},
+    {"name": "Maximal", "group": "author", "author_id": "epi", "input": "shortcut", "flags": ["-l", "-b"]},
+    {"name": "Maximum", "group": "author", "author_id": "epx", "input": "shortcut", "flags": ["-l", "-X"]},
+    {"name": "Sym+AoN", "group": "author", "author_id": "sc_ept", "input": "shortcut", "flags": ["-s", "-l"]},
+    {"name": "Sym+Maximal", "group": "author", "author_id": "sc_epi", "input": "shortcut", "flags": ["-s", "-l", "-b"]},
+    {"name": "Sym+Maximum", "group": "author", "author_id": "sc_epx", "input": "shortcut", "flags": ["-s", "-l", "-X"]},
+    {"name": "SymLift_Sym", "group": "ours", "input": "rel_aug", "flags": ["-s"]},
+    {"name": "SymLift_OSRI", "group": "ours", "input": "rel_aug", "flags": ["-s", "-O"]},
+    {"name": "SymLift_CP", "group": "ours", "input": "rel_aug", "flags": ["-s", "-O", "-W"]},
+    {"name": "SymLift_CTL", "group": "ours", "input": "rel_aug", "flags": ["-s", "-O", "-W", "-K"]},
+    {"name": "SymLift_ACCC", "group": "ours", "input": "rel_aug", "flags": ["-s", "-O", "-W", "-K", "-A"]},
+    {"name": "SymLift_Full", "group": "ours", "input": "rel_aug", "flags": ["-s", "-O", "-W", "-K", "-A", "-U"]}
+  ]
+}

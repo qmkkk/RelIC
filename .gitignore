@@ -1,0 +1,11 @@
+/sources/
+/tools/yosys/
+/tools/ref_abc
+/tools/abc_exp
+/tools/abc_dev
+/aig_cache/
+/results/
+/build-info.txt
+/.build-info.new
+__pycache__/
+*.py[cod]

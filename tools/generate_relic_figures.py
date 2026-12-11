@@ -832,8 +832,9 @@ def scaling_axes(fig, runs, sizes):
     x, y, w = .054, .418, .326
     a = wide_panel(fig, x, y, w, .384)
     m = wide_panel(fig, x, .165, w, .162)
-    legend(fig, .849, [key(ABC, GRAY, "--", "o"), key("SecIC3 VBS", INDIGO, "-", "s"),
-                       key("RelIC", TEAL, "-", "*", lw=2.4)], x=.215, size=8.15)
+    legend(fig, .849, [bar_key(ABC, GRAY), bar_key("SecIC3 VBS", INDIGO),
+                       bar_key("RelIC", TEAL), Patch(fc=ROSE, ec=CORAL, hatch="////", label="Timeout")],
+           x=.217, size=7.85)
     fig.text(x, .910, "(a) Circuit scale · runtime and peak RSS", weight="bold",
              fontsize=10.7, color=HEADER)
     peak = {n: {mode: runs[n, mode].rss_kib / 1024 for mode in (ABC, RELIC)} for n in AUTHOR}
@@ -862,19 +863,19 @@ def scaling_axes(fig, runs, sizes):
     style_axes(m)
     a.axhline(3600, color=CORAL, lw=.8, ls=":")
     a.axhline(10, color=TEAL, lw=.65, ls=":", alpha=.55)
-    for mode, color, mark in [(ABC, GRAY, "o"), ("VBS", INDIGO, "s"), (RELIC, TEAL, "*")]:
+    for offset, mode, color in [(-.27, ABC, GRAY), (0.0, "VBS", INDIGO), (.27, RELIC, TEAL)]:
         group_runs = [vbs(runs, n, "UNSAT") if mode == "VBS" else runs[n, mode] for n in known]
-        a.plot(xs, [r.time for r in group_runs], color=color,
-               ls="none", marker=mark,
-               ms=8.5 if mode == RELIC else 4.3, mec=PAPER, mew=.65, zorder=4)
-        for pos, run in zip(xs, group_runs):
-            if not run.proved:
-                a.plot(pos, run.time, color=CORAL, marker="v", mfc=PAPER, mew=.75, ms=6, zorder=5)
+        for pos, run in zip(xs + offset, group_runs):
+            censored = not run.proved
+            a.bar(pos, max(run.time, .12) - .10, width=.24, bottom=.10,
+                  color=ROSE if censored else color,
+                  ec=CORAL if censored else PAPER,
+                  hatch="////" if censored else None, lw=.45, zorder=3)
     for pos, n in zip(xs, known):
         m.bar(pos - .19, peak[n][ABC] - 15, width=.35, bottom=15, color=GRAY, ec=PAPER, lw=.38, zorder=3)
         m.bar(pos + .19, peak[n][RELIC] - 15, width=.35, bottom=15, color=TEAL, ec=PAPER, lw=.38, zorder=3)
-    a.text(.97, .08, "RelIC search: about 8.67 s or less", transform=a.transAxes,
-           ha="right", fontsize=7.6, color=DARK_GREEN, weight="bold", bbox=pill_style(GREEN), zorder=6)
+    a.text(.98, .92, "RelIC: ≤ 8.67 s", transform=a.transAxes,
+           ha="right", va="top", fontsize=7.5, color=DARK_GREEN, weight="bold", bbox=pill_style(GREEN), zorder=6)
     count = sum(row[RELIC] < 140 for row in peak.values())
     fig.text(x + .001, .368, f"RelIC <140 MiB on {count}/{len(peak)} designs",
              weight="bold", color=DARK_GREEN, fontsize=8.7, va="center")
@@ -892,7 +893,7 @@ def observer_bars(fig, sizes):
     legend(fig, .849, [bar_key("Latches", SKY), bar_key("AND gates", AMBER)], x=.527, size=8.25)
     socs = {"sodor5_miter_clean", "SE_leakymul_miter", "rocket_clean"}
     order = sorted(AUTHOR, key=lambda n: (n in socs, sizes.get(n, {}).get("orig_L", math.inf)))
-    b.set(xlim=(0, 44), ylim=(len(order) - .37, -.58), xlabel="Added hardware (%)",
+    b.set(xlim=(0, 44), ylim=(len(order) - .37, -.58), xlabel="Verification model growth (%)",
           xticks=(0, 10, 20, 30, 40))
     b.set_yticks(range(len(order)), [AUTHOR[n] for n in order])
     b.tick_params(axis="y", length=0, labelsize=8.2)
@@ -966,7 +967,7 @@ def scalability_and_mechanisms(runs, traces, sizes):
     clauses = compression_bars(fig, runs, traces)
     size_note = ("AIGER sizes from local metadata where available. The shaded band groups the large-design batch."
                  if any(s["source"] == "Local AIGER metadata" for s in sizes.values())
-                 else "Original and augmented AIGER headers match the Plan A input hashes.")
+                 else "Original and augmented AIGER headers match the archived evaluation input hashes.")
     print_note(fig, .035, size_note, x=.325, size=8.05)
     return fig, {"scaling": scaling, "observer_order": order, "aiger_sizes": sizes, "clauses": clauses}
 

@@ -1,0 +1,5059 @@
+{
+  "abc_sha256": "907db95c45110e66caa3bdfe549a2532a7776e1c09727b9e6ece01a47c65bf48",
+  "reference_abc_sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+  "augmenter_sha256": "5486c2b9e21a7e6b9705e9abaeffd4fcaa65accd1149471c82477a607bbb7d04",
+  "patch_sha256": "1effae8906111321f1043e03aad800f5d1f8cd909497335a671c23d2a098aa8b",
+  "baseline_augmenter_sha256": "4025c4524a96ac388bb8c47a2b74bac678d7bd154119b31aa44831ca46b3fb40",
+  "yosys": "Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)",
+  "timeout_s": 90,
+  "internal_check_policy": "Inherited Pdr_ManVerifyInvariant enabled at every stage. Its measured wall time is excluded from search_time_s.",
+  "timing_policy": "Sequential trials. Augmentation is CLI wall time. Search is PDR setup and solve wall time excluding internal checks and certificate export. External certificate times include certificate preparation and checking.",
+  "designs": {
+    "multiplier_miter": {
+      "original_sha256": "bf4a0164b1cb247904ec212d525cbddb722df64290d8d96b45eb297a564bf9d1",
+      "original_relation_sha256": "17a39dfe47e13a229ba252bd91b21af6a90eb86bb86d0cf1e5d6ed71a37c525d",
+      "original_map_sha256": "1c5cfb183299aa8e1f73dc8192e11749be693b6130aa1980a512751b19cc0536",
+      "augmented_sha256": "3f3afb95a654200c6962e3f876d58c86ddaa16247b3eacd63fbedff623e17a6b",
+      "augmented_relation_sha256": "09895bfb724ee62b55eb621c44693b9c2d9ad3a3ea51ad5903f80b5687c4d375",
+      "secret_pi_ports": [
+        "in_b_1",
+        "in_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          64,
+          128
+        ],
+        [
+          65,
+          129
+        ],
+        [
+          66,
+          130
+        ],
+        [
+          67,
+          131
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          71,
+          135
+        ],
+        [
+          72,
+          136
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          75,
+          139
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          77,
+          141
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          79,
+          143
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          81,
+          145
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          83,
+          147
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          85,
+          149
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          87,
+          151
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          89,
+          153
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          91,
+          155
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          93,
+          157
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          95,
+          159
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          97,
+          161
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          99,
+          163
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          101,
+          165
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          105,
+          169
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          107,
+          171
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          109,
+          173
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          113,
+          177
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          115,
+          179
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          117,
+          181
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          121,
+          185
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          123,
+          187
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          125,
+          189
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          191
+        ]
+      ],
+      "shared_pi_ports": [
+        "in_a",
+        "in_clk",
+        "in_in_valid"
+      ],
+      "fixed_pis": 66,
+      "aug_time_s": 0.6659070759999963,
+      "baseline_aug_time_s": 0.6153115679999814,
+      "accc_before": 6,
+      "accc_after": 6,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.047738,
+          "abc_wall_s": 0.11426323399996363,
+          "internal_check_s": 0.0065,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 7,
+          "invariant_clauses": 4,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=57 Lift=9/9(neq=9,nz=2,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=6,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/multiplier_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.12295552200004067,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 554,
+            "n_po": 1,
+            "raw_cubes": 4,
+            "closed_cubes": 2150,
+            "raw_output": "ild/relic_reverify/evidence/multiplier_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpnd0m9b6v/check.aig\"; &read \"/tmp/tmpnd0m9b6v/check.aig\"; read \"/tmp/tmpnd0m9b6v/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/multiplier_miter/A3.pla",
+          "certificate_artifact_sha256": "644e20f14131a4664bb427086b66e0b0955af01ac5997d75cf645818897cab2f",
+          "pipeline_wall_s": 0.9031258320000006
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.038774,
+          "abc_wall_s": 0.11423726200001738,
+          "internal_check_s": 0.006956,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 7,
+          "invariant_clauses": 4,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=55 Lift=9/9(neq=9,nz=2,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=49(w=6,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/multiplier_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.12931057100001908,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 554,
+            "n_po": 1,
+            "raw_cubes": 4,
+            "closed_cubes": 2150,
+            "raw_output": "ild/relic_reverify/evidence/multiplier_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpyx3s47d_/check.aig\"; &read \"/tmp/tmpyx3s47d_/check.aig\"; read \"/tmp/tmpyx3s47d_/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/multiplier_miter/A4.pla",
+          "certificate_artifact_sha256": "644e20f14131a4664bb427086b66e0b0955af01ac5997d75cf645818897cab2f",
+          "pipeline_wall_s": 0.9094549090000328
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.037771,
+          "abc_wall_s": 0.11446200899996484,
+          "internal_check_s": 0.007001,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 7,
+          "invariant_clauses": 4,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=55 Lift=9/9(neq=9,nz=2,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=49(w=6,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/multiplier_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.12020475699995359,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 554,
+            "n_po": 1,
+            "raw_cubes": 4,
+            "closed_cubes": 2150,
+            "raw_output": "ild/relic_reverify/evidence/multiplier_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp3x5jaa9n/check.aig\"; &read \"/tmp/tmp3x5jaa9n/check.aig\"; read \"/tmp/tmp3x5jaa9n/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/multiplier_miter/A5.pla",
+          "certificate_artifact_sha256": "644e20f14131a4664bb427086b66e0b0955af01ac5997d75cf645818897cab2f",
+          "pipeline_wall_s": 0.9005738419999147
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/multiplier_miter.sv",
+      "rtl_sha256": "a69b32ab304afadc5b45c92c318ef65d4c70f0987d773bc3f27ea00803e1c826"
+    },
+    "rsa_modexp_miter": {
+      "original_sha256": "52ba889df21471ed1f0b59bfb23c920d0db16d5aaa49fc30522e38399588f633",
+      "original_relation_sha256": "e3e8a8c4a332d8ff69716fb473e14b3f90fb6b93503d6322e358b7da372ffbd8",
+      "original_map_sha256": "13be58df1fcdd0a566bccc49b6542f08e9934df5ed4453e4db46793a821cf729",
+      "augmented_sha256": "47912e9b4649a1d26e7d6b65851cf285b6ac6e3b97698c6393048f7e61912509",
+      "augmented_relation_sha256": "fb96103541a167e8a5520ca0d48f337aff7b67a4d60227b173759079e0a13045",
+      "secret_pi_ports": [
+        "exponent1",
+        "exponent2"
+      ],
+      "secret_pi_pairs": [
+        [
+          65,
+          129
+        ],
+        [
+          66,
+          130
+        ],
+        [
+          67,
+          131
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          71,
+          135
+        ],
+        [
+          72,
+          136
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          75,
+          139
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          77,
+          141
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          79,
+          143
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          81,
+          145
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          83,
+          147
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          85,
+          149
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          87,
+          151
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          89,
+          153
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          91,
+          155
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          93,
+          157
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          95,
+          159
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          97,
+          161
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          99,
+          163
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          101,
+          165
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          105,
+          169
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          107,
+          171
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          109,
+          173
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          113,
+          177
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          115,
+          179
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          117,
+          181
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          121,
+          185
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          123,
+          187
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          125,
+          189
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          191
+        ],
+        [
+          128,
+          192
+        ]
+      ],
+      "shared_pi_ports": [
+        "base",
+        "clk",
+        "modulo",
+        "reset"
+      ],
+      "fixed_pis": 130,
+      "aug_time_s": 0.2646624890000453,
+      "baseline_aug_time_s": 0.21441600500003233,
+      "accc_before": 1,
+      "accc_after": 1,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.297153,
+          "abc_wall_s": 0.3654411210000035,
+          "internal_check_s": 0.001599,
+          "internal_check_status": "FAIL",
+          "frames": 68,
+          "clauses": 134,
+          "invariant_clauses": 68,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=9565 Lift=4/68(neq=4,nz=0,nc=0) Regen=0 Pruned=2 CTL=63/0/0 ACCC=0(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/rsa_modexp_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.058369391999974596,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 142,
+            "n_po": 1,
+            "raw_cubes": 68,
+            "closed_cubes": 676,
+            "raw_output": "ild/relic_reverify/evidence/rsa_modexp_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpupcmjx58/check.aig\"; &read \"/tmp/tmpupcmjx58/check.aig\"; read \"/tmp/tmpupcmjx58/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/rsa_modexp_miter/A3.pla",
+          "certificate_artifact_sha256": "e7df089a57ef7073d1789401cb0664aa88cecc41b63c14d44f7f0bf740648440",
+          "pipeline_wall_s": 0.6884730020000234
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.280168,
+          "abc_wall_s": 0.3652911700000345,
+          "internal_check_s": 0.001492,
+          "internal_check_status": "FAIL",
+          "frames": 68,
+          "clauses": 134,
+          "invariant_clauses": 68,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=9564 Lift=4/68(neq=4,nz=0,nc=0) Regen=0 Pruned=2 CTL=63/0/0 ACCC=264(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/rsa_modexp_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.06165908299999501,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 142,
+            "n_po": 1,
+            "raw_cubes": 68,
+            "closed_cubes": 676,
+            "raw_output": "ild/relic_reverify/evidence/rsa_modexp_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpvyl6n3i1/check.aig\"; &read \"/tmp/tmpvyl6n3i1/check.aig\"; read \"/tmp/tmpvyl6n3i1/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/rsa_modexp_miter/A4.pla",
+          "certificate_artifact_sha256": "ad89201c7caaa6b28dd668a98eed30607a72ab779b3d829800695bca83122055",
+          "pipeline_wall_s": 0.6916127420000748
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.278563,
+          "abc_wall_s": 0.3651539129999719,
+          "internal_check_s": 0.001597,
+          "internal_check_status": "FAIL",
+          "frames": 68,
+          "clauses": 134,
+          "invariant_clauses": 68,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=9564 Lift=4/68(neq=4,nz=0,nc=0) Regen=0 Pruned=2 CTL=63/0/0 ACCC=264(w=1,mux=0) WGfp=0/1(+0)",
+          "search_log": "artifacts/rsa_modexp_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.06201714799999536,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 142,
+            "n_po": 1,
+            "raw_cubes": 68,
+            "closed_cubes": 676,
+            "raw_output": "ild/relic_reverify/evidence/rsa_modexp_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpo5ebwsd8/check.aig\"; &read \"/tmp/tmpo5ebwsd8/check.aig\"; read \"/tmp/tmpo5ebwsd8/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/rsa_modexp_miter/A5.pla",
+          "certificate_artifact_sha256": "ad89201c7caaa6b28dd668a98eed30607a72ab779b3d829800695bca83122055",
+          "pipeline_wall_s": 0.6918335500000126
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/rsa_modexp_miter.sv",
+      "rtl_sha256": "9f2b501bbe405fee583ca2347aca3fb7712ac4ef2e4ad6c134e253b3e314d54f"
+    },
+    "gcd_miter": {
+      "original_sha256": "7a1985608f2faabcf78dbbd542e6ff094ce3f9287d9bc99fb2e11fe2c0f6b814",
+      "original_relation_sha256": "02c3bba36573c7293df107ed0acdabd9437c247de6f374c78791159c2c0652d6",
+      "original_map_sha256": "85e14488e921521e2ac559dfc70d2b6b11b33bfe541f0be9375502d1b6118cc7",
+      "augmented_sha256": "ea786ef69a652a955b3d6d4c487e5439732b890a2c30563324365344bdf438da",
+      "augmented_relation_sha256": "324ce67c1996965a317d85f9f9b9cf4aef0101e07b6c0027cb291977920250c6",
+      "secret_pi_ports": [
+        "B_in_1",
+        "B_in_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          8,
+          16
+        ],
+        [
+          9,
+          17
+        ],
+        [
+          10,
+          18
+        ],
+        [
+          11,
+          19
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          15,
+          23
+        ]
+      ],
+      "shared_pi_ports": [
+        "A_in",
+        "clock",
+        "gcd_start",
+        "reset"
+      ],
+      "fixed_pis": 11,
+      "aug_time_s": 0.2642956400000003,
+      "baseline_aug_time_s": 0.26477908399999706,
+      "accc_before": 2,
+      "accc_after": 2,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.109395,
+          "abc_wall_s": 2.219813674999955,
+          "internal_check_s": 0.03773,
+          "internal_check_status": "FAIL",
+          "frames": 13,
+          "clauses": 933,
+          "invariant_clauses": 730,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=32279 Lift=69/1463(neq=25,nz=48,nc=2) Regen=33 Pruned=1497 CTL=1285/382/36 ACCC=0(w=2,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/gcd_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.12200171499995349,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 52,
+            "n_po": 1,
+            "raw_cubes": 730,
+            "closed_cubes": 1611,
+            "raw_output": "cIC3_build/relic_reverify/evidence/gcd_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpcztaittp/check.aig\"; &read \"/tmp/tmpcztaittp/check.aig\"; read \"/tmp/tmpcztaittp/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.06 sec"
+          },
+          "certificate_artifact": "artifacts/gcd_miter/A3.pla",
+          "certificate_artifact_sha256": "56f0abad5e624a724432dd9f33d1e894f18866d30e0b2790c5910274b725f5e3",
+          "pipeline_wall_s": 2.6061110299999086
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 18.963164,
+          "abc_wall_s": 19.10291801799997,
+          "internal_check_s": 0.079387,
+          "internal_check_status": "FAIL",
+          "frames": 37,
+          "clauses": 2622,
+          "invariant_clauses": 1157,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=159973 Lift=432/7274(neq=153,nz=307,nc=2) Regen=82 Pruned=7677 CTL=6282/1661/176 ACCC=14175(w=2,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/gcd_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.20045061799999075,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 52,
+            "n_po": 1,
+            "raw_cubes": 1157,
+            "closed_cubes": 2419,
+            "raw_output": "cIC3_build/relic_reverify/evidence/gcd_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpomvu4uz_/check.aig\"; &read \"/tmp/tmpomvu4uz_/check.aig\"; read \"/tmp/tmpomvu4uz_/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.14 sec"
+          },
+          "certificate_artifact": "artifacts/gcd_miter/A4.pla",
+          "certificate_artifact_sha256": "6fb1f7a8ab48941933727e83eaa2a342750ed5cbf13157ce0da6e8f0ea38d0f9",
+          "pipeline_wall_s": 19.56766427599996
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.06461,
+          "abc_wall_s": 2.172176003000004,
+          "internal_check_s": 0.031302,
+          "internal_check_status": "FAIL",
+          "frames": 14,
+          "clauses": 890,
+          "invariant_clauses": 705,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=30484 Lift=71/1520(neq=32,nz=45,nc=1) Regen=20 Pruned=1499 CTL=1314/407/23 ACCC=2783(w=2,mux=1) WGfp=0/16(+0)",
+          "search_log": "artifacts/gcd_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.10547605200002863,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 52,
+            "n_po": 1,
+            "raw_cubes": 705,
+            "closed_cubes": 1552,
+            "raw_output": "cIC3_build/relic_reverify/evidence/gcd_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp8v71kx1r/check.aig\"; &read \"/tmp/tmp8v71kx1r/check.aig\"; read \"/tmp/tmp8v71kx1r/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.05 sec"
+          },
+          "certificate_artifact": "artifacts/gcd_miter/A5.pla",
+          "certificate_artifact_sha256": "31b30ffbf86a93717fd4feedcfec80615b19602174ed6111d88c5ff7a939507a",
+          "pipeline_wall_s": 2.541947695000033
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/gcd_miter.sv",
+      "rtl_sha256": "c66cbcf560afcf3e5cdff026d3c4181d31faeb2bf08429d881c56152817aaf7f"
+    },
+    "single_adder_ws_miter": {
+      "original_sha256": "f77f7194922548931eafe1ca05553244218d56ce9d47b617603cd775e5315279",
+      "original_relation_sha256": "b5cd277d9b0489fe4fd51d153f63e6c60ca492f4d5fe7fa8c0b3555baf4947b4",
+      "original_map_sha256": "0b68eac3b604c18287b46f85545125e09fc59222229e19eec778d40d69df277f",
+      "augmented_sha256": "858d61a596403e199d52f7999f1520264b1eb0634762c3504c6dd23f74ad408a",
+      "augmented_relation_sha256": "7a26e7e442bcaeeafa83d1750f523f5c14990717b0f9f32718498d9517163938",
+      "secret_pi_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          66,
+          130
+        ],
+        [
+          67,
+          131
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          71,
+          135
+        ],
+        [
+          72,
+          136
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          75,
+          139
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          77,
+          141
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          79,
+          143
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          81,
+          145
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          83,
+          147
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          85,
+          149
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          87,
+          151
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          89,
+          153
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          91,
+          155
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          93,
+          157
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          95,
+          159
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          97,
+          161
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          99,
+          163
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          101,
+          165
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          105,
+          169
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          107,
+          171
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          109,
+          173
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          113,
+          177
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          115,
+          179
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          117,
+          181
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          121,
+          185
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          123,
+          187
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          125,
+          189
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          191
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          129,
+          193
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "input_a",
+        "input_a_stb",
+        "input_b_stb",
+        "output_z_ack",
+        "reset"
+      ],
+      "fixed_pis": 69,
+      "aug_time_s": 0.6156077889999665,
+      "baseline_aug_time_s": 0.5656382880000024,
+      "accc_before": 18,
+      "accc_after": 18,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 4.193646,
+          "abc_wall_s": 4.31622127199995,
+          "internal_check_s": 0.050568,
+          "internal_check_status": "PASS",
+          "frames": 22,
+          "clauses": 408,
+          "invariant_clauses": 209,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=22295 Lift=403/2266(neq=385,nz=92,nc=3) Regen=32 Pruned=3179 CTL=1679/327/35 ACCC=0(w=18,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_adder_ws_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.1688378099999568,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 542,
+            "n_po": 1,
+            "raw_cubes": 209,
+            "closed_cubes": 2379,
+            "raw_output": "elic_reverify/evidence/single_adder_ws_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmplf87z_4v/check.aig\"; &read \"/tmp/tmplf87z_4v/check.aig\"; read \"/tmp/tmplf87z_4v/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.07 sec"
+          },
+          "certificate_artifact": "artifacts/single_adder_ws_miter/A3.pla",
+          "certificate_artifact_sha256": "0a0a4653708c4f9411761d95e7d23dd191eb63b4a760c749539a6928d6f64e07",
+          "pipeline_wall_s": 5.1006668709998735
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 5.390226,
+          "abc_wall_s": 5.530271769999956,
+          "internal_check_s": 0.055114,
+          "internal_check_status": "FAIL",
+          "frames": 40,
+          "clauses": 412,
+          "invariant_clauses": 293,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=32602 Lift=503/3100(neq=472,nz=118,nc=2) Regen=27 Pruned=4140 CTL=2438/391/46 ACCC=13830(w=18,mux=8) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_adder_ws_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.17738178199999766,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 542,
+            "n_po": 1,
+            "raw_cubes": 293,
+            "closed_cubes": 2549,
+            "raw_output": "elic_reverify/evidence/single_adder_ws_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmptk3ajgs6/check.aig\"; &read \"/tmp/tmptk3ajgs6/check.aig\"; read \"/tmp/tmptk3ajgs6/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.07 sec"
+          },
+          "certificate_artifact": "artifacts/single_adder_ws_miter/A4.pla",
+          "certificate_artifact_sha256": "5ae5c9b9ca6913d0faac8de95b45616b75cc820e8d610eb5cd66ca233d60a1f1",
+          "pipeline_wall_s": 6.32326134099992
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.14391,
+          "abc_wall_s": 2.2713563390000218,
+          "internal_check_s": 0.05597,
+          "internal_check_status": "PASS",
+          "frames": 17,
+          "clauses": 383,
+          "invariant_clauses": 123,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=10807 Lift=261/803(neq=258,nz=51,nc=0) Regen=20 Pruned=855 CTL=487/148/23 ACCC=3591(w=18,mux=8) WGfp=22/37(+92)",
+          "search_log": "artifacts/single_adder_ws_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.1694899679999935,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 542,
+            "n_po": 1,
+            "raw_cubes": 123,
+            "closed_cubes": 2197,
+            "raw_output": "elic_reverify/evidence/single_adder_ws_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp7ed5hkny/check.aig\"; &read \"/tmp/tmp7ed5hkny/check.aig\"; read \"/tmp/tmp7ed5hkny/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.08 sec"
+          },
+          "certificate_artifact": "artifacts/single_adder_ws_miter/A5.pla",
+          "certificate_artifact_sha256": "53d9e1d1094a17c9b78c7e798cfc82afbcf6a29cb4a385c16d30f86e51e91d54",
+          "pipeline_wall_s": 3.0564540959999817
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/single_adder_ws_miter.sv",
+      "rtl_sha256": "265c45a406c705aaa4b021f59b1cabe04652fa1e7490e978c7357810e562a2fb"
+    },
+    "single_multiplier_ws_miter": {
+      "original_sha256": "3964ec2d54e3cc31689d47814e48ae2b7790477ffb07cc1671142403b2d0ebde",
+      "original_relation_sha256": "18dafa2cf84b4c1df1cb346db088fa40bf90ec40efe6328ef93eb9e51c476339",
+      "original_map_sha256": "c4198f2458ea38f86b1cd6dbb2cdfd035eaecbec805db90251b3d6366956b947",
+      "augmented_sha256": "ca93060f7222e66249ddcad6a2437f358b8b018c0082e44224be72694dbb22f7",
+      "augmented_relation_sha256": "c625888a4de1efad486d6082984567f73ea810965fb8ca4c32593754a4dfbe4b",
+      "secret_pi_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          66,
+          130
+        ],
+        [
+          67,
+          131
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          71,
+          135
+        ],
+        [
+          72,
+          136
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          75,
+          139
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          77,
+          141
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          79,
+          143
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          81,
+          145
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          83,
+          147
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          85,
+          149
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          87,
+          151
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          89,
+          153
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          91,
+          155
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          93,
+          157
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          95,
+          159
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          97,
+          161
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          99,
+          163
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          101,
+          165
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          105,
+          169
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          107,
+          171
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          109,
+          173
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          113,
+          177
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          115,
+          179
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          117,
+          181
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          121,
+          185
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          123,
+          187
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          125,
+          189
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          191
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          129,
+          193
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "input_a",
+        "input_a_stb",
+        "input_b_stb",
+        "output_z_ack",
+        "reset"
+      ],
+      "fixed_pis": 69,
+      "aug_time_s": 0.8661442240000383,
+      "baseline_aug_time_s": 0.8160129020000113,
+      "accc_before": 16,
+      "accc_after": 15,
+      "accc_removed": [
+        "# accc 521 4 516 519 521 523 0"
+      ],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.015912,
+          "abc_wall_s": 90.10045670799997,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 14,
+          "clauses": 201,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=4602 Lift=161/443(neq=151,nz=56,nc=1) Regen=21 Pruned=463 CTL=274/52/15 ACCC=0(w=15,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_multiplier_ws_miter/A3.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 90.966600932
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.007804,
+          "abc_wall_s": 90.08564439200006,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 14,
+          "clauses": 211,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=4604 Lift=181/477(neq=169,nz=59,nc=0) Regen=13 Pruned=525 CTL=290/42/18 ACCC=1320(w=15,mux=7) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_multiplier_ws_miter/A4.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 90.9517886160001
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.01847,
+          "abc_wall_s": 90.10036661899994,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 11,
+          "clauses": 104,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1558 Lift=52/111(neq=52,nz=12,nc=0) Regen=2 Pruned=117 CTL=53/13/7 ACCC=772(w=15,mux=7) WGfp=4/16(+13)",
+          "search_log": "artifacts/single_multiplier_ws_miter/A5.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 90.96651084299998
+        }
+      },
+      "removed_rule_audit": [
+        {
+          "rule": "# accc 521 4 516 519 521 523 0",
+          "target": "__symlift_neq__copy1.product[0]",
+          "target_observer_next_literal": 39321,
+          "equal_latch_pairs": [
+            [
+              43,
+              267
+            ],
+            [
+              44,
+              268
+            ],
+            [
+              45,
+              269
+            ],
+            [
+              46,
+              270
+            ],
+            [
+              47,
+              271
+            ],
+            [
+              48,
+              272
+            ],
+            [
+              49,
+              273
+            ],
+            [
+              50,
+              274
+            ],
+            [
+              51,
+              275
+            ],
+            [
+              52,
+              276
+            ],
+            [
+              53,
+              277
+            ],
+            [
+              54,
+              278
+            ],
+            [
+              55,
+              279
+            ],
+            [
+              56,
+              280
+            ],
+            [
+              57,
+              281
+            ],
+            [
+              58,
+              282
+            ],
+            [
+              59,
+              283
+            ],
+            [
+              60,
+              284
+            ],
+            [
+              61,
+              285
+            ],
+            [
+              62,
+              286
+            ],
+            [
+              63,
+              287
+            ],
+            [
+              64,
+              288
+            ],
+            [
+              65,
+              289
+            ],
+            [
+              66,
+              290
+            ],
+            [
+              109,
+              333
+            ],
+            [
+              110,
+              334
+            ],
+            [
+              111,
+              335
+            ],
+            [
+              112,
+              336
+            ],
+            [
+              113,
+              337
+            ],
+            [
+              114,
+              338
+            ],
+            [
+              115,
+              339
+            ],
+            [
+              116,
+              340
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              118,
+              342
+            ],
+            [
+              119,
+              343
+            ],
+            [
+              120,
+              344
+            ],
+            [
+              121,
+              345
+            ],
+            [
+              122,
+              346
+            ],
+            [
+              123,
+              347
+            ],
+            [
+              124,
+              348
+            ],
+            [
+              125,
+              349
+            ],
+            [
+              126,
+              350
+            ],
+            [
+              127,
+              351
+            ],
+            [
+              128,
+              352
+            ],
+            [
+              129,
+              353
+            ],
+            [
+              130,
+              354
+            ],
+            [
+              131,
+              355
+            ],
+            [
+              132,
+              356
+            ],
+            [
+              134,
+              358
+            ],
+            [
+              135,
+              359
+            ],
+            [
+              136,
+              360
+            ],
+            [
+              137,
+              361
+            ],
+            [
+              138,
+              362
+            ],
+            [
+              139,
+              363
+            ],
+            [
+              140,
+              364
+            ],
+            [
+              141,
+              365
+            ],
+            [
+              142,
+              366
+            ],
+            [
+              143,
+              367
+            ],
+            [
+              144,
+              368
+            ],
+            [
+              145,
+              369
+            ],
+            [
+              146,
+              370
+            ],
+            [
+              147,
+              371
+            ],
+            [
+              148,
+              372
+            ],
+            [
+              149,
+              373
+            ],
+            [
+              150,
+              374
+            ],
+            [
+              151,
+              375
+            ],
+            [
+              152,
+              376
+            ],
+            [
+              153,
+              377
+            ],
+            [
+              154,
+              378
+            ],
+            [
+              155,
+              379
+            ],
+            [
+              156,
+              380
+            ],
+            [
+              157,
+              381
+            ],
+            [
+              158,
+              382
+            ],
+            [
+              159,
+              383
+            ],
+            [
+              160,
+              384
+            ],
+            [
+              161,
+              385
+            ],
+            [
+              162,
+              386
+            ],
+            [
+              163,
+              387
+            ],
+            [
+              164,
+              388
+            ],
+            [
+              165,
+              389
+            ],
+            [
+              166,
+              390
+            ],
+            [
+              167,
+              391
+            ],
+            [
+              168,
+              392
+            ],
+            [
+              169,
+              393
+            ],
+            [
+              170,
+              394
+            ],
+            [
+              171,
+              395
+            ],
+            [
+              172,
+              396
+            ],
+            [
+              173,
+              397
+            ],
+            [
+              174,
+              398
+            ],
+            [
+              175,
+              399
+            ],
+            [
+              176,
+              400
+            ],
+            [
+              177,
+              401
+            ],
+            [
+              178,
+              402
+            ],
+            [
+              179,
+              403
+            ],
+            [
+              180,
+              404
+            ],
+            [
+              181,
+              405
+            ],
+            [
+              183,
+              407
+            ],
+            [
+              184,
+              408
+            ],
+            [
+              185,
+              409
+            ],
+            [
+              186,
+              410
+            ]
+          ],
+          "nonfixed_pis_in_target_cone": [],
+          "mux_guard_and_hold_equal_under_premises": true,
+          "arithmetic_operands_equal_under_premises": true,
+          "miter_pi_to_augmented_variable": [
+            241,
+            242,
+            243,
+            244,
+            245,
+            246,
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253,
+            254,
+            255,
+            256,
+            257,
+            258,
+            259,
+            260,
+            261,
+            262,
+            263,
+            264,
+            307,
+            308,
+            309,
+            310,
+            311,
+            312,
+            313,
+            314,
+            315,
+            316,
+            317,
+            318,
+            319,
+            320,
+            321,
+            322,
+            323,
+            324,
+            325,
+            326,
+            327,
+            328,
+            329,
+            330,
+            332,
+            333,
+            334,
+            335,
+            336,
+            337,
+            338,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            345,
+            346,
+            347,
+            348,
+            349,
+            350,
+            351,
+            352,
+            353,
+            354,
+            355,
+            356,
+            357,
+            358,
+            359,
+            360,
+            361,
+            362,
+            363,
+            364,
+            365,
+            366,
+            367,
+            368,
+            369,
+            370,
+            371,
+            372,
+            373,
+            374,
+            375,
+            376,
+            377,
+            378,
+            379,
+            381,
+            382,
+            383,
+            384
+          ],
+          "implication": "VALID_UNDER_PREMISES",
+          "arithmetic_verification": [
+            {
+              "copy": 1,
+              "correct_unsigned_multiplier": true,
+              "exit_code": 0,
+              "write_cone": "artifacts/single_multiplier_ws_miter/removed_accc_521_write_copy1.aig",
+              "log": "artifacts/single_multiplier_ws_miter/removed_accc_521_write_copy1.log"
+            },
+            {
+              "copy": 2,
+              "correct_unsigned_multiplier": true,
+              "exit_code": 0,
+              "write_cone": "artifacts/single_multiplier_ws_miter/removed_accc_521_write_copy2.aig",
+              "log": "artifacts/single_multiplier_ws_miter/removed_accc_521_write_copy2.log"
+            }
+          ],
+          "query": "artifacts/single_multiplier_ws_miter/removed_accc_521.smt2",
+          "miter": "artifacts/single_multiplier_ws_miter/removed_accc_521.aig",
+          "solver_log": "artifacts/single_multiplier_ws_miter/removed_accc_521.log"
+        }
+      ],
+      "rtl_path": "author_secic3/verilog/single_multiplier_ws_miter.sv",
+      "rtl_sha256": "c29e64bd891b9a2ce479c2a9809d247155a93855e29cc061092429c2e20c401f"
+    },
+    "single_divider_ws_miter": {
+      "original_sha256": "44d6a8a853d24f412c72693489d5ef4c0ab1325ba0aeb2cfef24bb5c360e40f4",
+      "original_relation_sha256": "e9e5b37545cb80bd2bd94aaa42a94982e166b0cd4daab273b99e3f5872f00039",
+      "original_map_sha256": "fa7e9fca9787c8fd700573e1bfb75f538d312d5a28bb9fb95173600c4e03ae54",
+      "augmented_sha256": "43e57076da7aa19a6ca304d005df1efb61c46b4146387df72b6cf3054ca73e06",
+      "augmented_relation_sha256": "199dc51c5cc7b7b1c621cdcf12ca321f4cd78fdbaf73a9067ca8d2cf73ff4fe9",
+      "secret_pi_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          66,
+          130
+        ],
+        [
+          67,
+          131
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          69,
+          133
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          71,
+          135
+        ],
+        [
+          72,
+          136
+        ],
+        [
+          73,
+          137
+        ],
+        [
+          74,
+          138
+        ],
+        [
+          75,
+          139
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          77,
+          141
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          79,
+          143
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          81,
+          145
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          83,
+          147
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          85,
+          149
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          87,
+          151
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          89,
+          153
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          91,
+          155
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          93,
+          157
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          95,
+          159
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          97,
+          161
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          99,
+          163
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          101,
+          165
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          103,
+          167
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          105,
+          169
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          107,
+          171
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          109,
+          173
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          111,
+          175
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          113,
+          177
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          115,
+          179
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          117,
+          181
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          119,
+          183
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          121,
+          185
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          123,
+          187
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          125,
+          189
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          127,
+          191
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          129,
+          193
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "input_a",
+        "input_a_stb",
+        "input_b_stb",
+        "output_z_ack",
+        "reset"
+      ],
+      "fixed_pis": 69,
+      "aug_time_s": 0.817076840000027,
+      "baseline_aug_time_s": 0.6663220010000259,
+      "accc_before": 20,
+      "accc_after": 20,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.005481,
+          "abc_wall_s": 90.10441201799995,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 74,
+          "clauses": 13675,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=646159 Lift=919/28134(neq=350,nz=629,nc=3) Regen=39 Pruned=109014 CTL=26910/709/37 ACCC=0(w=20,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_divider_ws_miter/A3.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 90.92148885799998
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.0056,
+          "abc_wall_s": 90.09621777799998,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 68,
+          "clauses": 12026,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=606515 Lift=939/36279(neq=392,nz=598,nc=6) Regen=38 Pruned=130844 CTL=35126/856/43 ACCC=42731(w=20,mux=9) WGfp=0/0(+0)",
+          "search_log": "artifacts/single_divider_ws_miter/A4.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 90.91329461800001
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.172177,
+          "abc_wall_s": 2.3207873559999825,
+          "internal_check_s": 0.069375,
+          "internal_check_status": "PASS",
+          "frames": 20,
+          "clauses": 297,
+          "invariant_clauses": 82,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=8020 Lift=200/499(neq=199,nz=24,nc=0) Regen=8 Pruned=554 CTL=288/58/13 ACCC=2922(w=20,mux=9) WGfp=31/50(+217)",
+          "search_log": "artifacts/single_divider_ws_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.2692663729999367,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 904,
+            "n_po": 1,
+            "raw_cubes": 82,
+            "closed_cubes": 3556,
+            "raw_output": "ic_reverify/evidence/single_divider_ws_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp720z_5pa/check.aig\"; &read \"/tmp/tmp720z_5pa/check.aig\"; read \"/tmp/tmp720z_5pa/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.10 sec"
+          },
+          "certificate_artifact": "artifacts/single_divider_ws_miter/A5.pla",
+          "certificate_artifact_sha256": "ff5964fcb817eb606185e25e5bd92e6543a59d97d54a2e20adfd1bc4cf41aa20",
+          "pipeline_wall_s": 3.4071305689999463
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/single_divider_ws_miter.sv",
+      "rtl_sha256": "9cc729fa62cad8d9092e82c8ee28176be0b815d2270cc4547fb71b125665316d"
+    },
+    "cache_miter": {
+      "original_sha256": "b2f34f2a2c847010436373f3552d3105ceb538d14b342a9a7d143a36a6431158",
+      "original_relation_sha256": "81a07ac5fe243eaa0db38c0fecfc6b2b7a3c0e17bd4e0f727d2b489c54ba8a49",
+      "original_map_sha256": "c7dbfcc30620f625e8b9fa5ab14c0a897e1fd4639f24126d452cb71fd3401bfb",
+      "augmented_sha256": "8837bc8effdb7aa656f3ee65d6195b2ee360d02266f2a252cb2d5c4994569256",
+      "augmented_relation_sha256": "25c2ab0d0df39277d72689d77c01ea2071dfa413968b81dd4057eb6828135b3a",
+      "secret_pi_ports": [
+        "i_p_addr_1",
+        "i_p_addr_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          131,
+          156
+        ],
+        [
+          132,
+          157
+        ],
+        [
+          133,
+          158
+        ],
+        [
+          134,
+          159
+        ],
+        [
+          135,
+          160
+        ],
+        [
+          136,
+          161
+        ],
+        [
+          137,
+          162
+        ],
+        [
+          138,
+          163
+        ],
+        [
+          139,
+          164
+        ],
+        [
+          140,
+          165
+        ],
+        [
+          141,
+          166
+        ],
+        [
+          142,
+          167
+        ],
+        [
+          143,
+          168
+        ],
+        [
+          144,
+          169
+        ],
+        [
+          145,
+          170
+        ],
+        [
+          146,
+          171
+        ],
+        [
+          147,
+          172
+        ],
+        [
+          148,
+          173
+        ],
+        [
+          149,
+          174
+        ],
+        [
+          150,
+          175
+        ],
+        [
+          151,
+          176
+        ],
+        [
+          152,
+          177
+        ],
+        [
+          153,
+          178
+        ],
+        [
+          154,
+          179
+        ],
+        [
+          155,
+          180
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "i_m_readdata",
+        "i_m_readdata_valid",
+        "i_m_waitrequest",
+        "i_p_byte_en",
+        "i_p_read",
+        "i_p_write",
+        "i_p_writedata",
+        "reset"
+      ],
+      "fixed_pis": 170,
+      "aug_time_s": 0.5155229500001042,
+      "baseline_aug_time_s": 0.46509270700005345,
+      "accc_before": 2,
+      "accc_after": 2,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 29.270349,
+          "abc_wall_s": 29.403837500999998,
+          "internal_check_s": 0.055765,
+          "internal_check_status": "FAIL",
+          "frames": 21,
+          "clauses": 2627,
+          "invariant_clauses": 518,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=104441 Lift=529/5993(neq=76,nz=510,nc=21) Regen=111 Pruned=15208 CTL=5290/632/130 ACCC=0(w=2,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/cache_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.21748822000006385,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 804,
+            "n_po": 1,
+            "raw_cubes": 518,
+            "closed_cubes": 3279,
+            "raw_output": "C3_build/relic_reverify/evidence/cache_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpj3dpo37i/check.aig\"; &read \"/tmp/tmpj3dpo37i/check.aig\"; read \"/tmp/tmpj3dpo37i/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.07 sec"
+          },
+          "certificate_artifact": "artifacts/cache_miter/A3.pla",
+          "certificate_artifact_sha256": "90eb69dc372101d873c7d5b274bdc7be5982abc6d8a767bf5290803679a43e17",
+          "pipeline_wall_s": 30.136848671000166
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 17.497794,
+          "abc_wall_s": 17.588273655999956,
+          "internal_check_s": 0.050971,
+          "internal_check_status": "FAIL",
+          "frames": 22,
+          "clauses": 2389,
+          "invariant_clauses": 497,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=104287 Lift=561/5620(neq=73,nz=568,nc=21) Regen=186 Pruned=15386 CTL=4847/555/141 ACCC=64(w=2,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/cache_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.19611921899991103,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 804,
+            "n_po": 1,
+            "raw_cubes": 497,
+            "closed_cubes": 3204,
+            "raw_output": "C3_build/relic_reverify/evidence/cache_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpo_d4tn81/check.aig\"; &read \"/tmp/tmpo_d4tn81/check.aig\"; read \"/tmp/tmpo_d4tn81/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.06 sec"
+          },
+          "certificate_artifact": "artifacts/cache_miter/A4.pla",
+          "certificate_artifact_sha256": "91a5698e9f5438ad7bf5f67f2dcefbbeb85d4d43a9b0203cc76bc64e6553a59b",
+          "pipeline_wall_s": 18.29991582499997
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.439181,
+          "abc_wall_s": 0.5655462739999848,
+          "internal_check_s": 0.075816,
+          "internal_check_status": "FAIL",
+          "frames": 16,
+          "clauses": 142,
+          "invariant_clauses": 83,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=2095 Lift=18/83(neq=7,nz=10,nc=10) Regen=3 Pruned=15 CTL=22/7/3 ACCC=44(w=2,mux=0) WGfp=11/11(+253)",
+          "search_log": "artifacts/cache_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.16069189899997127,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 804,
+            "n_po": 1,
+            "raw_cubes": 83,
+            "closed_cubes": 2448,
+            "raw_output": "C3_build/relic_reverify/evidence/cache_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpeohdr_td/check.aig\"; &read \"/tmp/tmpeohdr_td/check.aig\"; read \"/tmp/tmpeohdr_td/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.05 sec"
+          },
+          "certificate_artifact": "artifacts/cache_miter/A5.pla",
+          "certificate_artifact_sha256": "fdeac0a8722149440891137b132e9fc6b6ccdd81960b2175c70be9b30cb460c3",
+          "pipeline_wall_s": 1.2417611230000603
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/cache_miter.sv",
+      "rtl_sha256": "0579edb5abc463225e47117fc323cdb54717e755ae31be2834187ca8d6316813"
+    },
+    "sodor5_miter_clean": {
+      "original_sha256": "a5f1c7d658e52f7f845df8591b5796285723aa3c4bab268dc2e186a01128ef06",
+      "original_relation_sha256": "2e095f2fc1b6fde9fc60d5d56136f2c702a9a1521d252c278645d81a2fa3dbce",
+      "original_map_sha256": "38ed737d190d3b6f66f5d51eadfc014a8cd66503b5ece62381e2a55175b7e07c",
+      "augmented_sha256": "ba857450c6c7361a9ba4d0c0c2af5ae519d20c00745d5413eadd547f93278903",
+      "augmented_relation_sha256": "d4997d6880e0db77cdff49aa35598ec636941adfe9f272a6fa34e141ef8a7742",
+      "secret_pi_ports": [
+        "secret_1",
+        "secret_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          68,
+          100
+        ],
+        [
+          69,
+          101
+        ],
+        [
+          70,
+          102
+        ],
+        [
+          71,
+          103
+        ],
+        [
+          72,
+          104
+        ],
+        [
+          73,
+          105
+        ],
+        [
+          74,
+          106
+        ],
+        [
+          75,
+          107
+        ],
+        [
+          76,
+          108
+        ],
+        [
+          77,
+          109
+        ],
+        [
+          78,
+          110
+        ],
+        [
+          79,
+          111
+        ],
+        [
+          80,
+          112
+        ],
+        [
+          81,
+          113
+        ],
+        [
+          82,
+          114
+        ],
+        [
+          83,
+          115
+        ],
+        [
+          84,
+          116
+        ],
+        [
+          85,
+          117
+        ],
+        [
+          86,
+          118
+        ],
+        [
+          87,
+          119
+        ],
+        [
+          88,
+          120
+        ],
+        [
+          89,
+          121
+        ],
+        [
+          90,
+          122
+        ],
+        [
+          91,
+          123
+        ],
+        [
+          92,
+          124
+        ],
+        [
+          93,
+          125
+        ],
+        [
+          94,
+          126
+        ],
+        [
+          95,
+          127
+        ],
+        [
+          96,
+          128
+        ],
+        [
+          97,
+          129
+        ],
+        [
+          98,
+          130
+        ],
+        [
+          99,
+          131
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "dmem_req_resp_data",
+        "dmem_resp_valid",
+        "imem_req_resp_data",
+        "imem_resp_valid",
+        "reset"
+      ],
+      "fixed_pis": 68,
+      "aug_time_s": 0.21512085199992725,
+      "baseline_aug_time_s": 0.31495817699999407,
+      "accc_before": 101,
+      "accc_after": 101,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 3.347639,
+          "abc_wall_s": 3.4752946899999415,
+          "internal_check_s": 0.037596,
+          "internal_check_status": "FAIL",
+          "frames": 10,
+          "clauses": 837,
+          "invariant_clauses": 398,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=9935 Lift=46/160(neq=40,nz=14,nc=0) Regen=5 Pruned=40 CTL=94/78/10 ACCC=0(w=101,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/sodor5_miter_clean/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 9.056202751,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 4329,
+            "n_po": 1,
+            "raw_cubes": 398,
+            "closed_cubes": 17126,
+            "raw_output": "d/relic_reverify/evidence/sodor5_miter_clean/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpjk51kmyd/check.aig\"; &read \"/tmp/tmpjk51kmyd/check.aig\"; read \"/tmp/tmpjk51kmyd/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.14 sec"
+          },
+          "certificate_artifact": "artifacts/sodor5_miter_clean/A3.pla",
+          "certificate_artifact_sha256": "5500124110465fcb8fa4fe8858695ae5c86cbfeebba2de49543e7190ce4a7e6f",
+          "pipeline_wall_s": 12.74661829299987
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.900191,
+          "abc_wall_s": 3.0236511240000254,
+          "internal_check_s": 0.035682,
+          "internal_check_status": "FAIL",
+          "frames": 10,
+          "clauses": 682,
+          "invariant_clauses": 392,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=8029 Lift=49/141(neq=43,nz=12,nc=0) Regen=5 Pruned=37 CTL=77/63/9 ACCC=740(w=101,mux=52) WGfp=0/0(+0)",
+          "search_log": "artifacts/sodor5_miter_clean/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 9.498646711999982,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 4329,
+            "n_po": 1,
+            "raw_cubes": 392,
+            "closed_cubes": 17113,
+            "raw_output": "d/relic_reverify/evidence/sodor5_miter_clean/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp0_kf41oc/check.aig\"; &read \"/tmp/tmp0_kf41oc/check.aig\"; read \"/tmp/tmp0_kf41oc/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.14 sec"
+          },
+          "certificate_artifact": "artifacts/sodor5_miter_clean/A4.pla",
+          "certificate_artifact_sha256": "58f1faa0da868042299ba50246d339420c70f628860308b6cc3d4ebb8f815c2c",
+          "pipeline_wall_s": 12.737418687999934
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 2.981526,
+          "abc_wall_s": 3.073591889999989,
+          "internal_check_s": 0.033611,
+          "internal_check_status": "FAIL",
+          "frames": 10,
+          "clauses": 685,
+          "invariant_clauses": 395,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=8032 Lift=49/141(neq=43,nz=12,nc=0) Regen=5 Pruned=37 CTL=77/63/9 ACCC=752(w=101,mux=52) WGfp=1/1(+14)",
+          "search_log": "artifacts/sodor5_miter_clean/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 9.680930696000019,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 4329,
+            "n_po": 1,
+            "raw_cubes": 395,
+            "closed_cubes": 17116,
+            "raw_output": "d/relic_reverify/evidence/sodor5_miter_clean/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpjyzpff3q/check.aig\"; &read \"/tmp/tmpjyzpff3q/check.aig\"; read \"/tmp/tmpjyzpff3q/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.14 sec"
+          },
+          "certificate_artifact": "artifacts/sodor5_miter_clean/A5.pla",
+          "certificate_artifact_sha256": "f550ee263167af99352fdb11b7f54d8526e28bb4b0f1a9660e2b8d410eda094a",
+          "pipeline_wall_s": 12.969643437999935
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "author_secic3/verilog/sodor5_miter_clean.sv",
+      "rtl_sha256": "180b2579c8b443aaced79d4038329c8c4e9fbc2aa87b074d2961e060397a73e2"
+    },
+    "ct_mac_pipe_miter": {
+      "original_sha256": "a49fcc94a039979abbc6aa369a0470c77def560e1113e3c2aeeb62a1ccca1749",
+      "original_relation_sha256": "4c14c65a5cd2ae1fd8be4ae5771b472df1baf2b40156ca5a565f31cc312f0d2f",
+      "original_map_sha256": "558df6bcfe54d626f96240f89d1fcda8d1e6a89f14187a51dbaecba79c31b519",
+      "augmented_sha256": "c4da56a16b90f94e362000e873a2e5206b1fdeab872e2e896353fa91b86fa86f",
+      "augmented_relation_sha256": "edec5730fd4b12e42d6b4c23c902e4161e11bde10d0e55dd064139e20aeff6f9",
+      "secret_pi_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          19,
+          35
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          23,
+          39
+        ],
+        [
+          24,
+          40
+        ],
+        [
+          25,
+          41
+        ],
+        [
+          26,
+          42
+        ],
+        [
+          27,
+          43
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          29,
+          45
+        ],
+        [
+          30,
+          46
+        ],
+        [
+          31,
+          47
+        ],
+        [
+          32,
+          48
+        ],
+        [
+          33,
+          49
+        ],
+        [
+          34,
+          50
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "start",
+        "input_a"
+      ],
+      "fixed_pis": 19,
+      "aug_time_s": 0.4647593870000719,
+      "baseline_aug_time_s": 0.41503004200001214,
+      "accc_before": 5,
+      "accc_after": 5,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.161643,
+          "abc_wall_s": 0.21505619700008083,
+          "internal_check_s": 0.003045,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 131,
+          "invariant_clauses": 65,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1983 Lift=1/1(neq=1,nz=0,nc=0) Regen=1 Pruned=0 CTL=0/0/0 ACCC=0(w=5,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_mac_pipe_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.09569680300000982,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 288,
+            "n_po": 1,
+            "raw_cubes": 65,
+            "closed_cubes": 1214,
+            "raw_output": "ld/relic_reverify/evidence/ct_mac_pipe_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpmgm3te4_/check.aig\"; &read \"/tmp/tmpmgm3te4_/check.aig\"; read \"/tmp/tmpmgm3te4_/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/ct_mac_pipe_miter/A3.pla",
+          "certificate_artifact_sha256": "4fe336434f2454ddd99a3a9cb47e24a04441d327c527e809b1d207cb5c2c7771",
+          "pipeline_wall_s": 0.7755123870001626
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.165659,
+          "abc_wall_s": 0.21478531700006442,
+          "internal_check_s": 0.002633,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 131,
+          "invariant_clauses": 65,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1999 Lift=1/1(neq=1,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=41(w=5,mux=4) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_mac_pipe_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.0949626569999964,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 288,
+            "n_po": 1,
+            "raw_cubes": 65,
+            "closed_cubes": 1214,
+            "raw_output": "ld/relic_reverify/evidence/ct_mac_pipe_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpbwdwips_/check.aig\"; &read \"/tmp/tmpbwdwips_/check.aig\"; read \"/tmp/tmpbwdwips_/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/ct_mac_pipe_miter/A4.pla",
+          "certificate_artifact_sha256": "4fe336434f2454ddd99a3a9cb47e24a04441d327c527e809b1d207cb5c2c7771",
+          "pipeline_wall_s": 0.7745073610001327
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.163211,
+          "abc_wall_s": 0.21475612899996577,
+          "internal_check_s": 0.002568,
+          "internal_check_status": "PASS",
+          "frames": 7,
+          "clauses": 131,
+          "invariant_clauses": 65,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1999 Lift=1/1(neq=1,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=41(w=5,mux=4) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_mac_pipe_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.09388255999999728,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 288,
+            "n_po": 1,
+            "raw_cubes": 65,
+            "closed_cubes": 1214,
+            "raw_output": "ld/relic_reverify/evidence/ct_mac_pipe_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmphrn80r8e/check.aig\"; &read \"/tmp/tmphrn80r8e/check.aig\"; read \"/tmp/tmphrn80r8e/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.03 sec"
+          },
+          "certificate_artifact": "artifacts/ct_mac_pipe_miter/A5.pla",
+          "certificate_artifact_sha256": "4fe336434f2454ddd99a3a9cb47e24a04441d327c527e809b1d207cb5c2c7771",
+          "pipeline_wall_s": 0.773398076000035
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/ct_mac_pipe_miter.sv",
+      "rtl_sha256": "71c923a9444436cd242cc661f444238720dc6477184f94a732dfcad77cf9f3f8"
+    },
+    "ct_gf_round_miter": {
+      "original_sha256": "3f92a818aeb95d61fc7642cd6ae3359674b7315b1c926b5d6c0722945b8629c5",
+      "original_relation_sha256": "78e268079cf3f9da2f61f26e0e823c6dfff61a8af59b57cf4ab3b9d3afad6e36",
+      "original_map_sha256": "71b9f9a9cf68040e41acd00c7114c8f5df6c45e30f30b7b300f8fbba0bb1d8fd",
+      "augmented_sha256": "55f063c160dabdfd315112ce03cb0aaeaf538ff7608a06c39d690ec5c33b447e",
+      "augmented_relation_sha256": "93b0b695a44a4240ed0a440db27394f0fd6ea10f512d29557a8faeb76c8dc373",
+      "secret_pi_ports": [
+        "key_1",
+        "key_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          36,
+          68
+        ],
+        [
+          37,
+          69
+        ],
+        [
+          38,
+          70
+        ],
+        [
+          39,
+          71
+        ],
+        [
+          40,
+          72
+        ],
+        [
+          41,
+          73
+        ],
+        [
+          42,
+          74
+        ],
+        [
+          43,
+          75
+        ],
+        [
+          44,
+          76
+        ],
+        [
+          45,
+          77
+        ],
+        [
+          46,
+          78
+        ],
+        [
+          47,
+          79
+        ],
+        [
+          48,
+          80
+        ],
+        [
+          49,
+          81
+        ],
+        [
+          50,
+          82
+        ],
+        [
+          51,
+          83
+        ],
+        [
+          52,
+          84
+        ],
+        [
+          53,
+          85
+        ],
+        [
+          54,
+          86
+        ],
+        [
+          55,
+          87
+        ],
+        [
+          56,
+          88
+        ],
+        [
+          57,
+          89
+        ],
+        [
+          58,
+          90
+        ],
+        [
+          59,
+          91
+        ],
+        [
+          60,
+          92
+        ],
+        [
+          61,
+          93
+        ],
+        [
+          62,
+          94
+        ],
+        [
+          63,
+          95
+        ],
+        [
+          64,
+          96
+        ],
+        [
+          65,
+          97
+        ],
+        [
+          66,
+          98
+        ],
+        [
+          67,
+          99
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "start",
+        "mode",
+        "data"
+      ],
+      "fixed_pis": 36,
+      "aug_time_s": 0.37204337100001794,
+      "baseline_aug_time_s": 0.31483649399990554,
+      "accc_before": 5,
+      "accc_after": 5,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.093319,
+          "abc_wall_s": 0.16465647700010777,
+          "internal_check_s": 0.009588,
+          "internal_check_status": "PASS",
+          "frames": 11,
+          "clauses": 138,
+          "invariant_clauses": 130,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1183 Lift=2/2(neq=2,nz=0,nc=0) Regen=1 Pruned=0 CTL=0/0/0 ACCC=0(w=5,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_gf_round_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.07996081900000718,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 179,
+            "n_po": 1,
+            "raw_cubes": 130,
+            "closed_cubes": 910,
+            "raw_output": "ld/relic_reverify/evidence/ct_gf_round_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp91mp663c/check.aig\"; &read \"/tmp/tmp91mp663c/check.aig\"; read \"/tmp/tmp91mp663c/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.02 sec"
+          },
+          "certificate_artifact": "artifacts/ct_gf_round_miter/A3.pla",
+          "certificate_artifact_sha256": "bd2ed4a77e26a1bafbbe25b34c15a32bb7ee8354806443b05a6ff64b469bff5a",
+          "pipeline_wall_s": 0.6166606670001329
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.092825,
+          "abc_wall_s": 0.1651190750000069,
+          "internal_check_s": 0.009591,
+          "internal_check_status": "PASS",
+          "frames": 11,
+          "clauses": 138,
+          "invariant_clauses": 130,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1183 Lift=2/2(neq=2,nz=0,nc=0) Regen=1 Pruned=0 CTL=0/0/0 ACCC=564(w=5,mux=3) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_gf_round_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.08530808899990916,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 179,
+            "n_po": 1,
+            "raw_cubes": 130,
+            "closed_cubes": 910,
+            "raw_output": "ld/relic_reverify/evidence/ct_gf_round_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpdrh7k6xx/check.aig\"; &read \"/tmp/tmpdrh7k6xx/check.aig\"; read \"/tmp/tmpdrh7k6xx/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.02 sec"
+          },
+          "certificate_artifact": "artifacts/ct_gf_round_miter/A4.pla",
+          "certificate_artifact_sha256": "9d9d830c250a2d1ad41d1c470ed3e5547d7737e5ab665df92a9c89266fc6dbc0",
+          "pipeline_wall_s": 0.622470534999934
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.09268,
+          "abc_wall_s": 0.16472473400006038,
+          "internal_check_s": 0.009427,
+          "internal_check_status": "PASS",
+          "frames": 11,
+          "clauses": 138,
+          "invariant_clauses": 130,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=1183 Lift=2/2(neq=2,nz=0,nc=0) Regen=1 Pruned=0 CTL=0/0/0 ACCC=564(w=5,mux=3) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_gf_round_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.07933327699993242,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 179,
+            "n_po": 1,
+            "raw_cubes": 130,
+            "closed_cubes": 910,
+            "raw_output": "ld/relic_reverify/evidence/ct_gf_round_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp_sva9x5m/check.aig\"; &read \"/tmp/tmp_sva9x5m/check.aig\"; read \"/tmp/tmp_sva9x5m/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.02 sec"
+          },
+          "certificate_artifact": "artifacts/ct_gf_round_miter/A5.pla",
+          "certificate_artifact_sha256": "9d9d830c250a2d1ad41d1c470ed3e5547d7737e5ab665df92a9c89266fc6dbc0",
+          "pipeline_wall_s": 0.6161013820000107
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/ct_gf_round_miter.sv",
+      "rtl_sha256": "fa5a4d1a67682396e597208998edc8ff2846e09afcf31488f1da5bdb7048e727"
+    },
+    "ct_sqrt_iter_miter": {
+      "original_sha256": "50472357b744fe307146f537b9bea6d75c2d14511cda12c0ddb5cad052a77e7e",
+      "original_relation_sha256": "594256790b2fac871ebeaaed8b776fbfb2ff1f2a57a3a80fd9c02dcd4840da58",
+      "original_map_sha256": "306dcfc975cdc508caf5c72eb0702abda5492721e8fda9b080ce060fb759e712",
+      "augmented_sha256": "0d5823d6c6185a3e6cdb3f506c0e7cad11a012ef44facf630bf422ed8acce6be",
+      "augmented_relation_sha256": "bbd5bd66d6bfc44919666347df46daa3c831c000e5539588ecb36b8beb7ba903",
+      "secret_pi_ports": [
+        "x_1",
+        "x_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          4,
+          36
+        ],
+        [
+          5,
+          37
+        ],
+        [
+          6,
+          38
+        ],
+        [
+          7,
+          39
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          9,
+          41
+        ],
+        [
+          10,
+          42
+        ],
+        [
+          11,
+          43
+        ],
+        [
+          12,
+          44
+        ],
+        [
+          13,
+          45
+        ],
+        [
+          14,
+          46
+        ],
+        [
+          15,
+          47
+        ],
+        [
+          16,
+          48
+        ],
+        [
+          17,
+          49
+        ],
+        [
+          18,
+          50
+        ],
+        [
+          19,
+          51
+        ],
+        [
+          20,
+          52
+        ],
+        [
+          21,
+          53
+        ],
+        [
+          22,
+          54
+        ],
+        [
+          23,
+          55
+        ],
+        [
+          24,
+          56
+        ],
+        [
+          25,
+          57
+        ],
+        [
+          26,
+          58
+        ],
+        [
+          27,
+          59
+        ],
+        [
+          28,
+          60
+        ],
+        [
+          29,
+          61
+        ],
+        [
+          30,
+          62
+        ],
+        [
+          31,
+          63
+        ],
+        [
+          32,
+          64
+        ],
+        [
+          33,
+          65
+        ],
+        [
+          34,
+          66
+        ],
+        [
+          35,
+          67
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "start",
+        "input_en"
+      ],
+      "fixed_pis": 4,
+      "aug_time_s": 0.36468603799994526,
+      "baseline_aug_time_s": 0.36503193299995473,
+      "accc_before": 5,
+      "accc_after": 5,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 10.591874,
+          "abc_wall_s": 10.746573988999899,
+          "internal_check_s": 0.10853,
+          "internal_check_status": "PASS",
+          "frames": 34,
+          "clauses": 1542,
+          "invariant_clauses": 65,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=82864 Lift=34/1131(neq=22,nz=15,nc=0) Regen=7 Pruned=1081 CTL=1028/308/11 ACCC=0(w=5,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_sqrt_iter_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.19071329600001263,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 230,
+            "n_po": 1,
+            "raw_cubes": 65,
+            "closed_cubes": 976,
+            "raw_output": "d/relic_reverify/evidence/ct_sqrt_iter_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmp7sbt_chx/check.aig\"; &read \"/tmp/tmp7sbt_chx/check.aig\"; read \"/tmp/tmp7sbt_chx/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.13 sec"
+          },
+          "certificate_artifact": "artifacts/ct_sqrt_iter_miter/A3.pla",
+          "certificate_artifact_sha256": "27e6911096905fdb18d73bb3ec53ce5d926c4e28da3e85be6ee4a639fcdf9dbc",
+          "pipeline_wall_s": 11.301973322999856
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "TIMEOUT",
+          "returncode": 0,
+          "search_time_s": 90.005009,
+          "abc_wall_s": 90.70443936400011,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 17,
+          "clauses": 11151,
+          "invariant_clauses": null,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=561913 Lift=95/8961(neq=25,nz=88,nc=2) Regen=271 Pruned=114837 CTL=6760/1460/22 ACCC=71491(w=5,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/ct_sqrt_iter_miter/A4.log",
+          "certificate": "NOT_RUN",
+          "cert_time_s": null,
+          "pipeline_wall_s": 91.06912540200005
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 1.881222,
+          "abc_wall_s": 1.9786933380000846,
+          "internal_check_s": 0.034496,
+          "internal_check_status": "FAIL",
+          "frames": 21,
+          "clauses": 265,
+          "invariant_clauses": 15,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=7022 Lift=14/48(neq=14,nz=2,nc=0) Regen=1 Pruned=11 CTL=25/22/1 ACCC=493(w=5,mux=1) WGfp=5/32(+24)",
+          "search_log": "artifacts/ct_sqrt_iter_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.16505789300003926,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 230,
+            "n_po": 1,
+            "raw_cubes": 15,
+            "closed_cubes": 878,
+            "raw_output": "d/relic_reverify/evidence/ct_sqrt_iter_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmps1wzrarz/check.aig\"; &read \"/tmp/tmps1wzrarz/check.aig\"; read \"/tmp/tmps1wzrarz/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.11 sec"
+          },
+          "certificate_artifact": "artifacts/ct_sqrt_iter_miter/A5.pla",
+          "certificate_artifact_sha256": "49e137861ae60e86951d8ce4db5393fda364f80af764d71484df03cd66a59958",
+          "pipeline_wall_s": 2.508437269000069
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/ct_sqrt_iter_miter.sv",
+      "rtl_sha256": "01468f717932f9d057b9aa65f6232c5659a9dcc133f7e7233e9a2dc0eb93cb56"
+    },
+    "dualrail_spad_miter": {
+      "original_sha256": "5aca98769a3f3ec19d5febd4d0e3b7790424699b4266a11d99e55297bec98979",
+      "original_relation_sha256": "2594628e7d4f4e19b6604b016583bffb9314c5045cfa572601905c2b75f2a4c4",
+      "original_map_sha256": "3187f83721465cac9ec6fa03a8acc0bc60669557867d6f19f9600d845a84ef18",
+      "augmented_sha256": "2f56e4bd3f63a19596a381dbe28991338151c7fdf2ab4001870d526fd8c6b351",
+      "augmented_relation_sha256": "b095ac55977d2a0c47f860ceed58e8ca34725c72346b3c98b0483cfe696a0586",
+      "secret_pi_ports": [
+        "addr_1",
+        "addr_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          37,
+          39
+        ],
+        [
+          38,
+          40
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "write_en",
+        "write_dirty",
+        "write_valid",
+        "read_tag",
+        "write_tag",
+        "write_offset"
+      ],
+      "fixed_pis": 39,
+      "aug_time_s": 0.2643522660000599,
+      "baseline_aug_time_s": 0.2143520320000789,
+      "accc_before": 1,
+      "accc_after": 1,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.015943,
+          "abc_wall_s": 0.06441391500015925,
+          "internal_check_s": 0.000941,
+          "internal_check_status": "PASS",
+          "frames": 5,
+          "clauses": 30,
+          "invariant_clauses": 5,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=157 Lift=5/8(neq=3,nz=0,nc=2) Regen=0 Pruned=1 CTL=3/1/0 ACCC=0(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/dualrail_spad_miter/A3.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.06026753200012536,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 165,
+            "n_po": 1,
+            "raw_cubes": 5,
+            "closed_cubes": 471,
+            "raw_output": "/relic_reverify/evidence/dualrail_spad_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpt9sxvxh4/check.aig\"; &read \"/tmp/tmpt9sxvxh4/check.aig\"; read \"/tmp/tmpt9sxvxh4/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/dualrail_spad_miter/A3.pla",
+          "certificate_artifact_sha256": "5cde7701aa673aea5cd60bd149e18292cfe0ebe76295e5f99d3f4708c763765e",
+          "pipeline_wall_s": 0.3890337130003445
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.015792,
+          "abc_wall_s": 0.06431199899998319,
+          "internal_check_s": 0.001002,
+          "internal_check_status": "PASS",
+          "frames": 5,
+          "clauses": 30,
+          "invariant_clauses": 5,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=157 Lift=5/8(neq=3,nz=0,nc=2) Regen=0 Pruned=1 CTL=3/1/0 ACCC=6(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/dualrail_spad_miter/A4.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.055550789000108125,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 165,
+            "n_po": 1,
+            "raw_cubes": 5,
+            "closed_cubes": 471,
+            "raw_output": "/relic_reverify/evidence/dualrail_spad_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpoqmld6ew/check.aig\"; &read \"/tmp/tmpoqmld6ew/check.aig\"; read \"/tmp/tmpoqmld6ew/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/dualrail_spad_miter/A4.pla",
+          "certificate_artifact_sha256": "5cde7701aa673aea5cd60bd149e18292cfe0ebe76295e5f99d3f4708c763765e",
+          "pipeline_wall_s": 0.3842150540001512
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "UNSAT",
+          "returncode": 0,
+          "search_time_s": 0.01668,
+          "abc_wall_s": 0.06405989200015938,
+          "internal_check_s": 0.001081,
+          "internal_check_status": "PASS",
+          "frames": 5,
+          "clauses": 32,
+          "invariant_clauses": 7,
+          "cex_frame": null,
+          "symlift_stats_line": "SymLift: Orbit=159 Lift=5/8(neq=3,nz=0,nc=2) Regen=0 Pruned=1 CTL=3/1/0 ACCC=6(w=1,mux=0) WGfp=2/2(+10)",
+          "search_log": "artifacts/dualrail_spad_miter/A5.log",
+          "certificate": "PASS",
+          "cert_method": "inv_check",
+          "cert_time_s": 0.05326861800017468,
+          "certificate_detail": {
+            "valid": true,
+            "n_lat": 165,
+            "n_po": 1,
+            "raw_cubes": 7,
+            "closed_cubes": 471,
+            "raw_output": "/relic_reverify/evidence/dualrail_spad_miter/rel_aug.aig\"; fold;  write_aiger \"/tmp/tmpktl2b60q/check.aig\"; &read \"/tmp/tmpktl2b60q/check.aig\"; read \"/tmp/tmpktl2b60q/closed.pla\"; inv_put; inv_check;\".\n\nWarning: The network has no constraints.\nInvariant verification succeeded.    Time =     0.01 sec"
+          },
+          "certificate_artifact": "artifacts/dualrail_spad_miter/A5.pla",
+          "certificate_artifact_sha256": "b1b8738668be959d34b72deb06be15ac88223b3f4ee25e99a0cb34d6b5270ff8",
+          "pipeline_wall_s": 0.38168077600039396
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/dualrail_spad_miter.sv",
+      "rtl_sha256": "4abf4fd507f692acab3503eb121816136df5d5624a0afbbe988d2b3863af07ce"
+    },
+    "leaky_mac_miter": {
+      "original_sha256": "86e782e068858e7cbcf0bdf991e85eaccebe73b9bcd7af222c3153bd639efec4",
+      "original_relation_sha256": "ac8c058d01534538e0314f1d185bee887947feb6787f88d5a990942d08884641",
+      "original_map_sha256": "370a3acde95d379a83f1252259c43e79c9765b8312657ae4ed0250938af2b39c",
+      "augmented_sha256": "ba55b5068192f564d035ac1eab69477511dea21ab98208bac6211d6f98b32262",
+      "augmented_relation_sha256": "42e0a7c513603646350e91825ee73915c55c1671e3de4aac3e05b98dcd6bcad9",
+      "secret_pi_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          19,
+          35
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          21,
+          37
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          23,
+          39
+        ],
+        [
+          24,
+          40
+        ],
+        [
+          25,
+          41
+        ],
+        [
+          26,
+          42
+        ],
+        [
+          27,
+          43
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          29,
+          45
+        ],
+        [
+          30,
+          46
+        ],
+        [
+          31,
+          47
+        ],
+        [
+          32,
+          48
+        ],
+        [
+          33,
+          49
+        ],
+        [
+          34,
+          50
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "start",
+        "input_a"
+      ],
+      "fixed_pis": 19,
+      "aug_time_s": 0.46505654000020513,
+      "baseline_aug_time_s": 0.4148197899999104,
+      "accc_before": 5,
+      "accc_after": 5,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.025825,
+          "abc_wall_s": 0.06408310300002995,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 40,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=182 Lift=4/6(neq=4,nz=3,nc=1) Regen=0 Pruned=0 CTL=2/2/1 ACCC=0(w=5,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_mac_miter/A3.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A3.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A3.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "1799d928a64954601caabbc4c1b098d0f1847e93528a420c93aed5016b19daaa",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.03753950899999836,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_mac_miter/A3.original.cex",
+          "certificate_artifact_sha256": "1799d928a64954601caabbc4c1b098d0f1847e93528a420c93aed5016b19daaa",
+          "pipeline_wall_s": 0.5666791520002334
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.024491,
+          "abc_wall_s": 0.06400331400004688,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 40,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=182 Lift=4/6(neq=4,nz=3,nc=1) Regen=0 Pruned=0 CTL=2/2/1 ACCC=13(w=5,mux=4) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_mac_miter/A4.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A4.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A4.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "2749cf249aeef390fa5abf034cbb587adba390538fb448227d5fc4bc7195d4f4",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.036798725999915405,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_mac_miter/A4.original.cex",
+          "certificate_artifact_sha256": "2749cf249aeef390fa5abf034cbb587adba390538fb448227d5fc4bc7195d4f4",
+          "pipeline_wall_s": 0.5658585800001674
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.024625,
+          "abc_wall_s": 0.06445913199991082,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 40,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=182 Lift=4/6(neq=4,nz=3,nc=1) Regen=0 Pruned=0 CTL=2/2/1 ACCC=13(w=5,mux=4) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_mac_miter/A5.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A5.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_mac_miter/A5.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "2749cf249aeef390fa5abf034cbb587adba390538fb448227d5fc4bc7195d4f4",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.03591753399996378,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_mac_miter/A5.original.cex",
+          "certificate_artifact_sha256": "2749cf249aeef390fa5abf034cbb587adba390538fb448227d5fc4bc7195d4f4",
+          "pipeline_wall_s": 0.5654332060000797
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/leaky_mac_miter.sv",
+      "rtl_sha256": "fd4b050e8763eeec52e415730a3defccdd77c075bcb0a61cbdab290cdbcc9aa2"
+    },
+    "leaky_sqrt_miter": {
+      "original_sha256": "35eda7d2395834f5b9b9499175d01ca9040f563ec79216a15e1d1b88a4fa5468",
+      "original_relation_sha256": "e932fca6364ebd5eb91fa7f7a33d462411e6529d52acf1d97f8fd1d8371f0773",
+      "original_map_sha256": "000c51277b34cf78c1bb00c7fc0428b7d89ba2d1bb6ecf7ddc3ca383d254323e",
+      "augmented_sha256": "73db4c5358e7c22644e6d88707cd8fb4b7f3dd4dd2f741e8b58f005350e02c90",
+      "augmented_relation_sha256": "e66a92bb4640a403c18db1677e9252cedda6d0782d5909ccfd6e3049748c43cd",
+      "secret_pi_ports": [
+        "x_1",
+        "x_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          4,
+          36
+        ],
+        [
+          5,
+          37
+        ],
+        [
+          6,
+          38
+        ],
+        [
+          7,
+          39
+        ],
+        [
+          8,
+          40
+        ],
+        [
+          9,
+          41
+        ],
+        [
+          10,
+          42
+        ],
+        [
+          11,
+          43
+        ],
+        [
+          12,
+          44
+        ],
+        [
+          13,
+          45
+        ],
+        [
+          14,
+          46
+        ],
+        [
+          15,
+          47
+        ],
+        [
+          16,
+          48
+        ],
+        [
+          17,
+          49
+        ],
+        [
+          18,
+          50
+        ],
+        [
+          19,
+          51
+        ],
+        [
+          20,
+          52
+        ],
+        [
+          21,
+          53
+        ],
+        [
+          22,
+          54
+        ],
+        [
+          23,
+          55
+        ],
+        [
+          24,
+          56
+        ],
+        [
+          25,
+          57
+        ],
+        [
+          26,
+          58
+        ],
+        [
+          27,
+          59
+        ],
+        [
+          28,
+          60
+        ],
+        [
+          29,
+          61
+        ],
+        [
+          30,
+          62
+        ],
+        [
+          31,
+          63
+        ],
+        [
+          32,
+          64
+        ],
+        [
+          33,
+          65
+        ],
+        [
+          34,
+          66
+        ],
+        [
+          35,
+          67
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "start",
+        "input_en"
+      ],
+      "fixed_pis": 4,
+      "aug_time_s": 0.46558204300004036,
+      "baseline_aug_time_s": 0.41515944499997204,
+      "accc_before": 4,
+      "accc_after": 4,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.01339,
+          "abc_wall_s": 0.06418692200008991,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 1,
+          "clauses": 31,
+          "invariant_clauses": null,
+          "cex_frame": 1,
+          "symlift_stats_line": "SymLift: Orbit=32 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=4,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_sqrt_miter/A3.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A3.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A3.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+            "cex_frame": 1
+          },
+          "cert_time_s": 0.03521748699995442,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_sqrt_miter/A3.original.cex",
+          "certificate_artifact_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+          "pipeline_wall_s": 0.5649864520000847
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.013418,
+          "abc_wall_s": 0.06452311899988672,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 1,
+          "clauses": 31,
+          "invariant_clauses": null,
+          "cex_frame": 1,
+          "symlift_stats_line": "SymLift: Orbit=32 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=6(w=4,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_sqrt_miter/A4.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A4.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A4.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+            "cex_frame": 1
+          },
+          "cert_time_s": 0.03499888999999712,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_sqrt_miter/A4.original.cex",
+          "certificate_artifact_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+          "pipeline_wall_s": 0.5651040519999242
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.013516,
+          "abc_wall_s": 0.0642770819999896,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 1,
+          "clauses": 31,
+          "invariant_clauses": null,
+          "cex_frame": 1,
+          "symlift_stats_line": "SymLift: Orbit=32 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=6(w=4,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_sqrt_miter/A5.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A5.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_sqrt_miter/A5.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+            "cex_frame": 1
+          },
+          "cert_time_s": 0.035055884000030346,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_sqrt_miter/A5.original.cex",
+          "certificate_artifact_sha256": "2bb97630ed6b896f82419daa193c1f38178fe3e645298bf61cc0e2dcbc58c8c1",
+          "pipeline_wall_s": 0.5649150090000603
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/leaky_sqrt_miter.sv",
+      "rtl_sha256": "05e1216f59ddaefd9274dec277c4489e9517b0d325a314adaf4f2ba7f17dbee0"
+    },
+    "leaky_spad_miter": {
+      "original_sha256": "92a41f1be205b13f90af4b769d76cddbd2c45e02aa478089fc458774039c64f7",
+      "original_relation_sha256": "2594628e7d4f4e19b6604b016583bffb9314c5045cfa572601905c2b75f2a4c4",
+      "original_map_sha256": "3187f83721465cac9ec6fa03a8acc0bc60669557867d6f19f9600d845a84ef18",
+      "augmented_sha256": "171a292f733fd401ced464f222b95e4e97eded19d496c93b452e0e615ac327b8",
+      "augmented_relation_sha256": "b095ac55977d2a0c47f860ceed58e8ca34725c72346b3c98b0483cfe696a0586",
+      "secret_pi_ports": [
+        "addr_1",
+        "addr_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          37,
+          39
+        ],
+        [
+          38,
+          40
+        ]
+      ],
+      "shared_pi_ports": [
+        "clock",
+        "reset",
+        "write_en",
+        "write_dirty",
+        "write_valid",
+        "read_tag",
+        "write_tag",
+        "write_offset"
+      ],
+      "fixed_pis": 39,
+      "aug_time_s": 0.3146949469999072,
+      "baseline_aug_time_s": 0.2147565959999156,
+      "accc_before": 1,
+      "accc_after": 1,
+      "accc_removed": [],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.007969,
+          "abc_wall_s": 0.032889739999973244,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 2,
+          "clauses": 8,
+          "invariant_clauses": null,
+          "cex_frame": 2,
+          "symlift_stats_line": "SymLift: Orbit=23 Lift=2/2(neq=2,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_spad_miter/A3.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A3.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A3.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+            "cex_frame": 2
+          },
+          "cert_time_s": 0.03283366000005117,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_spad_miter/A3.original.cex",
+          "certificate_artifact_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+          "pipeline_wall_s": 0.3804183469999316
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.008083,
+          "abc_wall_s": 0.03179256500015981,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 2,
+          "clauses": 8,
+          "invariant_clauses": null,
+          "cex_frame": 2,
+          "symlift_stats_line": "SymLift: Orbit=23 Lift=2/2(neq=2,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=4(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_spad_miter/A4.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A4.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A4.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+            "cex_frame": 2
+          },
+          "cert_time_s": 0.03279307900015738,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_spad_miter/A4.original.cex",
+          "certificate_artifact_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+          "pipeline_wall_s": 0.3792805910002244
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.007993,
+          "abc_wall_s": 0.03197777900004439,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 2,
+          "clauses": 8,
+          "invariant_clauses": null,
+          "cex_frame": 2,
+          "symlift_stats_line": "SymLift: Orbit=23 Lift=2/2(neq=2,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=4(w=1,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_spad_miter/A5.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A5.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_spad_miter/A5.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+            "cex_frame": 2
+          },
+          "cert_time_s": 0.016709899000034056,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_spad_miter/A5.original.cex",
+          "certificate_artifact_sha256": "77495891f8f65ca57cd2ad345993783df53f80dccba01efdc6edb78d09b02ebb",
+          "pipeline_wall_s": 0.36338262499998564
+        }
+      },
+      "removed_rule_audit": [],
+      "rtl_path": "benchmarks/custom_suite/leaky_spad_miter.sv",
+      "rtl_sha256": "ad6cd24741142d168cdaf37037acb667e14e8fc5592958a5d100f89630a7190f"
+    },
+    "leaky_gcd_miter": {
+      "original_sha256": "dd320ab633fbbf8e27b1b38a0a7663f056f8dde870c750edfc84c118d1f14388",
+      "original_relation_sha256": "a52b57ee3e6cc2080e23fd7979eb02ee57ad17c460ffd941b796a0eea5b2a11b",
+      "original_map_sha256": "37693c12ab10304b905f74b207c87c3a994c7c8c03d805fd14e008b6c709ec7b",
+      "augmented_sha256": "6f7dfe9ccfaab873af76d1fe6c4ec2634ea346a5a28bed566003ab0dce6bc18f",
+      "augmented_relation_sha256": "bf030ec7c8888f2c4ac4fd40cd24c91563592cdd646250bd4c733ebeff2463f4",
+      "secret_pi_ports": [
+        "B_in_1",
+        "B_in_2"
+      ],
+      "secret_pi_pairs": [
+        [
+          11,
+          19
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          13,
+          21
+        ],
+        [
+          14,
+          22
+        ],
+        [
+          15,
+          23
+        ],
+        [
+          16,
+          24
+        ],
+        [
+          17,
+          25
+        ],
+        [
+          18,
+          26
+        ]
+      ],
+      "shared_pi_ports": [
+        "A_in",
+        "clock",
+        "gcd_start",
+        "reset"
+      ],
+      "fixed_pis": 11,
+      "aug_time_s": 0.4155683989999943,
+      "baseline_aug_time_s": 0.1644534609999937,
+      "accc_before": 3,
+      "accc_after": 2,
+      "accc_removed": [
+        "# accc 55 3 55 56 58 0"
+      ],
+      "accc_added": [],
+      "baseline_cache_rules_match": true,
+      "stages": {
+        "A3": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.008912,
+          "abc_wall_s": 0.06470589900004597,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 4,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=18 Lift=2/3(neq=2,nz=0,nc=1) Regen=0 Pruned=0 CTL=1/1/1 ACCC=0(w=2,mux=0) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_gcd_miter/A3.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A3.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A3.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "17640b8d38d35ff667c26f76df4d3775e14fa3199c2623811a826de084661ea7",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.01625160600019626,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_gcd_miter/A3.original.cex",
+          "certificate_artifact_sha256": "17640b8d38d35ff667c26f76df4d3775e14fa3199c2623811a826de084661ea7",
+          "pipeline_wall_s": 0.49652590400023655
+        },
+        "A4": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.008481,
+          "abc_wall_s": 0.06494740800008003,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 4,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=18 Lift=2/3(neq=2,nz=0,nc=1) Regen=0 Pruned=0 CTL=1/1/1 ACCC=11(w=2,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_gcd_miter/A4.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A4.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A4.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "53510c4157b4912d82c179ca834cc5249177ac0d8482ba63c657acef51f30b0e",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.016199518999883367,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_gcd_miter/A4.original.cex",
+          "certificate_artifact_sha256": "53510c4157b4912d82c179ca834cc5249177ac0d8482ba63c657acef51f30b0e",
+          "pipeline_wall_s": 0.4967153259999577
+        },
+        "A5": {
+          "flags": [
+            "-s",
+            "-O",
+            "-W",
+            "-K",
+            "-A",
+            "-U"
+          ],
+          "status": "SAT",
+          "returncode": 0,
+          "search_time_s": 0.008464,
+          "abc_wall_s": 0.06461705300012,
+          "internal_check_s": 0.0,
+          "internal_check_status": "NOT_RUN",
+          "frames": 3,
+          "clauses": 4,
+          "invariant_clauses": null,
+          "cex_frame": 3,
+          "symlift_stats_line": "SymLift: Orbit=18 Lift=2/3(neq=2,nz=0,nc=1) Regen=0 Pruned=0 CTL=1/1/1 ACCC=11(w=2,mux=1) WGfp=0/0(+0)",
+          "search_log": "artifacts/leaky_gcd_miter/A5.log",
+          "certificate": "PASS",
+          "certificate_detail": {
+            "valid": true,
+            "raw_output": "ABC command line: \"read \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/original.aig\"; fold; read_cex \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A5.original.cex\"; write_cex -a -t \"/home/k/work/FormalSecIC3_build/relic_reverify/evidence/leaky_gcd_miter/A5.replay.cex\"\".\n\nWarning: The network has no constraints.\nCounter-example verification succeeded.",
+            "original_cex_sha256": "53510c4157b4912d82c179ca834cc5249177ac0d8482ba63c657acef51f30b0e",
+            "cex_frame": 3
+          },
+          "cert_time_s": 0.03221033099998749,
+          "cert_method": "read_cex",
+          "certificate_artifact": "artifacts/leaky_gcd_miter/A5.original.cex",
+          "certificate_artifact_sha256": "53510c4157b4912d82c179ca834cc5249177ac0d8482ba63c657acef51f30b0e",
+          "pipeline_wall_s": 0.5123957830001018
+        }
+      },
+      "removed_rule_audit": [
+        {
+          "rule": "# accc 55 3 55 56 58 0",
+          "target": "__symlift_neq__copy1.a_q[0]",
+          "target_observer_next_literal": 1571,
+          "equal_latch_pairs": [
+            [
+              16,
+              51
+            ],
+            [
+              17,
+              52
+            ],
+            [
+              18,
+              53
+            ],
+            [
+              19,
+              43
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              21,
+              45
+            ],
+            [
+              22,
+              46
+            ],
+            [
+              23,
+              47
+            ],
+            [
+              24,
+              48
+            ],
+            [
+              25,
+              49
+            ],
+            [
+              26,
+              50
+            ],
+            [
+              27,
+              35
+            ],
+            [
+              28,
+              36
+            ],
+            [
+              29,
+              37
+            ],
+            [
+              30,
+              38
+            ],
+            [
+              31,
+              39
+            ],
+            [
+              32,
+              40
+            ],
+            [
+              33,
+              41
+            ],
+            [
+              34,
+              42
+            ]
+          ],
+          "nonfixed_pis_in_target_cone": [],
+          "miter_pi_to_augmented_variable": [
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "implication": "VALID_UNDER_PREMISES",
+          "query": "artifacts/leaky_gcd_miter/removed_accc_55.smt2",
+          "miter": "artifacts/leaky_gcd_miter/removed_accc_55.aig",
+          "solver_log": "artifacts/leaky_gcd_miter/removed_accc_55.log"
+        }
+      ],
+      "rtl_path": "benchmarks/custom_suite/leaky_gcd_miter.sv",
+      "rtl_sha256": "5d0703e138b7c763a761ffdeeeaf1862901dc66cc767806f481f0c1a95185afc"
+    }
+  },
+  "abc_source_commit": "be511b87643ea8dae5d1db6c4b0f6e436bad3156",
+  "abc_build_log": "abc_dev_build.log",
+  "abc_build_flags": "make -j8 OPTFLAGS='-O3 -Wno-implicit-function-declaration' ABC_USE_NO_READLINE=1 abc",
+  "abc_binary_path_wsl": "/home/k/work/FormalSecIC3_build/relic_reverify/abc_dev/abc",
+  "pre_fix_generator": "pre_fix_generator/augment_aig_rel.pyc",
+  "pre_fix_generator_python": "CPython 3.14",
+  "rule_audit_scope": "Exact combinational implications under recorded latch-equality premises. The fixed generator accepts structural congruence only.",
+  "arithmetic_verifier_commit": "92538bab297233de560687eac2b0a43a52151c20",
+  "arithmetic_verifier_sha256": "f5799e17fbbcb59482b99d36b29a7572e34991f724e0d3f545e134fe3d01a545",
+  "internal_check_interpretation": "The inherited check runs on the raw PDR cubes. Independent inv_check runs on the sigma-closed invariant with observer semantics.",
+  "regression_tests": {
+    "static_passed": 6,
+    "static_log": "accc_regression.log",
+    "dynamic_mux_smoke": [
+      {
+        "case": "public_mirror",
+        "mux_rules": 1,
+        "stats": "SymLift: Orbit=0 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=3,mux=1) WGfp=0/0(+0)",
+        "status": "PASS"
+      },
+      {
+        "case": "private_write",
+        "mux_rules": 0,
+        "stats": "SymLift: Orbit=0 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=3,mux=0) WGfp=0/0(+0)",
+        "status": "PASS"
+      },
+      {
+        "case": "private_enable",
+        "mux_rules": 0,
+        "stats": "SymLift: Orbit=0 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=3,mux=0) WGfp=0/0(+0)",
+        "status": "PASS"
+      },
+      {
+        "case": "polarity_mismatch",
+        "mux_rules": 0,
+        "stats": "SymLift: Orbit=0 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=3,mux=0) WGfp=0/0(+0)",
+        "status": "PASS"
+      },
+      {
+        "case": "legacy_rule",
+        "mux_rules": 0,
+        "stats": "SymLift: Orbit=0 Lift=0/0(neq=0,nz=0,nc=0) Regen=0 Pruned=0 CTL=0/0/0 ACCC=0(w=0,mux=0) WGfp=0/0(+0)",
+        "status": "PASS"
+      }
+    ],
+    "legacy_invalid_cases_reproduced": 3,
+    "legacy_invalid_cases_log": "legacy_accc_counterexamples.log"
+  },
+  "excluded_designs": {
+    "SE_leakymul_miter": "Outside the requested 16-design local matrix",
+    "rocket_clean": "Outside the requested 16-design local matrix"
+  },
+  "summary": {
+    "designs": 16,
+    "trials": 48,
+    "accc_before": 195,
+    "accc_after": 193,
+    "removed_rule_dispositions": {
+      "VALID_UNDER_PREMISES": 2
+    },
+    "statuses": {
+      "UNSAT": 30,
+      "TIMEOUT": 6,
+      "SAT": 12
+    },
+    "external_certificate_passes": {
+      "inv_check": 30,
+      "read_cex": 12
+    },
+    "internal_check_statuses": {
+      "PASS": 16,
+      "FAIL": 14,
+      "NOT_RUN": 18
+    },
+    "augmentation_total_s": 7.351080851000347,
+    "stages": {
+      "A3": {
+        "statuses": {
+          "UNSAT": 10,
+          "TIMEOUT": 2,
+          "SAT": 4
+        },
+        "search_total_s_with_timeouts": 230.206188,
+        "external_cert_total_s": 10.294336122000345
+      },
+      "A4": {
+        "statuses": {
+          "UNSAT": 9,
+          "TIMEOUT": 3,
+          "SAT": 4
+        },
+        "search_total_s_with_timeouts": 315.417479,
+        "external_cert_total_s": 10.620179733999862
+      },
+      "A5": {
+        "statuses": {
+          "UNSAT": 11,
+          "TIMEOUT": 1,
+          "SAT": 4
+        },
+        "search_total_s_with_timeouts": 102.34459899999999,
+        "external_cert_total_s": 11.079512889000057
+      }
+    }
+  },
+  "internal_check_smoke_all_stages": {
+    "design": "multiplier_miter",
+    "stages": {
+      "A0": {
+        "flags": [
+          "-s"
+        ],
+        "internal_check_s": 0.24923,
+        "check_output": "Verification of 4097 clauses has failed."
+      },
+      "A1": {
+        "flags": [
+          "-s",
+          "-O"
+        ],
+        "internal_check_s": 0.2513,
+        "check_output": "Verification of 4097 clauses has failed."
+      },
+      "A2": {
+        "flags": [
+          "-s",
+          "-O",
+          "-W"
+        ],
+        "internal_check_s": 0.006327,
+        "check_output": "Verification of invariant with 4 clauses was successful.  Time =     0.01 sec"
+      },
+      "A3": {
+        "flags": [
+          "-s",
+          "-O",
+          "-W",
+          "-K"
+        ],
+        "internal_check_s": 0.006612,
+        "check_output": "Verification of invariant with 4 clauses was successful.  Time =     0.01 sec"
+      },
+      "A4": {
+        "flags": [
+          "-s",
+          "-O",
+          "-W",
+          "-K",
+          "-A"
+        ],
+        "internal_check_s": 0.006587,
+        "check_output": "Verification of invariant with 4 clauses was successful.  Time =     0.01 sec"
+      },
+      "A5": {
+        "flags": [
+          "-s",
+          "-O",
+          "-W",
+          "-K",
+          "-A",
+          "-U"
+        ],
+        "internal_check_s": 0.006378,
+        "check_output": "Verification of invariant with 4 clauses was successful.  Time =     0.01 sec"
+      }
+    }
+  }
+}

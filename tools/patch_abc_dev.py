@@ -42,6 +42,10 @@ def replace_once(path: Path, old: str, new: str):
     old_n = old.replace("\r\n", "\n")
     new_n = new.replace("\r\n", "\n")
     n = txt.count(old_n)
+    if n == 0 and "// p->vEquivActMap = Vec_IntStart" in old_n:
+        # The frozen local checkout comments these two legacy allocations out.
+        old_n = old_n.replace("// p->vEquivAct", "p->vEquivAct")
+        n = txt.count(old_n)
     if n != 1:
         raise RuntimeError(f"{path}: expected 1 match, got {n} for snippet:\n{old_n[:240]}")
     path.write_text(txt.replace(old_n, new_n, 1), encoding="utf-8")
@@ -115,6 +119,7 @@ replace_once(
     int nAcccRules;
     int nMuxAcccRules;
     int nAcccClauses;
+    abctime tInternalInv;
     int nWordGfpCalls;
     int nWordGfpSucc;
     int nWordGfpClauses;""",
@@ -131,6 +136,31 @@ extern void Pdr_ManEnsureAcccForCube(Pdr_Man_t *p, int k, Pdr_Set_t *pCube);""",
 # -------------------------------------------------------------------------
 # 3. pdrMan.c: parse both legacy 4/6-col .relation and v3 multi-relational .relation
 # -------------------------------------------------------------------------
+replace_once(
+    DEV / "src/proof/pdr/pdrMan.c",
+    "int Pdr_ManReadRelations(char *pFileName, Aig_Man_t *pAig, Pdr_Man_t *p)",
+    """// Mirror an AIG edge without rewriting it. The AND table compares signed,
+// canonically ordered fanins exactly. NULL means the cone was not certified.
+static Aig_Obj_t * Pdr_ManAcccMirror( Aig_Man_t * pAig, Vec_Ptr_t * vMirror, Aig_Obj_t * pLit )
+{
+    Aig_Obj_t * pObj = Aig_Regular(pLit);
+    Aig_Obj_t * pMapped = (Aig_Obj_t *)Vec_PtrEntry(vMirror, Aig_ObjId(pObj));
+    if ( pMapped == NULL && Aig_ObjIsAnd(pObj) )
+    {
+        Aig_Obj_t * pLeft = Pdr_ManAcccMirror(pAig, vMirror, Aig_ObjChild0(pObj));
+        Aig_Obj_t * pRight = Pdr_ManAcccMirror(pAig, vMirror, Aig_ObjChild1(pObj));
+        if ( pLeft && pRight && Aig_Regular(pLeft) != Aig_Regular(pRight) )
+            pMapped = Aig_TableLookup(pAig, Aig_ObjCreateGhost(pAig, pLeft, pRight, AIG_OBJ_AND));
+        Vec_PtrWriteEntry(vMirror, Aig_ObjId(pObj), pMapped ? pMapped : Aig_Not(Aig_ManConst1(pAig)));
+    }
+    if ( pMapped == NULL || pMapped == Aig_Not(Aig_ManConst1(pAig)) )
+        return NULL;
+    return Aig_NotCond(pMapped, Aig_IsComplement(pLit));
+}
+
+int Pdr_ManReadRelations(char *pFileName, Aig_Man_t *pAig, Pdr_Man_t *p)""",
+)
+
 replace_once(
     DEV / "src/proof/pdr/pdrMan.c",
     """    char line[256];
@@ -171,7 +201,9 @@ replace_once(
         }
     }""",
     """    char line[1024];
-    int isV3 = 0, isV4 = 0;
+    int isV3 = 0, isV4 = 0, hasStructuralAccc = 0;
+    int nPis = Saig_ManPiNum(pAig);
+    Vec_Int_t *vSymPi;
     int nzPred, ncomplPred, neqPartner, ncPartner;
     if (fgets(line, sizeof(line), pFile) == NULL)
     {
@@ -211,6 +243,7 @@ replace_once(
     p->nAcccRules = 0;
     p->nMuxAcccRules = 0;
     p->nAcccClauses = 0;
+    vSymPi = Vec_IntStartFull(nPis);
     p->iLiveReg = -1;
     p->nNzPredicates = 0;
     p->nNcomplPredicates = 0;
@@ -219,6 +252,7 @@ replace_once(
     {
         isV3 = 1;
         if (strstr(line, "symlift_v4") != NULL) isV4 = 1;
+        hasStructuralAccc = strstr(line, " accc_structural=1") != NULL;
         char *sl = strstr(line, "s_live=");
         if (sl != NULL)
         {
@@ -234,7 +268,19 @@ replace_once(
     p->nEqinitPredicates = 0;
     while (fgets(line, sizeof(line), pFile))
     {
-        if (strncmp(line, "# accc ", 7) == 0)
+        if (strncmp(line, "# sym_pi ", 9) == 0)
+        {
+            int pi, partner, previous;
+            if (hasStructuralAccc && sscanf(line + 9, "%d %d", &pi, &partner) == 2 &&
+                pi >= 0 && pi < nPis && partner >= 0 && partner < nPis)
+            {
+                previous = Vec_IntEntry(vSymPi, pi);
+                Vec_IntWriteEntry(vSymPi, pi, (previous == -1 || previous == partner) ? partner : -2);
+            }
+            continue;
+        }
+        // Relations produced by older, support-only generators cannot enable ACCC.
+        if (hasStructuralAccc && strncmp(line, "# accc ", 7) == 0)
         {
             char *tok = strtok(line + 7, " \\t\\r\\n");
             if (tok != NULL)
@@ -332,11 +378,25 @@ replace_once(
         }
     }
     // Mux-ACCC detector: for each ACCC-certified word qW, check if every bit is ITE(en, data, lo)
-    if (p->nAcccRules > 0 && p->vAcccPredToRule != NULL && p->vEquivMap != NULL && p->vSymMap != NULL)
+    if (p->pPars->fAccc && p->nAcccRules > 0)
     {
         int qW, b;
         int nRegs = Aig_ManRegNum(pAig);
-        int nPis = Saig_ManPiNum(pAig);
+        Vec_Ptr_t *vMirror = Vec_PtrStart(Aig_ManObjNumMax(pAig));
+        Aig_Obj_t *pConst = Aig_ManConst1(pAig);
+        Vec_PtrWriteEntry(vMirror, Aig_ObjId(pConst), pConst);
+        for (b = 0; b < nPis; b++)
+            if (Vec_IntEntry(vSymPi, b) == b)
+            {
+                Aig_Obj_t *pPi = Aig_ManCi(pAig, b);
+                Vec_PtrWriteEntry(vMirror, Aig_ObjId(pPi), pPi);
+            }
+        for (b = 0; b < nRegs; b++)
+        {
+            int sb = Vec_IntEntry(p->vSymMap, b);
+            if (sb >= 0 && sb < nRegs && Vec_IntEntry(p->vSymMap, sb) == b)
+                Vec_PtrWriteEntry(vMirror, Aig_ObjId(Saig_ManLo(pAig, b)), Saig_ManLo(pAig, sb));
+        }
         for (qW = 0; qW < nRegs; qW++)
         {
             if (Vec_IntEntry(p->vAcccPredToRule, qW) < 0)
@@ -349,8 +409,10 @@ replace_once(
             {
                 if (Vec_IntEntry(p->vEquivMap, b) != qW) continue;
                 int sb = Vec_IntEntry(p->vSymMap, b);
-                if (p->vNeqPartner != NULL && Vec_IntEntry(p->vNeqPartner, b) != sb) { allOk = 0; break; }
-                if (sb <= b) continue;
+                if (sb < 0 || sb >= nRegs || sb == b || Vec_IntEntry(p->vSymMap, sb) != b ||
+                    Vec_IntEntry(p->vEquivMap, sb) != qW || Vec_IntEntry(p->vNeqPartner, b) != sb)
+                    { allOk = 0; break; }
+                if (sb < b) continue;
                 nBits++;
                 int side;
                 for (side = 0; side < 2; side++)
@@ -397,10 +459,24 @@ replace_once(
                     }
                 }
             }
-            if (allOk && nBits >= 2 && en1 != NULL && en2 != NULL && rst1 == rst2)
+            if (allOk && nBits >= 2)
             {
-                // DFS latch support of vF1 (write-data cone ONLY!)
-                Vec_Int_t *vL1 = Vec_IntAlloc(64), *vL2 = Vec_IntAlloc(64);
+                // Separate guards already condition on both enables. Require fixed PIs
+                // and mirrored structure there too, and inspect any common reset guard.
+                allOk = rst1 == rst2 && Pdr_ManAcccMirror(pAig, vMirror, en1) == en2 &&
+                        (rst1 == NULL || Pdr_ManAcccMirror(pAig, vMirror, rst1) == rst1);
+                for (int i = 0; i < nBits && allOk; i++)
+                {
+                    Aig_Obj_t *f1 = (Aig_Obj_t *)Vec_PtrEntry(vF1, i);
+                    Aig_Obj_t *f2 = (Aig_Obj_t *)Vec_PtrEntry(vF2, i);
+                    allOk = Pdr_ManAcccMirror(pAig, vMirror, f1) == f2 &&
+                            Pdr_ManAcccMirror(pAig, vMirror, f2) == f1;
+                }
+            }
+            if (allOk && nBits >= 2)
+            {
+                // Collect premises only after checking each pair of write cones.
+                Vec_Int_t *vL1 = Vec_IntAlloc(64);
                 Vec_Ptr_t *vStk = Vec_PtrAlloc(256);
                 Aig_ManIncrementTravId(pAig);
                 Aig_Obj_t *pCur;
@@ -422,33 +498,6 @@ replace_once(
                         Vec_PtrPush(vStk, Aig_ObjFanin1(u));
                     }
                 }
-                Aig_ManIncrementTravId(pAig);
-                Vec_PtrForEachEntry(Aig_Obj_t *, vF2, pCur, fi) Vec_PtrPush(vStk, Aig_Regular(pCur));
-                while (Vec_PtrSize(vStk) > 0)
-                {
-                    Aig_Obj_t *u = (Aig_Obj_t *)Vec_PtrPop(vStk);
-                    if (Aig_ObjIsTravIdCurrent(pAig, u) || Aig_ObjIsConst1(u)) continue;
-                    Aig_ObjSetTravIdCurrent(pAig, u);
-                    if (Aig_ObjIsCi(u))
-                    {
-                        if (Saig_ObjIsLo(pAig, u))
-                            Vec_IntPush(vL2, Aig_ObjCioId(u) - nPis);
-                    }
-                    else if (Aig_ObjIsNode(u))
-                    {
-                        Vec_PtrPush(vStk, Aig_ObjFanin0(u));
-                        Vec_PtrPush(vStk, Aig_ObjFanin1(u));
-                    }
-                }
-                // Verify exact sigma-symmetric latch support on write-data cone
-                int symMatch = (Vec_IntSize(vL1) == Vec_IntSize(vL2));
-                if (symMatch)
-                {
-                    int li, lid;
-                    Vec_IntForEachEntry(vL1, lid, li)
-                        if (Vec_IntFind(vL2, Vec_IntEntry(p->vSymMap, lid)) == -1) { symMatch = 0; break; }
-                }
-                if (symMatch)
                 {
                     int mIdx = p->nMuxAcccRules++;
                     Vec_IntWriteEntry(p->vMuxPredToRule, qW, mIdx);
@@ -484,12 +533,14 @@ replace_once(
                         }
                     }
                 }
-                Vec_IntFree(vL1); Vec_IntFree(vL2); Vec_PtrFree(vStk);
+                Vec_IntFree(vL1); Vec_PtrFree(vStk);
             }
             Vec_PtrFree(vF1);
             Vec_PtrFree(vF2);
         }
-    }""",
+        Vec_PtrFree(vMirror);
+    }
+    Vec_IntFree(vSymPi);""",
 )
 
 replace_once(
@@ -2076,8 +2127,25 @@ replace_once(
     DEV / "src/proof/pdr/pdrCore.c",
     """            if (!p->pPars->fSilent)
                 Pdr_ManVerifyInvariant(p);""",
-    """            if (!p->pPars->fSilent && !p->pPars->fAccc)
-                Pdr_ManVerifyInvariant(p);""",
+    """            if (!p->pPars->fSilent)
+            {
+                abctime startCheck = Abc_Clock();
+                Pdr_ManVerifyInvariant(p);
+                p->tInternalInv += Abc_Clock() - startCheck;
+            }""",
+)
+
+replace_once(
+    DEV / "src/proof/pdr/pdrCore.c",
+    """    RetValue = Pdr_ManSolveInt(p);
+    if (RetValue == 0)""",
+    """    RetValue = Pdr_ManSolveInt(p);
+    if (!pPars->fSilent)
+        Abc_Print(1, "PdrTiming: search_s=%.6f internal_check_s=%.6f frames=%d frame_clauses=%d\\n",
+                  (double)(Abc_Clock() - clk - p->tInternalInv) / CLOCKS_PER_SEC,
+                  (double)p->tInternalInv / CLOCKS_PER_SEC,
+                  Vec_PtrSize(p->vSolvers) - 1, Vec_VecSizeSize(p->vClauses));
+    if (RetValue == 0)""",
 )
 
 # -------------------------------------------------------------------------

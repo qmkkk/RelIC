@@ -39,6 +39,27 @@ Solver outcomes and independent checks are always recorded separately:
 - Across our archived 3600 s evaluation, reference ABC directly accepts **13/14** safe candidates (9/10 DATE 2026 author benchmarks including the 9,701-latch Rocket miter, plus 4/4 custom safe benchmarks), and **36/36** negative-control witnesses replay at their designated output and cycle on their recorded solver inputs.
 - For `FP_MUL`, `tools/certify_fpmul_w520_btor.py` verifies RTL-level product congruence for `w520`; mapped-netlist cofactor equivalence on the synthesized AIGER remains an explicit open boundary.
 
+
+## Soundness Regression Suite & Executable Verifiers
+
+To guard against spurious congruence rules and confirm end-to-end model correspondence:
+
+```bash
+# 1. Run ACCC & Mux-ACCC soundness regression suite (6 static + 5 dynamic checks,
+#    including the 2-bit swapped-PI counterexample r1'=(p & ~q), r2'=(q & ~p))
+python3 tests/test_accc_soundness.py
+
+# 2. Verify bit-for-bit original <-> augmented AIGER binding (zero observer fanout,
+#    identical original cones/PIs/POs/constraints, and all-zero initialization)
+python3 tools/verify_model_binding.py --help
+
+# 3. Verify non-vacuity on safe AIGER miters via bounded model checking (unequal secrets
+#    with active copies satisfying folded assumptions)
+python3 tools/check_nonvacuity.py --help
+```
+
+Archived workstation verification reports (`16/16` model-binding PASS, `12/12` non-vacuity PASS, `48` unconfounded `A3`--`A5` trials with `30/30` `inv_check` PASS and `12/12` original-miter `read_cex` PASS) are in `results_archive/local_soundness_reverify/`.
+
 ## License
 
 RelIC contributions are released under the MIT license ([LICENSE](LICENSE)). The ABC portions retain their original license notice in [LICENSE-ABC.txt](LICENSE-ABC.txt). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream sources.

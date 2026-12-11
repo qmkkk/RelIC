@@ -1,0 +1,1463 @@
+{
+  "passed": 16,
+  "total": 16,
+  "designs": {
+    "cache_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "b2f34f2a2c847010436373f3552d3105ceb538d14b342a9a7d143a36a6431158",
+      "augmented_sha256": "8837bc8effdb7aa656f3ee65d6195b2ee360d02266f2a252cb2d5c4994569256",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 220,
+      "named_primary_inputs": 0,
+      "original_latches": 719,
+      "augmented_latches": 804,
+      "observer_latches": 85,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 804,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "b2f34f2a2c847010436373f3552d3105ceb538d14b342a9a7d143a36a6431158",
+        "augmented_sha256": "f5dfc6d27333b7c5cb477daf858a9a412132bc9f67810284c30954d4989cb1e8",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 220,
+        "named_primary_inputs": 0,
+        "original_latches": 719,
+        "augmented_latches": 719,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 719,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "f5dfc6d27333b7c5cb477daf858a9a412132bc9f67810284c30954d4989cb1e8",
+        "augmented_sha256": "8837bc8effdb7aa656f3ee65d6195b2ee360d02266f2a252cb2d5c4994569256",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 220,
+        "named_primary_inputs": 0,
+        "original_latches": 719,
+        "augmented_latches": 804,
+        "observer_latches": 85,
+        "original_explicit_reset_fields": 719,
+        "augmented_explicit_reset_fields": 804,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "ct_gf_round_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "3f92a818aeb95d61fc7642cd6ae3359674b7315b1c926b5d6c0722945b8629c5",
+      "augmented_sha256": "55f063c160dabdfd315112ce03cb0aaeaf538ff7608a06c39d690ec5c33b447e",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 100,
+      "named_primary_inputs": 0,
+      "original_latches": 157,
+      "augmented_latches": 179,
+      "observer_latches": 22,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 179,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "3f92a818aeb95d61fc7642cd6ae3359674b7315b1c926b5d6c0722945b8629c5",
+        "augmented_sha256": "4bff5fcfb6551e47c0fa92919d8b6f661db1ca1df60f487361dff7841c8afdea",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 100,
+        "named_primary_inputs": 0,
+        "original_latches": 157,
+        "augmented_latches": 157,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 157,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "4bff5fcfb6551e47c0fa92919d8b6f661db1ca1df60f487361dff7841c8afdea",
+        "augmented_sha256": "55f063c160dabdfd315112ce03cb0aaeaf538ff7608a06c39d690ec5c33b447e",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 100,
+        "named_primary_inputs": 0,
+        "original_latches": 157,
+        "augmented_latches": 179,
+        "observer_latches": 22,
+        "original_explicit_reset_fields": 157,
+        "augmented_explicit_reset_fields": 179,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "ct_mac_pipe_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "a49fcc94a039979abbc6aa369a0470c77def560e1113e3c2aeeb62a1ccca1749",
+      "augmented_sha256": "c4da56a16b90f94e362000e873a2e5206b1fdeab872e2e896353fa91b86fa86f",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 51,
+      "named_primary_inputs": 0,
+      "original_latches": 263,
+      "augmented_latches": 288,
+      "observer_latches": 25,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 288,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "a49fcc94a039979abbc6aa369a0470c77def560e1113e3c2aeeb62a1ccca1749",
+        "augmented_sha256": "648a5401064dae3d0ec2673b2c855c98c76dd0e8241f454ea948276526dcccfc",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 51,
+        "named_primary_inputs": 0,
+        "original_latches": 263,
+        "augmented_latches": 263,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 263,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "648a5401064dae3d0ec2673b2c855c98c76dd0e8241f454ea948276526dcccfc",
+        "augmented_sha256": "c4da56a16b90f94e362000e873a2e5206b1fdeab872e2e896353fa91b86fa86f",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 51,
+        "named_primary_inputs": 0,
+        "original_latches": 263,
+        "augmented_latches": 288,
+        "observer_latches": 25,
+        "original_explicit_reset_fields": 263,
+        "augmented_explicit_reset_fields": 288,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "ct_sqrt_iter_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "50472357b744fe307146f537b9bea6d75c2d14511cda12c0ddb5cad052a77e7e",
+      "augmented_sha256": "0d5823d6c6185a3e6cdb3f506c0e7cad11a012ef44facf630bf422ed8acce6be",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 68,
+      "named_primary_inputs": 0,
+      "original_latches": 205,
+      "augmented_latches": 230,
+      "observer_latches": 25,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 230,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "50472357b744fe307146f537b9bea6d75c2d14511cda12c0ddb5cad052a77e7e",
+        "augmented_sha256": "0a93e81f0fcb232f02e1226f0ddfe41d458a86ba6ca95de1aa111c2c502834f7",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 68,
+        "named_primary_inputs": 0,
+        "original_latches": 205,
+        "augmented_latches": 205,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 205,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "0a93e81f0fcb232f02e1226f0ddfe41d458a86ba6ca95de1aa111c2c502834f7",
+        "augmented_sha256": "0d5823d6c6185a3e6cdb3f506c0e7cad11a012ef44facf630bf422ed8acce6be",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 68,
+        "named_primary_inputs": 0,
+        "original_latches": 205,
+        "augmented_latches": 230,
+        "observer_latches": 25,
+        "original_explicit_reset_fields": 205,
+        "augmented_explicit_reset_fields": 230,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "dualrail_spad_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "5aca98769a3f3ec19d5febd4d0e3b7790424699b4266a11d99e55297bec98979",
+      "augmented_sha256": "2f56e4bd3f63a19596a381dbe28991338151c7fdf2ab4001870d526fd8c6b351",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 43,
+      "named_primary_inputs": 0,
+      "original_latches": 147,
+      "augmented_latches": 165,
+      "observer_latches": 18,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 165,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "5aca98769a3f3ec19d5febd4d0e3b7790424699b4266a11d99e55297bec98979",
+        "augmented_sha256": "c9b5a27826c8de568ea553ee02ba407275a7ed7dbbffbae000ee724e034addfd",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 43,
+        "named_primary_inputs": 0,
+        "original_latches": 147,
+        "augmented_latches": 147,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 147,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "c9b5a27826c8de568ea553ee02ba407275a7ed7dbbffbae000ee724e034addfd",
+        "augmented_sha256": "2f56e4bd3f63a19596a381dbe28991338151c7fdf2ab4001870d526fd8c6b351",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 43,
+        "named_primary_inputs": 0,
+        "original_latches": 147,
+        "augmented_latches": 165,
+        "observer_latches": 18,
+        "original_explicit_reset_fields": 147,
+        "augmented_explicit_reset_fields": 165,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "gcd_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "7a1985608f2faabcf78dbbd542e6ff094ce3f9287d9bc99fb2e11fe2c0f6b814",
+      "augmented_sha256": "ea786ef69a652a955b3d6d4c487e5439732b890a2c30563324365344bdf438da",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 27,
+      "named_primary_inputs": 0,
+      "original_latches": 39,
+      "augmented_latches": 52,
+      "observer_latches": 13,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 52,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "7a1985608f2faabcf78dbbd542e6ff094ce3f9287d9bc99fb2e11fe2c0f6b814",
+        "augmented_sha256": "769ddc85e33378cbfb95b96db0147fbe556c1dbfe6e54b2b663107a5129d3e76",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 27,
+        "named_primary_inputs": 0,
+        "original_latches": 39,
+        "augmented_latches": 39,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 39,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "769ddc85e33378cbfb95b96db0147fbe556c1dbfe6e54b2b663107a5129d3e76",
+        "augmented_sha256": "ea786ef69a652a955b3d6d4c487e5439732b890a2c30563324365344bdf438da",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 27,
+        "named_primary_inputs": 0,
+        "original_latches": 39,
+        "augmented_latches": 52,
+        "observer_latches": 13,
+        "original_explicit_reset_fields": 39,
+        "augmented_explicit_reset_fields": 52,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "leaky_gcd_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "dd320ab633fbbf8e27b1b38a0a7663f056f8dde870c750edfc84c118d1f14388",
+      "augmented_sha256": "6f7dfe9ccfaab873af76d1fe6c4ec2634ea346a5a28bed566003ab0dce6bc18f",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 27,
+      "named_primary_inputs": 0,
+      "original_latches": 54,
+      "augmented_latches": 71,
+      "observer_latches": 17,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 71,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "dd320ab633fbbf8e27b1b38a0a7663f056f8dde870c750edfc84c118d1f14388",
+        "augmented_sha256": "0176b926ac6f0298ef57c881a041d42da57d2a53f6db78224931c5bae9cd41d9",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 27,
+        "named_primary_inputs": 0,
+        "original_latches": 54,
+        "augmented_latches": 54,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 54,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "0176b926ac6f0298ef57c881a041d42da57d2a53f6db78224931c5bae9cd41d9",
+        "augmented_sha256": "6f7dfe9ccfaab873af76d1fe6c4ec2634ea346a5a28bed566003ab0dce6bc18f",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 27,
+        "named_primary_inputs": 0,
+        "original_latches": 54,
+        "augmented_latches": 71,
+        "observer_latches": 17,
+        "original_explicit_reset_fields": 54,
+        "augmented_explicit_reset_fields": 71,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "leaky_mac_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "86e782e068858e7cbcf0bdf991e85eaccebe73b9bcd7af222c3153bd639efec4",
+      "augmented_sha256": "ba55b5068192f564d035ac1eab69477511dea21ab98208bac6211d6f98b32262",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 51,
+      "named_primary_inputs": 0,
+      "original_latches": 263,
+      "augmented_latches": 288,
+      "observer_latches": 25,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 288,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "86e782e068858e7cbcf0bdf991e85eaccebe73b9bcd7af222c3153bd639efec4",
+        "augmented_sha256": "745cd529d85ff3a730f453fdbcad498398fa68f125e4fd7d3bd4bd4b12997e7c",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 51,
+        "named_primary_inputs": 0,
+        "original_latches": 263,
+        "augmented_latches": 263,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 263,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "745cd529d85ff3a730f453fdbcad498398fa68f125e4fd7d3bd4bd4b12997e7c",
+        "augmented_sha256": "ba55b5068192f564d035ac1eab69477511dea21ab98208bac6211d6f98b32262",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 51,
+        "named_primary_inputs": 0,
+        "original_latches": 263,
+        "augmented_latches": 288,
+        "observer_latches": 25,
+        "original_explicit_reset_fields": 263,
+        "augmented_explicit_reset_fields": 288,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "leaky_spad_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "92a41f1be205b13f90af4b769d76cddbd2c45e02aa478089fc458774039c64f7",
+      "augmented_sha256": "171a292f733fd401ced464f222b95e4e97eded19d496c93b452e0e615ac327b8",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 43,
+      "named_primary_inputs": 0,
+      "original_latches": 147,
+      "augmented_latches": 165,
+      "observer_latches": 18,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 165,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "92a41f1be205b13f90af4b769d76cddbd2c45e02aa478089fc458774039c64f7",
+        "augmented_sha256": "916781b9cf53b47fa4447a846d256ab25ac59e78ac253e1a6248daec8c1aea24",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 43,
+        "named_primary_inputs": 0,
+        "original_latches": 147,
+        "augmented_latches": 147,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 147,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "916781b9cf53b47fa4447a846d256ab25ac59e78ac253e1a6248daec8c1aea24",
+        "augmented_sha256": "171a292f733fd401ced464f222b95e4e97eded19d496c93b452e0e615ac327b8",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 43,
+        "named_primary_inputs": 0,
+        "original_latches": 147,
+        "augmented_latches": 165,
+        "observer_latches": 18,
+        "original_explicit_reset_fields": 147,
+        "augmented_explicit_reset_fields": 165,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "leaky_sqrt_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "35eda7d2395834f5b9b9499175d01ca9040f563ec79216a15e1d1b88a4fa5468",
+      "augmented_sha256": "73db4c5358e7c22644e6d88707cd8fb4b7f3dd4dd2f741e8b58f005350e02c90",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 68,
+      "named_primary_inputs": 0,
+      "original_latches": 207,
+      "augmented_latches": 229,
+      "observer_latches": 22,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 229,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "35eda7d2395834f5b9b9499175d01ca9040f563ec79216a15e1d1b88a4fa5468",
+        "augmented_sha256": "a77b1c946999fb45472b17b4b809e75ddec44579034fed029e444b553595c127",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 68,
+        "named_primary_inputs": 0,
+        "original_latches": 207,
+        "augmented_latches": 207,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 207,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "a77b1c946999fb45472b17b4b809e75ddec44579034fed029e444b553595c127",
+        "augmented_sha256": "73db4c5358e7c22644e6d88707cd8fb4b7f3dd4dd2f741e8b58f005350e02c90",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 68,
+        "named_primary_inputs": 0,
+        "original_latches": 207,
+        "augmented_latches": 229,
+        "observer_latches": 22,
+        "original_explicit_reset_fields": 207,
+        "augmented_explicit_reset_fields": 229,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "multiplier_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "bf4a0164b1cb247904ec212d525cbddb722df64290d8d96b45eb297a564bf9d1",
+      "augmented_sha256": "3f3afb95a654200c6962e3f876d58c86ddaa16247b3eacd63fbedff623e17a6b",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 194,
+      "named_primary_inputs": 0,
+      "original_latches": 531,
+      "augmented_latches": 554,
+      "observer_latches": 23,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 554,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "bf4a0164b1cb247904ec212d525cbddb722df64290d8d96b45eb297a564bf9d1",
+        "augmented_sha256": "089011c15c5e7fd8ef33814dfefb031fb47e6b5c05c303fade2247c889521fb8",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 194,
+        "named_primary_inputs": 0,
+        "original_latches": 531,
+        "augmented_latches": 531,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 531,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "089011c15c5e7fd8ef33814dfefb031fb47e6b5c05c303fade2247c889521fb8",
+        "augmented_sha256": "3f3afb95a654200c6962e3f876d58c86ddaa16247b3eacd63fbedff623e17a6b",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 194,
+        "named_primary_inputs": 0,
+        "original_latches": 531,
+        "augmented_latches": 554,
+        "observer_latches": 23,
+        "original_explicit_reset_fields": 531,
+        "augmented_explicit_reset_fields": 554,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "rsa_modexp_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "52ba889df21471ed1f0b59bfb23c920d0db16d5aaa49fc30522e38399588f633",
+      "augmented_sha256": "47912e9b4649a1d26e7d6b65851cf285b6ac6e3b97698c6393048f7e61912509",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 258,
+      "named_primary_inputs": 0,
+      "original_latches": 133,
+      "augmented_latches": 142,
+      "observer_latches": 9,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 142,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "52ba889df21471ed1f0b59bfb23c920d0db16d5aaa49fc30522e38399588f633",
+        "augmented_sha256": "36670cc8731efb9306d0d44ef7bed9d17aff0c39a2ad7804cb66eb94820c53c3",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 258,
+        "named_primary_inputs": 0,
+        "original_latches": 133,
+        "augmented_latches": 133,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 133,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "36670cc8731efb9306d0d44ef7bed9d17aff0c39a2ad7804cb66eb94820c53c3",
+        "augmented_sha256": "47912e9b4649a1d26e7d6b65851cf285b6ac6e3b97698c6393048f7e61912509",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 258,
+        "named_primary_inputs": 0,
+        "original_latches": 133,
+        "augmented_latches": 142,
+        "observer_latches": 9,
+        "original_explicit_reset_fields": 133,
+        "augmented_explicit_reset_fields": 142,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "single_adder_ws_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "f77f7194922548931eafe1ca05553244218d56ce9d47b617603cd775e5315279",
+      "augmented_sha256": "858d61a596403e199d52f7999f1520264b1eb0634762c3504c6dd23f74ad408a",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 197,
+      "named_primary_inputs": 0,
+      "original_latches": 489,
+      "augmented_latches": 542,
+      "observer_latches": 53,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 542,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "f77f7194922548931eafe1ca05553244218d56ce9d47b617603cd775e5315279",
+        "augmented_sha256": "7943feded56bb04d620995611eead83c222e3ad1faee9f8dd8bc1911026e5e67",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 489,
+        "augmented_latches": 489,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 489,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "7943feded56bb04d620995611eead83c222e3ad1faee9f8dd8bc1911026e5e67",
+        "augmented_sha256": "858d61a596403e199d52f7999f1520264b1eb0634762c3504c6dd23f74ad408a",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 489,
+        "augmented_latches": 542,
+        "observer_latches": 53,
+        "original_explicit_reset_fields": 489,
+        "augmented_explicit_reset_fields": 542,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "single_divider_ws_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "44d6a8a853d24f412c72693489d5ef4c0ab1325ba0aeb2cfef24bb5c360e40f4",
+      "augmented_sha256": "43e57076da7aa19a6ca304d005df1efb61c46b4146387df72b6cf3054ca73e06",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 197,
+      "named_primary_inputs": 0,
+      "original_latches": 837,
+      "augmented_latches": 904,
+      "observer_latches": 67,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 904,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "44d6a8a853d24f412c72693489d5ef4c0ab1325ba0aeb2cfef24bb5c360e40f4",
+        "augmented_sha256": "4b21b90b04ac33f003711135be9591d758cdd69c4d8c9e85b70df81a46cbbbe1",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 837,
+        "augmented_latches": 837,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 837,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "4b21b90b04ac33f003711135be9591d758cdd69c4d8c9e85b70df81a46cbbbe1",
+        "augmented_sha256": "43e57076da7aa19a6ca304d005df1efb61c46b4146387df72b6cf3054ca73e06",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 837,
+        "augmented_latches": 904,
+        "observer_latches": 67,
+        "original_explicit_reset_fields": 837,
+        "augmented_explicit_reset_fields": 904,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "single_multiplier_ws_miter": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "3964ec2d54e3cc31689d47814e48ae2b7790477ffb07cc1671142403b2d0ebde",
+      "augmented_sha256": "ca93060f7222e66249ddcad6a2437f358b8b018c0082e44224be72694dbb22f7",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 197,
+      "named_primary_inputs": 0,
+      "original_latches": 513,
+      "augmented_latches": 564,
+      "observer_latches": 51,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 564,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "3964ec2d54e3cc31689d47814e48ae2b7790477ffb07cc1671142403b2d0ebde",
+        "augmented_sha256": "8c95e82bb2d783d2c474275d6edafb8b6bbfad0581aa0e5b702f4e14fe61293e",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 513,
+        "augmented_latches": 513,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 513,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "8c95e82bb2d783d2c474275d6edafb8b6bbfad0581aa0e5b702f4e14fe61293e",
+        "augmented_sha256": "ca93060f7222e66249ddcad6a2437f358b8b018c0082e44224be72694dbb22f7",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 197,
+        "named_primary_inputs": 0,
+        "original_latches": 513,
+        "augmented_latches": 564,
+        "observer_latches": 51,
+        "original_explicit_reset_fields": 513,
+        "augmented_explicit_reset_fields": 564,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    },
+    "sodor5_miter_clean": {
+      "original": "original.aig",
+      "augmented": "rel_aug.aig",
+      "status": "PASS",
+      "original_sha256": "a5f1c7d658e52f7f845df8591b5796285723aa3c4bab268dc2e186a01128ef06",
+      "augmented_sha256": "ba857450c6c7361a9ba4d0c0c2af5ae519d20c00745d5413eadd547f93278903",
+      "checks": {
+        "same_pi_count_and_order": true,
+        "same_property_counts_and_wiring": true,
+        "identical_original_next_state_cones": true,
+        "observer_zero_fanout": true,
+        "all_zero_initial_state": true,
+        "sha256_recorded": true
+      },
+      "original_encoding": "aig",
+      "augmented_encoding": "aig",
+      "primary_inputs": 132,
+      "named_primary_inputs": 0,
+      "original_latches": 4004,
+      "augmented_latches": 4329,
+      "observer_latches": 325,
+      "original_explicit_reset_fields": 0,
+      "augmented_explicit_reset_fields": 4329,
+      "property_counts": {
+        "outputs": 0,
+        "bad_states": 1,
+        "constraints": 0,
+        "fairness": 0
+      },
+      "explicit_zero_original_binding": {
+        "original": "original.aig",
+        "augmented": "original_explicit_zero.aig",
+        "status": "PASS",
+        "original_sha256": "a5f1c7d658e52f7f845df8591b5796285723aa3c4bab268dc2e186a01128ef06",
+        "augmented_sha256": "c5643864978dc2796eada5739393770b46d5e9ae3cf9001f189d2c081ea7da99",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 132,
+        "named_primary_inputs": 0,
+        "original_latches": 4004,
+        "augmented_latches": 4004,
+        "observer_latches": 0,
+        "original_explicit_reset_fields": 0,
+        "augmented_explicit_reset_fields": 4004,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      },
+      "strict_explicit_zero_binding": {
+        "original": "original_explicit_zero.aig",
+        "augmented": "rel_aug.aig",
+        "status": "PASS",
+        "original_sha256": "c5643864978dc2796eada5739393770b46d5e9ae3cf9001f189d2c081ea7da99",
+        "augmented_sha256": "ba857450c6c7361a9ba4d0c0c2af5ae519d20c00745d5413eadd547f93278903",
+        "checks": {
+          "same_pi_count_and_order": true,
+          "same_property_counts_and_wiring": true,
+          "identical_original_next_state_cones": true,
+          "observer_zero_fanout": true,
+          "all_zero_initial_state": true,
+          "sha256_recorded": true,
+          "all_zero_resets_explicitly_encoded": true
+        },
+        "original_encoding": "aig",
+        "augmented_encoding": "aig",
+        "primary_inputs": 132,
+        "named_primary_inputs": 0,
+        "original_latches": 4004,
+        "augmented_latches": 4329,
+        "observer_latches": 325,
+        "original_explicit_reset_fields": 4004,
+        "augmented_explicit_reset_fields": 4329,
+        "property_counts": {
+          "outputs": 0,
+          "bad_states": 1,
+          "constraints": 0,
+          "fairness": 0
+        }
+      }
+    }
+  },
+  "strict_explicit_zero_passed": 16
+}

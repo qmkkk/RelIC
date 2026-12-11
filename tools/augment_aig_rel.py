@@ -207,6 +207,82 @@ def parse_relation(path: Path, n_latches: int):
     return rows
 
 
+def pi_symmetry(aig, relation: Path) -> dict[int, int]:
+    """Read zero-based '# pi INDEX PARTNER' declarations and named PI pairs.
+
+    A self-pair is an explicit declaration that the input is wired to both
+    copies. The public_/shared_ symbol namespaces have the same meaning.
+    Untagged, unpaired, or conflicting symbols convey no fixedness.
+    """
+    count = aig["I"]
+    candidates = [set() for _ in range(count)]
+    private = set()
+    names = {}
+    for line in aig["sym_lines"]:
+        match = re.fullmatch(r"i(\d+)\s+(\S+)", line)
+        if match and (index := int(match[1])) < count:
+            names.setdefault(match[2], set()).add(index)
+
+    for name, indices in names.items():
+        base, bit = split_word_bit(name)
+        side = re.search(r"(?:^|[._/])copy([12])(?:[._/]|$)|_([12])$", base, re.I)
+        if side:
+            start, end = side.span(1 if side[1] else 2)
+            mirror = base[:start] + str(3 - int(base[start:end])) + base[end:]
+            if bit >= 0:
+                mirror += f"[{bit}]"
+            for index in indices:
+                private.add(index)
+                candidates[index].update(names.get(mirror, ()))
+        elif len(indices) == 1 and re.match(r"^(?:public|shared)(?:[._/]|$)", base, re.I):
+            index, = indices
+            candidates[index].add(index)
+
+    for line in relation.read_text(encoding="utf-8").splitlines():
+        fields = line.split()
+        if fields[:2] != ["#", "pi"]:
+            continue
+        if len(fields) != 4:
+            raise ValueError(f"Malformed PI declaration: {line}")
+        index, partner = map(int, fields[2:])
+        if not (0 <= index < count and 0 <= partner < count):
+            raise ValueError(f"Out-of-range PI declaration: {line}")
+        candidates[index].add(partner)
+        candidates[partner].add(index)
+
+    unique = {index: next(iter(partners)) for index, partners in enumerate(candidates)
+              if len(partners) == 1}
+    return {index: partner for index, partner in unique.items()
+            if unique.get(partner) == index and (index != partner or index not in private)}
+
+
+def canonical_transition_cones(aig, sym_map, fixed_pis):
+    """Intern both AIGs in one exact structural key space, under identity and sigma."""
+    n_inputs, n_latches = aig["I"], aig["L"]
+    first_and = n_inputs + n_latches + 1
+    identity = list(range(first_and))
+    mirrored = [0] + [pi + 1 if pi in fixed_pis else None for pi in range(n_inputs)]
+    mirrored.extend(n_inputs + 1 + partner
+                    if 0 <= partner < n_latches and sym_map[partner] == latch else None
+                    for latch, partner in enumerate(sym_map))
+    and_keys = {}
+
+    def translate(literal, nodes):
+        node = nodes[literal >> 1]
+        return None if node is None else (node << 1) | (literal & 1)
+
+    def intern(left, right, nodes):
+        a, b = translate(left, nodes), translate(right, nodes)
+        if a is None or b is None:
+            return None
+        return and_keys.setdefault((min(a, b), max(a, b)), first_and + len(and_keys))
+
+    for left, right in aig["ands"]:
+        identity.append(intern(left, right, identity))
+        mirrored.append(intern(left, right, mirrored))
+    return [(translate(nxt, identity), translate(nxt, mirrored)) for nxt, _ in aig["latches"]]
+
+
 def augment_aig(
     aig_in: Path,
     rel_in: Path,
@@ -222,6 +298,8 @@ def augment_aig(
     aig = parse_aig(aig_in)
     I, L, A = aig["I"], aig["L"], aig["A"]
     rows = parse_relation(rel_in, L)
+    sym_pi = pi_symmetry(aig, rel_in)
+    fixed_pis = {pi for pi, partner in sym_pi.items() if pi == partner}
 
     # Group latches into RTL words by base name (stripping trailing [bit])
     words: Dict[str, List[Tuple[int, int, int, str, str]]] = {}
@@ -527,8 +605,8 @@ def augment_aig(
         hdr_parts.append(str(aig["F"]))
     out.extend((" ".join(hdr_parts) + "\n").encode("ascii"))
 
-    for nxt, _ in shifted_latches + obs_latches:
-        out.extend(f"{nxt}\n".encode("ascii"))
+    for nxt, reset in shifted_latches + obs_latches:
+        out.extend(f"{nxt} {reset}\n".encode("ascii"))
     for x in shifted_outputs:
         out.extend(f"{x}\n".encode("ascii"))
     for x in shifted_bads:
@@ -561,49 +639,25 @@ def augment_aig(
     aig_out.parent.mkdir(parents=True, exist_ok=True)
     aig_out.write_bytes(bytes(out))
 
-    # Compute Automorphic Transition Congruence Closure (ACCC) rules on original.aig
-    # Strictly sound under sigma(Tr)=Tr: emit rule for symmetric word w iff
-    #   (1) cone_pis(w) == cone_pis(sym(w)) and disjoint from asymmetric PIs, AND
-    #   (2) cone_lats(sym(w)) == { sym[l] for l in cone_lats(w) }.
-    orig_ands = aig["ands"]
-    orig_latches = aig["latches"]
     sym_map = [r[1] for r in rows]
+    cones = canonical_transition_cones(aig, sym_map, fixed_pis) if enable_neq else []
 
-    cone_cache: Dict[int, Tuple[frozenset, frozenset]] = {}
-
-    def get_cone_latch(reg_id: int) -> Tuple[frozenset, frozenset]:
-        hit = cone_cache.get(reg_id)
-        if hit is not None:
-            return hit
+    def cone_latches(pairs):
         vis = set()
-        stack = [orig_latches[reg_id][0] >> 1]
-        pis = set()
+        stack = [aig["latches"][first][0] >> 1 for first, _ in pairs]
         lats = set()
         while stack:
             v = stack.pop()
-            if v == 0 or v in vis:
+            if v <= I or v in vis:
                 continue
             vis.add(v)
-            if 1 <= v <= I:
-                pis.add(v - 1)
-            elif I < v <= I + L:
+            if v <= I + L:
                 lats.add(v - I - 1)
             else:
-                r0, r1 = orig_ands[v - I - L - 1]
+                r0, r1 = aig["ands"][v - I - L - 1]
                 stack.append(r0 >> 1)
                 stack.append(r1 >> 1)
-        res = (frozenset(pis), frozenset(lats))
-        cone_cache[reg_id] = res
-        return res
-
-    # Identify all asymmetric PIs across the entire transition system
-    asym_pis = set()
-    for r_id in range(L):
-        s_id = sym_map[r_id]
-        if s_id > r_id:
-            p1, _ = get_cone_latch(r_id)
-            p2, _ = get_cone_latch(s_id)
-            asym_pis.update(p1 ^ p2)
+        return lats
 
     accc_rules = []
     if enable_neq:
@@ -612,23 +666,15 @@ def augment_aig(
                 continue
             q_w = spec["latch"]
             pairs = spec["pairs"]
-            # Require exact same-index sigma pairing on target word
-            if any(sym_map[f1] != f2 for f1, f2 in pairs):
-                continue
-            pis_1, lats_1 = set(), set()
-            pis_2, lats_2 = set(), set()
-            for f1, f2 in pairs:
-                p1, l1 = get_cone_latch(f1)
-                p2, l2 = get_cone_latch(f2)
-                pis_1.update(p1); lats_1.update(l1)
-                pis_2.update(p2); lats_2.update(l2)
-            if pis_1 != pis_2 or (pis_1 & asym_pis):
-                continue
-            if {sym_map[l] for l in lats_1} != lats_2:
+            # A missing mirror means some leaf is an unproven PI or latch.
+            # Both directions enforce the same-index involution at every bit.
+            if any(sym_map[f1] != f2 or sym_map[f2] != f1
+                   or cones[f1][1] != cones[f2][0] or cones[f2][1] != cones[f1][0]
+                   for f1, f2 in pairs):
                 continue
             dep_neq = set()
             dep_1b = set()
-            for l in lats_1:
+            for l in cone_latches(pairs):
                 sl = sym_map[l]
                 if sl == l:
                     continue
@@ -642,16 +688,14 @@ def augment_aig(
 
     # Write extended rel_aug.relation (symlift_v4 format with explicit neq_partner & ncompl_partner!)
     has_cross = any(not s.get("is_standard", True) for s in obs_specs if s["kind"] in ("neq", "ncompl"))
+    version = 4 if has_cross else 3
+    rel_lines = [f"# symlift_v{version} s_live={live_idx} orig_latches={L} "
+                 f"n_accc={len(accc_rules)} accc_structural=1"]
+    rel_lines.extend(f"# sym_pi {pi} {partner}" for pi, partner in sorted(sym_pi.items()))
+    for q_w, dep_neq, dep_1b in accc_rules:
+        parts = [q_w, len(dep_neq), *dep_neq, len(dep_1b), *(x for pair in dep_1b for x in pair)]
+        rel_lines.append("# accc " + " ".join(map(str, parts)))
     if has_cross:
-        rel_lines = [
-            f"# symlift_v4 s_live={live_idx} orig_latches={L} n_accc={len(accc_rules)}",
-        ]
-        for q_w, dep_neq, dep_1b in accc_rules:
-            flat_1b = []
-            for a, b in dep_1b:
-                flat_1b.extend([str(a), str(b)])
-            parts = ["# accc", str(q_w), str(len(dep_neq))] + [str(x) for x in dep_neq] + [str(len(dep_1b))] + flat_1b
-            rel_lines.append(" ".join(parts))
         rel_lines.append("latch symmetry predicate eqinit nz_pred ncompl_pred neq_partner ncompl_partner var_name symmetry_name")
         for flop, sym, _, eqinit, vname, sname in rows:
             rel_lines.append(
@@ -663,15 +707,6 @@ def augment_aig(
                 f"{q} {spec['sym']} -1 -1 -1 -1 {spec['sym']} {spec['sym']} {spec['name']} {spec['sym_name']}"
             )
     else:
-        rel_lines = [
-            f"# symlift_v3 s_live={live_idx} orig_latches={L} n_accc={len(accc_rules)}",
-        ]
-        for q_w, dep_neq, dep_1b in accc_rules:
-            flat_1b = []
-            for a, b in dep_1b:
-                flat_1b.extend([str(a), str(b)])
-            parts = ["# accc", str(q_w), str(len(dep_neq))] + [str(x) for x in dep_neq] + [str(len(dep_1b))] + flat_1b
-            rel_lines.append(" ".join(parts))
         rel_lines.append("latch symmetry predicate eqinit nz_pred ncompl_pred var_name symmetry_name")
         for flop, sym, _, eqinit, vname, sname in rows:
             rel_lines.append(

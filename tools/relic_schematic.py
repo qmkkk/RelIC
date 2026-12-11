@@ -66,14 +66,6 @@ class Stealth(ArrowStyle.CurveFilledB):
         return vertices, [Path.MOVETO, *([Path.LINETO] * 3)], -.66 * length * ux, -.66 * length * uy
 
 
-def curved(ax, start, end, color, rad, *, both=False, dash=False):
-    ax.add_patch(FancyArrowPatch(start, end, arrowstyle=Stealth(both),
-                                connectionstyle=f"arc3,rad={rad}", mutation_scale=6.3,
-                                shrinkA=0, shrinkB=0, lw=.70, color=color,
-                                linestyle=(0, (2.4, 1.5)) if dash else "-",
-                                joinstyle="round", capstyle="round", zorder=6))
-
-
 def box(ax, x, y, w, h, fc, ec=INK, lw=.63, z=2):
     ax.add_patch(Rectangle((x, y), w, h, fc=fc, ec=ec, lw=lw, zorder=z))
 
@@ -94,11 +86,6 @@ def net(ax, *points, c=BLUE, lw=.91, head=True, dash=False, z=5):
         points = (*points[:-1], (x - ux * length * .65, y - uy * length * .65))
         ax.add_patch(Polygon(dart(x, y, ux, uy, length, half), fc=c, ec="none", zorder=z + .1))
     ln(ax, *points, c=c, lw=lw, dash=dash, z=z)
-
-
-def bus(ax, x, y, width, c=BLUE):
-    ln(ax, (x - .6, y + .85), (x + .65, y - .85), c=c, lw=.64)
-    txt(ax, x, y - 2.05, width, 5.8, c, family=MONO)
 
 
 def dot(ax, x, y, c=BLUE, r=.42):
@@ -160,166 +147,6 @@ def and_gate(ax, x, y, w, h, fc=ICE):
     gate_path(ax, x, y, w, h, vertices, codes, fc)
     return x + w
 
-
-def cells(ax, x, y, h, spec, fs=6.0, family=SANS):
-    for w, fc, label in spec:
-        box(ax, x, y, w, h, fc, lw=.48, z=4)
-        if label:
-            txt(ax, x + w / 2, y + h / 2, label, fs, family=family)
-        x += w
-
-
-def shell(ax, x, y, w, h, title):
-    rounded(ax, x, y, w, h, SHELL, ec=BORDER, z=1, shadow=True)
-    rounded(ax, x, y, w, 5.9, HEADER, radius=1.9)
-    txt(ax, x + 2.4, y + 2.92, title, 8.2, PAPER, ha="left", bold=True)
-
-
-def zone(ax, x, y, w, h, body, band, title):
-    rounded(ax, x, y, w, h, body, ec=BORDER, shadow=True)
-    rounded(ax, x, y, w, 4.5, band, radius=1.55, z=3)
-    txt(ax, x + 1.6, y + 2.25, title, 6.85, ha="left", bold=True)
-
-
-def multiplier_cone(ax, x, y, idx, c, hatch):
-    vertices = [(x, y), (x + 17.8, y + 2.5), (x + 22, y + 6), (x + 17.8, y + 9.5), (x, y + 12)]
-    ax.add_patch(Polygon([(u + .55, v + .55) for u, v in vertices], fc="#0F172A", ec="none", alpha=.07, zorder=3.9))
-    ax.add_patch(Polygon(vertices, fc=COOL if idx == 1 else VIOLET, ec=c, lw=.68, zorder=4))
-    ax.add_patch(Polygon(vertices, fc="none", ec=c, lw=0, hatch=hatch, alpha=.48, zorder=4))
-    txt(ax, x + 9, y + 6, rf"$f_{idx}$", 6.6, c,
-        bbox=dict(boxstyle="square,pad=.12", fc=PAPER, ec="none"))
-
-
-def mux_datapath(ax):
-    shell(ax, .65, .65, 89.7, 86.9, "(a)  Cofactor-split Mux-ACCC on FP_MUL")
-    zone(ax, 2.4, 8.1, 86.2, 40.35, WARM, ORANGE,
-         "Root-AIG enable MUX and hold loop   ·   24 × 24")
-    for idx, y, c, hatch in [(1, 16.4, BLUE, "///"), (2, 32.3, PURP, r"\\")]:
-        x = 25.0
-        for offset, word in [(3.0, "a"), (8.7, "b")]:
-            txt(ax, 5.2, y + offset, rf"${word}_{{m{idx}}}$", 6.6, c, ha="left")
-            net(ax, (12.0, y + offset), (x, y + offset), c=c)
-            bus(ax, 19.1, y + offset, "24", c)
-        multiplier_cone(ax, x, y, idx, c, hatch)
-        mux(ax, 56.4, y + 3.3, 6.8, 9.35)
-        net(ax, (47, y + 6), (56.4, y + 6), c=c)
-        txt(ax, 52.8, y + 3.3, "48", 5.8, c, family=MONO)
-        ln(ax, (52.15, y + 6.85), (53.45, y + 5.15), c=c, lw=.64)
-        txt(ax, 59.9, y - .9, rf"$e_{idx}$", 6.6, c)
-        net(ax, (59.9, y + .5), (59.9, y + 3.98), c=c, lw=.65)
-        unit(ax, 67.0, y + 5.4, 12.7, 5.15, rf"$\mathrm{{prod}}_{idx}$", GOLD, ff=True)
-        net(ax, (63.2, y + 7.975), (67.0, y + 7.975), c=c)
-        net(ax, (79.7, y + 7.975), (85.3, y + 7.975), c=c, head=False)
-        dot(ax, 83.0, y + 7.975, c)
-        net(ax, (83.0, y + 7.975), (83.0, y + 13.4), (53.5, y + 13.4),
-            (53.5, y + 10.05), (56.4, y + 10.05), c=BERRY, lw=.68, dash=True)
-    txt(ax, 35.5, 46.05, "Illustrative write and hold paths", 6.15, MUTED, family=SERIF, style="italic")
-
-    zone(ax, 2.4, 50.2, 86.2, 35.55, COOL, ICE, "Verified cofactor correspondence")
-    for y, color, fill, branch, signals in [
-        (61.9, BLUE, ICE, "Write", (r"$e_1$", r"$e_2$", rf"${NEQ}(a_m)$", rf"${NEQ}(b_m)$")),
-        (76.3, TEAL, LEAF, "Hold", (r"$e_1$", r"$e_2$", rf"${NEQ}(\mathrm{{prod}})$")),
-    ]:
-        txt(ax, 5.3, y - 3.4, branch, 6.4, color, ha="left", bold=True)
-        for j, label in enumerate(signals):
-            yy = y - 4.2 + j * 2.8 if branch == "Write" else y - 2.9 + j * 2.9
-            txt(ax, 16.7, yy, label, 5.8, color, ha="left")
-            if branch == "Hold" or j >= 2:
-                ln(ax, (37.7, yy), (39.05, yy), c=color, lw=.65)
-                node(ax, 40.3, yy, 1.25, "¬", PAPER, 5.8, color)
-                ln(ax, (41.55, yy), (48.0, yy), c=color, lw=.65)
-            else:
-                ln(ax, (37.7, yy), (48.0, yy), c=color, lw=.65)
-        end = and_gate(ax, 48.0, y - 5.25, 7.0, 10.5, fill)
-        node(ax, end + .64, y, .64, "", PAPER)
-        ln(ax, (end + 1.28, y), (59.1, y), (59.1, y - 1.18),
-           (64.1, y - 1.18), c=color, lw=.68)
-        ln(ax, (63.7, y + 4.7), (61.4, y + 4.7), (61.4, y + 1.18),
-           (64.1, y + 1.18), c=color, lw=.68)
-        end = or_gate(ax, 63.1, y - 2.9, 7.8, 5.8, fill)
-        net(ax, (end, y), (78.3, y), c=color)
-        node(ax, 80.3, y, 2.0, "1", PAPER, 6.0, color)
-        txt(ax, 64.5, y + 4.7, rf"$\neg {NEQ}(\mathrm{{prod}})'$", 6.45, color, ha="left")
-    ln(ax, (5, 69.45), (86, 69.45), lw=.44, c=BORDER)
-
-
-def osri_lattice(ax):
-    zone(ax, 93.4, 8.1, 86.2, 30.9, WARM, ORANGE, "OSRI and witness-pruned lattice")
-    txt(ax, 107.1, 15.1, r"$\boldsymbol{\mathcal{Q}}_{\mathrm{OSRI}}$", 7.55, BLUE)
-    for y, label, guarded in [(18.8, r"$F_{k-1}$", False), (22.65, r"$\neg c$", True),
-                              (27.0, r"$\neg\sigma(c)$", True), (31.35, r"$T_r,\ c'$", False)]:
-        txt(ax, 95.9, y, label, 6.3, ha="left")
-        net(ax, (106.2, y), (110.0, y), c=INK, lw=.62, head=False)
-        if guarded:
-            end = or_gate(ax, 110, y - 1.82, 5, 3.64, GOLD)
-            net(ax, (end, y), (121.6, y), c=BLUE)
-        else:
-            net(ax, (110, y), (121.6, y), c=INK, lw=.62)
-    ln(ax, (107.4, 34.6), (107.4, 28.2), (110.7, 28.2), c=PURP, lw=.67)
-    ln(ax, (107.4, 28.2), (107.4, 23.85), (110.7, 23.85), c=PURP, lw=.67)
-    dot(ax, 107.4, 28.2, PURP, .32)
-    txt(ax, 103.9, 34.6, "act", 5.8, PURP)
-    unit(ax, 121.6, 17.1, 9.2, 16.1, "SAT", ICE, 6.3, bold=True)
-    ln(ax, (132.65, 14.5), (132.65, 36.9), c=BORDER, lw=.5)
-
-    points = {"123": (155.0, 18.05), "12": (140.2, 26.25), "13": (155.0, 26.25),
-              "23": (169.8, 26.25), "1": (140.2, 34.1), "2": (155.0, 34.1), "3": (169.8, 34.1)}
-    radii = {key: 2.12 if len(key) == 1 else 3.35 for key in points}
-    for s, (x, y) in points.items():
-        for t, (u, v) in points.items():
-            if len(s) != len(t) + 1 or not set(t) <= set(s):
-                continue
-            d = hypot(u - x, v - y)
-            dx, dy = (u - x) / d, (v - y) / d
-            ln(ax, (x + radii[s] * dx, y + radii[s] * dy),
-               (u - radii[t] * dx, v - radii[t] * dy), c=BERRY if "1" in t else MUTED, lw=.56, z=3)
-    for key, (x, y) in points.items():
-        fc = LEAF if key == "23" else ROSE if "1" in key else PAPER
-        edge = TEAL if key == "23" else BERRY if "1" in key else INK
-        node(ax, x, y, radii[key], key, fc, 5.8, edge)
-        if len(key) > 1 and "1" in key:
-            ln(ax, (x - 2.25, y - 2.28), (x + 2.25, y - 2.28), c=BERRY, lw=.83, z=6)
-    txt(ax, 139.8, 15.05, r"$D(\mu)=\{1\}$", 6.25, BERRY)
-    txt(ax, 169.6, 15.05, "Candidate 23", 6.2, DARK_GREEN, bold=True)
-    curved(ax, (158.22, 17.12), (169.80, 22.90), TEAL, -.22, dash=True)
-
-
-def word_gfp(ax):
-    zone(ax, 93.4, 40.7, 86.2, 45.0, VIOLET, LILAC, "CTL-Lift and guarded Word-GFP")
-    frames = [(96.2, r"$F_0$"), (109.4, r"$F_1$"), (123, r"$\cdots$"),
-              (136.0, r"$F_{k-1}$"), (151.3, r"$F_k$")]
-    for (x, label), (end, _) in zip(frames, frames[1:] + [(165.6, "")]):
-        cells(ax, x, 49.8, 4.5, [(2.0, LILAC, ""), (7.1, PAPER, label)], 6.25)
-        net(ax, (x + 9.1, 52.05), (end, 52.05), c=PURP, lw=.71)
-    node(ax, 168, 52.05, 2.4, r"$\mu$", ORANGE, 6.65)
-    curved(ax, (154.5, 49.8), (114.1, 49.8), BERRY, .22, dash=True)
-    txt(ax, 134.4, 48.05, "Feedback obligations", 6.3, BERRY, family=SERIF, style="italic")
-    curved(ax, (166.9, 54.17), (157.0, 60.1), BLUE, .22)
-    txt(ax, 165.1, 58.8, r"$t_{\mathrm{CTCI}}$", 7.0, BLUE)
-    unit(ax, 141.5, 57.85, 15.5, 4.5, "CTCI blocker", GOLD, 5.8)
-    net(ax, (141.5, 60.1), (140.55, 60.1), (140.55, 54.30), c=BLUE, lw=.72)
-    txt(ax, 128.6, 60.0, "strengthen frame", 5.8, BLUE)
-    net(ax, (170.4, 52.05), (173.2, 52.05), (173.2, 73.0), (166.8, 73.0),
-        c=TEAL, lw=.69, dash=True)
-    for x, w, formula, description in [
-        (111.0, 22.8, r"$W\leftarrow W\setminus V$", "Drop violated words"),
-        (142.2, 24.6, r"$\boldsymbol{\Phi}_{k,\phi}(W)$", "Check guarded family"),
-    ]:
-        rounded(ax, x, 69.75, w, 6.5, GREEN, ec=LEAF, radius=1.1, z=4)
-        txt(ax, x + w / 2, 73, formula, 7.0, DARK_GREEN)
-        txt(ax, x + w / 2, 78.9, description, 6.4, DARK_GREEN, family=SERIF, style="italic")
-    curved(ax, (142.2, 73), (133.8, 73), TEAL, -.14)
-    net(ax, (111, 73), (101.5, 73), (101.5, 54.3), c=TEAL, lw=.73, dash=True)
-
-
-def relic_datapath():
-    fig, ax = drawing(95.0)
-    ax.set(ylim=(88.5, 0), aspect="auto")
-    mux_datapath(ax)
-    shell(ax, 91.65, .65, 89.7, 86.9, "(b)  Co-inductive RelIC proof engine")
-    osri_lattice(ax)
-    word_gfp(ax)
-    return fig
 
 ALABASTER, AQUA, ROYAL, PLUM = "#FAFBFC", "#0E7490", "#3730A3", "#6D28D9"
 CORAL, LIGHT_CORAL = "#BE375C", "#FFF1F4"
@@ -648,3 +475,344 @@ def relic_architecture(evidence):
         txt(ax, x, 128.25, value, 12.2, DARK_GREEN, bold=True)
         label(ax, x, 132.1, note, HEADER, fs=9.7)
     return fig
+
+# Fig. 1 (paper_figures/fig01_relic_architecture_overview.pdf) supplies the panel
+# hierarchy, circuit glyphs, routed stage links, and footer. Fig. 2 opens up those
+# stages to show the guarded paths and the checked proof obligations.
+def mechanism_panel(ax, x, w, title, accent):
+    rounded(ax, x + .65, 4.8, w, 132.0, "#D6DFEB", radius=3, z=.9)
+    rounded(ax, x + .25, 4.25, w, 132.0, "#E7EDF5", radius=3, z=1)
+    rounded(ax, x, 3.6, w, 132.0, PAPER, ec="#DCE4EE", radius=3, z=1.1)
+    rounded(ax, x, 3.6, w, 12.4, accent, radius=3, z=3)
+    txt(ax, x + 4.25, 9.8, title, 22, PAPER, ha="left", bold=True)
+
+
+def observer_bank(ax, y, word, left, right):
+    """Route both next-state buses through bitwise XOR, OR reduction and a D-FF."""
+    teal = "#087F83"
+    rounded(ax, 45.0, y - 3.05, 57.0, 6.1, "#ECFAFA", ec="#C6E8E8", radius=1.35, z=3)
+    # The far bus returns across the top of the observer enclosure.
+    ln(ax, (left, y + 1), (55.7, y + 1), c=teal, lw=1.32)
+    ln(ax, (right, y), (103.8, y), (103.8, y - 2.65), (51.3, y - 2.65),
+       (51.3, y - .9), (55.7, y - .9), c=teal, lw=1.32)
+    dot(ax, left, y + 1, teal, .55)
+    dot(ax, right, y, teal, .55)
+    end = or_gate(ax, 56, y - 2.0, 6.0, 4.0, "#C0F0EE", xor=True)
+    ln(ax, (end, y), (66.0, y), c=teal, lw=1.2)
+    end = or_gate(ax, 66.0, y - 2.0, 6.1, 4.0, "#B1E8E5")
+    net(ax, (end, y), (76.8, y), c=teal, lw=1.25)
+    rounded(ax, 76.8, y - 2.08, 23.6, 4.16, "#D4F4F0", ec=teal, radius=.55, z=5)
+    ln(ax, (76.8, y + .45), (77.9, y + 1.13), (76.8, y + 1.8), c=teal, lw=.85)
+    txt(ax, 89, y, rf"${NEQ}({word})$", 14.4, "#095D61")
+
+
+def datapath_copies(ax):
+    compartment(ax, 7.5, 18.5, 133, 60, "#F4F7FC")
+    txt(ax, 11, 22.6, "Enable-controlled MUX datapath", 16.2, ROYAL, ha="left", bold=True)
+    txt(ax, 137.0, 22.6, "FP_MUL", 14.5, ROYAL, ha="right", family=MONO, bold=True)
+    txt(ax, 73.5, 28.45, "Passive observers · XOR → OR", 15.3, "#095D61", bold=True)
+    for i, cx, sense, color, fill, hatch in [
+        (1, 24.5, 1, BLUE, COOL, "///"),
+        (2, 122.5, -1, PLUM, VIOLET, "\\\\\\"),
+    ]:
+        rounded(ax, cx - 14.8, 26, 29.6, 50.8, fill, ec="#DDE6F1", radius=2.3, z=3)
+        txt(ax, cx, 28.85, f"Copy {i}", 15.2, color, bold=True)
+        xa, xb = cx + 6.6 * sense, cx - 6.6 * sense
+        for x, word in ((xa, "a"), (xb, "b")):
+            txt(ax, x, 33.05, rf"${word}_{{m{i}}}$", 15.6, color)
+            ln(ax, (x, 35.45), (x, 46.45), c=color, lw=1.65)
+            ln(ax, (x - .83, 40.88), (x + .83, 42.12), c=color, lw=1.05)
+        txt(ax, cx, 41.3, "24", 13.6, color, family=MONO)
+        # Downward 24x24 cone. The product and observer D inputs read the MUX output.
+        vertices = [(cx - 10.4, 46.45), (cx + 10.4, 46.45), (cx + 6.1, 51.4),
+                    (cx, 54.8), (cx - 6.1, 51.4)]
+        ax.add_patch(Polygon([(x + .45, y + .55) for x, y in vertices],
+                             fc="#0F172A", ec="none", alpha=.12, zorder=3.9))
+        ax.add_patch(Polygon(vertices, fc=PAPER, ec=color, lw=1.15, zorder=4))
+        ax.add_patch(Polygon(vertices, fc="none", ec=color, lw=0, hatch=hatch, alpha=.50, zorder=4.1))
+        txt(ax, cx, 49.95, rf"$f_{i}$", 15.2, color, bbox=pill_style(PAPER))
+        ln(ax, (cx, 54.8), (cx, 56.4), (cx + 2.7 * sense, 56.4), (cx + 2.7 * sense, 58.65),
+           c=color, lw=1.55)
+        ln(ax, (cx - .92, 55.5), (cx + .92, 54.4), c=color, lw=1.0)
+        txt(ax, cx + 5.0 * sense, 55.0, "48", 13.6, color, family=MONO)
+        ax.add_patch(Polygon([(cx - 5.3, 58.65), (cx + 5.3, 58.65),
+                              (cx + 4.05, 64.55), (cx - 4.05, 64.55)],
+                             fc="#FFF1BE", ec="#946313", lw=1.05, zorder=4))
+        for port, off in (("1", 2.65), ("0", -2.65)):
+            txt(ax, cx + off * sense, 61.3, port, 13.6, "#794906", family=MONO, bold=True)
+        net(ax, (cx + 10.1 * sense, 61.65), (cx + 5.0 * sense, 61.65), c=AMBER, lw=1.1)
+        txt(ax, cx + 13.0 * sense, 61.65, rf"$e_{i}$", 15, "#8C560A")
+        ln(ax, (cx, 64.55), (cx, 69.1), c=color, lw=1.55)
+        rounded(ax, cx - 9.15, 69.1, 18.3, 6.05, PAPER, ec=color, radius=.75, lw=1.15, z=4)
+        ln(ax, (cx - 9.15, 71.1), (cx - 7.9, 72.1), (cx - 9.15, 73.1), c=color, lw=1)
+        txt(ax, cx + .85, 72.0, rf"$\mathrm{{prod}}_{i}$", 15.1, color)
+        net(ax, (cx - 8.15 * sense, 75.15), (cx - 13.3 * sense, 75.15),
+            (cx - 13.3 * sense, 56.4), (cx - 2.7 * sense, 56.4), (cx - 2.7 * sense, 58.65),
+            c=TEAL, lw=1.42)
+
+    observer_bank(ax, 37.6, "a_m", 31.1, 115.9)
+    observer_bank(ax, 43.9, "b_m", 17.9, 129.1)
+    # Put a white gap under the upper bus at each non-joining crossing.
+    for x, y, color, fill in ((31.1, 44.9, BLUE, COOL), (115.9, 43.9, PLUM, VIOLET)):
+        ln(ax, (x, y - 1.2), (x, y + 1.2), c=fill, lw=4, z=5.1)
+        ln(ax, (x, y - 1.2), (x, 46.45), c=color, lw=1.65, z=5.2)
+    observer_bank(ax, 66.0, r"\mathrm{prod}", 24.5, 122.5)
+
+    for x, end in ((36.5, 63.0), (110.5, 84.0)):
+        ln(ax, (x, 49.9), (x, 53.2), (end, 53.2), c=ROYAL, lw=1.25)
+    txt(ax, 73.5, 53.2, r"$f_1\cong f_2$", 17.2, ROYAL, bold=True)
+    label(ax, 73.5, 58.35, "Verified aligned cofactors", ROYAL, fs=14.7)
+    label(ax, 73.5, 73.5, r"Next-state taps in $T_r$ · zero fanout", "#095D61", fs=14.2)
+
+
+def cofactor_regime(ax, x, write):
+    prod = rf"{NEQ}(\mathrm{{prod}})"
+    amber_ink = "#8C560A"
+    accent, tint = (BLUE, COOL) if write else (DARK_GREEN, GREEN)
+    selector = r"$e_1\wedge e_2$" if write else r"$\neg e_1\wedge\neg e_2$"
+    inactive = "#B7C4D4"
+    compartment(ax, x, 80.5, 65, 33.7, tint)
+    rounded(ax, x, 80.5, 65, 7, accent, radius=2.1, z=4)
+    txt(ax, x + 3, 84, "Write Regime" if write else "Hold Regime", 16.4, PAPER, ha="left", bold=True)
+    txt(ax, x + 62, 84, selector, 16.3, PAPER, ha="right")
+    # Both copies select the same port in the cofactor. Staggered cones show the pair.
+    color = accent if write else inactive
+    for offset in (0, 1.5):
+        cone(ax, x + 4 + offset, 90.2 + offset, 16, 6.3, color, PAPER, "///")
+    txt(ax, x + 12.1, 94.15, r"$24{\times}24$", 13.6, accent if write else MUTED, bbox=pill_style(PAPER))
+    ax.add_patch(Polygon([(x + 28, 88.6), (x + 37, 89.7), (x + 37, 97.8),
+                          (x + 28, 98.9)], fc="#FFF5D6", ec=amber_ink, lw=1, zorder=4))
+    for port, y in (("1", 91.55), ("0", 96.1)):
+        selected = port == ("1" if write else "0")
+        txt(ax, x + 31.7, y, port, 14.2, accent if selected else MUTED, family=MONO, bold=selected)
+    net(ax, (x + 21.5, 94.85), (x + 24.4, 94.85), (x + 24.4, 91.55), (x + 28, 91.55),
+        c=color, lw=1.8 if write else 1.05)
+    rounded(ax, x + 44, 90.75, 12.35, 6.15, PAPER, ec=accent, radius=.75, lw=1.1, z=4)
+    txt(ax, x + 50.45, 93.8, "D-FF", 13.6, accent, family=MONO, bold=True)
+    net(ax, (x + 37, 93.8), (x + 44, 93.8), c=accent, lw=1.65)
+    net(ax, (x + 56.35, 93.8), (x + 61.35, 93.8), (x + 61.35, 99.45),
+        (x + 24.35, 99.45), (x + 24.35, 96.08), (x + 28, 96.08),
+        c=inactive if write else accent, lw=1.0 if write else 1.8, dash=write)
+    cx, cy = (x + 58.8, 99.45) if write else (x + 21.7, 89.8)
+    for sign in (-1, 1):
+        ln(ax, (cx - 1.13, cy - 1.13 * sign), (cx + 1.13, cy + 1.13 * sign), c=CORAL, lw=2.1, z=7)
+    txt(ax, x + 2.25, 102.6, "✗ Hold severed" if write else "Cones bypassed", 13.6, CORAL,
+        ha="left", family=[SERIF, "Segoe UI Symbol"])
+    txt(ax, x + 62.4, 102.6, "Bypasses hold loop" if write else "Bypasses 24×24 cones", 14.0, accent,
+        ha="right", family=SERIF, style="italic", bbox=dict(pill_style(PAPER), boxstyle="round,pad=.18"))
+    and_gate(ax, x + 3, 107.8, 4.6, 4.15, ICE if write else LEAF)
+    ln(ax, (x + 7.6, 109.9), (x + 9.7, 109.9), c=accent, lw=1.15)
+    antecedent = (rf"e_1\wedge e_2\wedge\neg {NEQ}(a_m)\wedge\neg {NEQ}(b_m)"
+                  if write else rf"\neg e_1\wedge\neg e_2\wedge\neg {prod}")
+    txt(ax, x + 11.3, 107.0, rf"${antecedent}$", 14.6, HEADER, ha="left")
+    txt(ax, x + 11.3, 111.65, rf"$\Rightarrow\neg {prod}'$", 14.7, accent, ha="left")
+
+
+def bridge_clauses(ax):
+    prod = rf"{NEQ}(\mathrm{{prod}})"
+    compartment(ax, 7.5, 115.25, 133, 19.25, "#EFF3FF")
+    txt(ax, 11, 118.15, "Emitted unit-propagation bridge clauses", 16.2, ROYAL, ha="left", bold=True)
+    for y, name, literals in [
+        (123.7, "write", rf"\neg e_1\vee\neg e_2\vee {NEQ}(a_m)\vee {NEQ}(b_m)"),
+        (130.5, "hold", rf"e_1\vee e_2\vee {prod}"),
+    ]:
+        rounded(ax, 10.1, y - 2.85, 125.7, 5.7, PAPER, radius=1.05, z=4)
+        rounded(ax, 10.1, y - 2.65, 20, 5.3, "#DEE7FC", radius=1.05, z=4.1)
+        txt(ax, 20.1, y, rf"$C_{{\mathrm{{{name}}}}}$", 15.2, ROYAL, bold=True)
+        txt(ax, 33.4, y, rf"${literals}\vee\neg {prod}'$", 16.8, HEADER, ha="left")
+        ln(ax, (135.8, y), (138.0, y), (138.0, 127.1), c=BLUE, lw=1.3)
+    dot(ax, 138, 127.1, BLUE, .65)
+
+
+def osri_core(ax):
+    compartment(ax, 155.8, 18.5, 70.6, 58.75, "#F1F5FF")
+    txt(ax, 159.5, 22.65, "OSRI dual-clause query", 16.2, ROYAL, ha="left", bold=True)
+    # Five explicit solver ports, with the two orbit hypotheses under one activation literal.
+    x, y, w, h, d = 187.8, 31.4, 16.9, 32.0, 3.0
+    for vertices, fill in [
+        ([(x, y), (x + d, y - d), (x + w + d, y - d), (x + w, y)], "#C9E0FE"),
+        ([(x + w, y), (x + w + d, y - d), (x + w + d, y + h - d), (x + w, y + h)], "#79A8E7"),
+        ([(x, y), (x + w, y), (x + w, y + h), (x, y + h)], "#E2EEFF"),
+    ]:
+        ax.add_patch(Polygon(vertices, fc=fill, ec=ROYAL, lw=1.2, zorder=4.5))
+    txt(ax, 196.25, 42.75, r"$\mathcal{Q}_{\mathrm{OSRI}}$", 20.9, ROYAL)
+    txt(ax, 196.25, 49.35, "SAT", 16.3, ROYAL, family=MONO, bold=True)
+    for k in range(3):
+        for j in range(3):
+            rounded(ax, 191.2 + 3.65 * j, 54.3 + k * 1.95, 2.55, .92,
+                    ("#87B9F1", "#A78BFA", "#8AD4C5")[(k + j) % 3], radius=.3, z=5)
+
+    txt(ax, 163.9, 33.8, r"$F_{k-1}$", 16, HEADER)
+    net(ax, (169.3, 33.8), (x, 33.8), c=BLUE, lw=1.23)
+    for yy, clause in ((39.8, r"\neg c"), (46.8, r"\neg\sigma(c)")):
+        txt(ax, 164.1, yy - .45, "$" + clause + "$", 15.5, HEADER)
+        ln(ax, (171.1, yy - .45), (178.85, yy - .45), c=ROYAL, lw=1.1)
+        txt(ax, 173.45, yy + 2.2, r"$\neg\mathrm{act}$", 13.6, PLUM)
+        ln(ax, (178.05, yy + 2.2), (178.05, yy + 1.0), (178.85, yy + 1.0), c=PLUM, lw=1.1)
+        end = or_gate(ax, 178.0, yy - 2.1, 5.4, 4.2, "#E9DFFF")
+        net(ax, (end, yy), (x, yy), c=ROYAL, lw=1.15)
+    txt(ax, 172.5, 54.45, r"$\widehat{T}^{+}\,\cup\,\mathrm{Bridge}$", 16, ROYAL)
+    txt(ax, 164.0, 61.1, r"$c'$", 16, HEADER)
+    net(ax, (169.3, 61.1), (x, 61.1), c=BLUE, lw=1.23)
+
+    txt(ax, 216.0, 32.95, "UNSAT", 13.8, DARK_GREEN, family=MONO, bold=True)
+    arc(ax, (207.7, 37.1), (216.0, 41.3), TEAL, -.21, width=1.9, scale=11)
+    rounded(ax, 208.5, 41.3, 17.1, 10.3, "#D5F7E7", ec="#A4DEC2", radius=1.7, z=4)
+    txt(ax, 217.05, 44, "Install", 13.8, DARK_GREEN, bold=True)
+    txt(ax, 217.05, 48.25, r"$\neg c\wedge\neg\sigma(c)$", 14.2, DARK_GREEN)
+    txt(ax, 216.35, 55.9, r"$\mathrm{SAT}\ (\mu)$", 15.7, CORAL, bold=True)
+    arc(ax, (207.7, 57.65), (213.2, 65.1), CORAL, -.21, width=1.85, scale=11)
+    rounded(ax, 190, 65.1, 35.4, 7.3, "#FEE4EB", ec="#F3C5D2", radius=1.7, z=4)
+    txt(ax, 207.7, 68.75, r"Extract $D(\mu)=\{1\}$", 14.4, CORAL, bold=True)
+    txt(ax, 173.2, 68.65, r"$\mathrm{act}=1$", 14.4, PLUM, bold=True,
+        bbox=pill_style("#EDE5FF"))
+    label(ax, 173.2, 73.75, "Source orbit enabled", PLUM, fs=13.6)
+    route(ax, [(225.4, 68.75), (229.35, 67.9), (227.0, 60.8), (230.1, 57.75),
+               (231.4, 56.4), (234.1, 56.3), (236.55, 56.3)], CORAL, width=1.85, scale=11)
+
+
+def witness_lattice(ax):
+    compartment(ax, 228.2, 18.5, 60.3, 58.75, "#F8F3FC")
+    txt(ax, 231.4, 22.65, "Witness-pruned lattice", 16.1, PLUM, ha="left", bold=True)
+    txt(ax, 277.5, 32.25, r"$2^{\{1,2,3\}}$", 15.2, PLUM)
+    # The contour follows exactly the four masks on the upward-closed branch.
+    vertices = [(253, 27.7), (259, 26), (263.4, 28.45), (263.6, 33),
+                (264.1, 38), (264.3, 45.0), (263.4, 47.2),
+                (260.6, 53.2), (248.2, 47.5), (246.0, 53.8),
+                (244.5, 60.5), (237.3, 62.05), (234.5, 58.1),
+                (231.0, 53.6), (233.2, 44.0), (235.0, 41.6),
+                (237.2, 38.3), (248, 31.0), (253, 27.7)]
+    ax.add_patch(PathPatch(Path(vertices, [Path.MOVETO] + [Path.CURVE4] * 18),
+                           fc="#FBE1E9", ec="#EEAEBD", lw=.85, zorder=3.2))
+    points = {"123": (258.4, 33.4), "12": (239.7, 44.4), "13": (258.4, 44.4),
+              "23": (277, 44.4), "1": (239.7, 56.3), "2": (258.4, 56.3), "3": (277, 56.3)}
+    radii = {key: 3.9 if len(key) == 3 else 3.55 if len(key) == 2 else 3.15 for key in points}
+    for s, (x, y) in points.items():
+        for t, (u, v) in points.items():
+            if len(s) == len(t) + 1 and set(t) <= set(s):
+                length = hypot(u - x, v - y)
+                dx, dy = (u - x) / length, (v - y) / length
+                ln(ax, (x + radii[s] * dx, y + radii[s] * dy),
+                   (u - radii[t] * dx, v - radii[t] * dy),
+                   c=CORAL if "1" in t else "#9685B4", lw=1.1, z=3.55)
+
+    for key, (x, y) in points.items():
+        pruned, candidate = "1" in key, key == "23"
+        color = CORAL if pruned else DARK_GREEN if candidate else PLUM
+        if candidate:
+            ax.add_patch(Circle((x, y), 5.4, fc="#D6F7E8", ec="none", zorder=3.4))
+            ax.add_patch(Circle((x, y), 4.5, fc="#AEEDD0", ec="none", zorder=3.5))
+        node(ax, x, y, radii[key], "", "#FFF8F9" if pruned else LEAF if candidate else PAPER, ec=color)
+        txt(ax, x, y, key, 14.0, color, family=MONO, bold=True)
+        if pruned:
+            # A deliberate strikeout encoded as a filled mark, leaving the mask legible.
+            half = 1.06 * len(key)
+            ax.add_patch(Rectangle((x - half, y + .13), half * 2, .34,
+                                   fc=CORAL, ec="none", zorder=10))
+    txt(ax, 250.0, 62.75, r"$\uparrow D(\mu)=\{1,12,13,123\}$", 14.3, CORAL)
+    label(ax, 247.2, 71.7, "4/7 pruned by 1 witness", CORAL, fs=13.8,
+          bbox=pill_style("#FCE4EB"))
+    arc(ax, (280.55, 44.4), (284.25, 62.6), TEAL, .30, dash=True, width=1.4, scale=10)
+    txt(ax, 276.25, 67.6, "Candidate 23", 13.6, DARK_GREEN, bold=True)
+    label(ax, 276.25, 71.7, "UNSAT check", DARK_GREEN, fs=13.8)
+
+
+def induction_frames(ax):
+    compartment(ax, 155.8, 79.4, 132.7, 31.25, "#F5F1FC")
+    txt(ax, 159.5, 83.3, "IC3 frame chain", 16.2, PLUM, ha="left", bold=True)
+    label(ax, 211, 83.4, "Feedback obligations", CORAL, fs=14.6)
+    label(ax, 285, 83.4, "CTL-Lift · CTCI blocker", "#8C560A", fs=14.6, ha="right")
+    centers = (166.6, 191.05, 215.5, 239.95, 264.4)
+    frames = (r"$F_0=I^+$", r"$F_1$", r"$\cdots$", r"$F_{k-1}$", r"$F_k$")
+    for i, (cx, name) in enumerate(zip(centers, frames)):
+        for offset in (1.0, .48, 0):
+            rounded(ax, cx - 8.05 + offset, 91 + offset, 16.1, 10.8,
+                    PAPER if offset == 0 else "#E8DFFF", ec="#C9B5EF", radius=1.15, z=4.5 - offset)
+        txt(ax, cx, 94.35, name, 15.9, PLUM)
+        for j, length in enumerate((9.9, 7.4, 10.9)):
+            rounded(ax, cx - 5.45, 97.18 + j * 1.23, length, .77,
+                    ("#9C83DC", "#AB9BE0", "#B9A6E8")[j], radius=.25, z=5)
+        if i < len(frames) - 1:
+            arc(ax, (cx + 9.1, 96.35), (centers[i + 1] - 8.05, 96.35), PLUM, -.12, width=1.25, scale=10)
+    arc(ax, (264.4, 91), (191.05, 91), CORAL, .116, width=1.45, scale=10, dash=True)
+    node(ax, 282.65, 95.95, 3.25, "", "#FFF0CA", ec=AMBER)
+    txt(ax, 282.65, 95.95, r"$\mu$", 16.7, "#8C560A")
+    arc(ax, (273.5, 96.25), (279.4, 96.0), AMBER, -.13, width=1.3, scale=9)
+    route(ax, [(285.55, 97.43), (288.5, 99.0), (289.1, 107.15), (277.6, 107.85),
+               (263.5, 108.7), (249.15, 106.55), (248.9, 99.1)],
+          AMBER, width=1.65, scale=11)
+    txt(ax, 279.3, 103.7, r"$t_{\mathrm{CTCI}}$", 15.5, "#8C560A")
+    # F0 already implies the reset-valid clauses. The learned orbit goes into F1 ... Fk.
+    label(ax, 179.6, 105.5, "Initiation", DARK_GREEN, fs=13.7)
+    for i, cx in enumerate(centers):
+        net(ax, (cx - 3.75, 109.55), (cx - 3.75, 102), c=TEAL, lw=1.35, dash=i == 0, z=5.3)
+        dot(ax, cx - 3.75, 109.55, TEAL, .47)
+    rt = [(288.2, 126.5), (291.2, 123), (291.0, 109.55), (282.8, 109.55),
+          (248, 109.55), (201.5, 109.55), (162.85, 109.55)]
+    route(ax, rt, TEAL, width=2.4, scale=12, z=5.7)
+
+
+def guarded_word_contraction(ax):
+    compartment(ax, 155.8, 111.6, 132.7, 22.9, "#EDF9F4")
+    txt(ax, 159.3, 115.15, "Guarded Word-GFP", 16, DARK_GREEN, ha="left", bold=True)
+    txt(ax, 286, 115.15, r"Broadcast $\phi\Rightarrow\wedge_{w\in W^*}\neg w$ + mirrors",
+        15.0, DARK_GREEN, ha="right", bold=True)
+    cards = [(158.2, 29.9, PAPER), (191.8, 34.0, "#F3F0FC"), (229.5, 25.0, "#FFF3F6"), (258.3, 29.9, "#D8F4E6")]
+    for x, w, fill in cards:
+        rounded(ax, x, 119, w, 14.4, fill, ec="#CDDCD9", radius=1.45, z=4)
+    for (x, w, _), (end, _, _) in zip(cards, cards[1:]):
+        arc(ax, (x + w, 127.0), (end, 127.0), TEAL, -.13, width=1.25, scale=9)
+
+    txt(ax, 173.15, 122.65, r"$W^{(0)}$ · Guard $\phi$", 14.3, DARK_GREEN)
+    for i, (fill, ink) in enumerate(zip(("#DDEAFF", "#FCE3EB", "#EAE1FC", "#D8F4E6"),
+                                        (BLUE, CORAL, PLUM, DARK_GREEN)), 1):
+        txt(ax, 161.75 + (i - 1) * 7.6, 128.78, rf"$w_{i}$", 14.3, ink, bbox=pill_style(fill))
+    txt(ax, 208.8, 121.65, r"$\Phi_{k,\phi}(W)$ check", 13.9, PLUM, bold=True)
+    txt(ax, 208.8, 126.3, r"$F_{k-1}\wedge H(W)\wedge\widehat{T}^{+}$", 13.6, PLUM)
+    txt(ax, 208.8, 131.0, r"$\wedge\,\phi'\wedge(\vee_{q\in W}\,q')$", 13.6, PLUM)
+    txt(ax, 242, 122.2, r"Strip $V=\{w_2\}$", 14.7, CORAL, bold=True)
+    txt(ax, 237, 128.8, r"$w_2$", 15.7, CORAL, bbox=pill_style("#FDE0E9"))
+    ax.add_patch(Rectangle((234.55, 128.77), 4.9, .45, fc=CORAL, ec="none", zorder=10))
+    txt(ax, 247, 129, r"$W\setminus V$", 14.7, CORAL)
+    txt(ax, 273.25, 123.05, r"$W^*\!=\!\{w_1,w_3,w_4\}$", 14.3, DARK_GREEN, bold=True)
+    arc(ax, (229.5, 131.3), (225.8, 131.3), CORAL, .29, width=1.1, scale=8, dash=True)
+    txt(ax, 273.25, 129, r"$\Phi_{k,\phi}(W^*)=W^*$", 14.7, DARK_GREEN)
+
+
+def mechanism_roles(ax):
+    rounded(ax, 3.6, 139.0, 288.2, 9.7, "#EAF0F6", radius=2.65, z=3)
+    for x, color, name, detail in [
+        (48.3, ROYAL, "Cofactor Bridge", "Splits write cones from hold loops"),
+        (145.7, PLUM, "OSRI + Pruning", "Joint orbit learning · upward witness cut"),
+        (243.4, DARK_GREEN, "CTL-Lift + Word-GFP", "Predecessor rescue · guarded word fixpoint"),
+    ]:
+        tag(ax, x, 141.7, name, color, fs=13.6)
+        label(ax, x, 146.25, detail, HEADER, fs=14.2)
+    for x in (95.4, 195.2):
+        ln(ax, (x, 140.55), (x, 147.25), c="#B8C8DA", lw=.82)
+
+
+def relic_datapath():
+    fig = plt.figure(figsize=(14.8, 7.6), facecolor=ALABASTER)
+    ax = fig.add_axes([0, 0, 1, 1], xlim=(0, 296), ylim=(152, 0))
+    ax.set_axis_off()
+    mechanism_panel(ax, 3.6, 139.0, "(a)  Cofactor-Split Mux-ACCC Datapath Bridge", ROYAL)
+    mechanism_panel(ax, 153.1, 138.7, "(b)  Co-Inductive RelIC Proof Engine", PLUM)
+    datapath_copies(ax)
+    cofactor_regime(ax, 7.5, write=True)
+    cofactor_regime(ax, 75.5, write=False)
+    bridge_clauses(ax)
+    osri_core(ax)
+    witness_lattice(ax)
+    induction_frames(ax)
+    guarded_word_contraction(ax)
+    mechanism_roles(ax)
+
+    route(ax, [(138, 127.1), (145.3, 127.1), (150.1, 123.2), (150.1, 116.2),
+               (150.1, 99), (150.1, 77), (150.1, 65.1),
+               (150.1, 61.8), (153.5, 57.55), (159, 57.55),
+               (170, 57.55), (180, 57.55), (187.8, 57.55)],
+          BLUE, width=3.35, scale=13, z=6.5)
+    txt(ax, 146.55, 93.5, "Injected bridge clauses", 14.1, ROYAL, bold=True, rotation=90)
+    return fig
+

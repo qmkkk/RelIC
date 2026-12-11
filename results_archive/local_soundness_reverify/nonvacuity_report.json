@@ -1,0 +1,2542 @@
+{
+  "passed": 12,
+  "total": 12,
+  "max_frames": 64,
+  "time_limit_s": 60,
+  "abc_sha256": "21869d0f63b6a2962ad7e54044e7a694f6cc392db6443ad7bf70cdb8ad6ca16a",
+  "manifest_sha256": "fa1223da6fb77d536f25eb2f41d848ea4f6bbee593591e1f062423cea37df4b8",
+  "designs": {
+    "multiplier_miter": {
+      "status": "PASS",
+      "original_sha256": "bf4a0164b1cb247904ec212d525cbddb722df64290d8d96b45eb297a564bf9d1",
+      "map_sha256": "1c5cfb183299aa8e1f73dc8192e11749be693b6130aa1980a512751b19cc0536",
+      "relation_sha256": "17a39dfe47e13a229ba252bd91b21af6a90eb86bb86d0cf1e5d6ed71a37c525d",
+      "monitor_sha256": "2510d1539ee69220edc26dcee4224850dff7ee20bb8f18ba8e65869dbb785c25",
+      "secret_ports": [
+        "in_b_1",
+        "in_b_2"
+      ],
+      "secret_pi_literals": [
+        [
+          130,
+          258
+        ],
+        [
+          132,
+          260
+        ],
+        [
+          134,
+          262
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          138,
+          266
+        ],
+        [
+          140,
+          268
+        ],
+        [
+          142,
+          270
+        ],
+        [
+          144,
+          272
+        ],
+        [
+          146,
+          274
+        ],
+        [
+          148,
+          276
+        ],
+        [
+          150,
+          278
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          154,
+          282
+        ],
+        [
+          156,
+          284
+        ],
+        [
+          158,
+          286
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          164,
+          292
+        ],
+        [
+          166,
+          294
+        ],
+        [
+          168,
+          296
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          300
+        ],
+        [
+          174,
+          302
+        ],
+        [
+          176,
+          304
+        ],
+        [
+          178,
+          306
+        ],
+        [
+          180,
+          308
+        ],
+        [
+          182,
+          310
+        ],
+        [
+          184,
+          312
+        ],
+        [
+          186,
+          314
+        ],
+        [
+          188,
+          316
+        ],
+        [
+          190,
+          318
+        ],
+        [
+          192,
+          320
+        ],
+        [
+          194,
+          322
+        ],
+        [
+          196,
+          324
+        ],
+        [
+          198,
+          326
+        ],
+        [
+          200,
+          328
+        ],
+        [
+          202,
+          330
+        ],
+        [
+          204,
+          332
+        ],
+        [
+          206,
+          334
+        ],
+        [
+          208,
+          336
+        ],
+        [
+          210,
+          338
+        ],
+        [
+          212,
+          340
+        ],
+        [
+          214,
+          342
+        ],
+        [
+          216,
+          344
+        ],
+        [
+          218,
+          346
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          222,
+          350
+        ],
+        [
+          224,
+          352
+        ],
+        [
+          226,
+          354
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          230,
+          358
+        ],
+        [
+          232,
+          360
+        ],
+        [
+          234,
+          362
+        ],
+        [
+          236,
+          364
+        ],
+        [
+          238,
+          366
+        ],
+        [
+          240,
+          368
+        ],
+        [
+          242,
+          370
+        ],
+        [
+          244,
+          372
+        ],
+        [
+          246,
+          374
+        ],
+        [
+          248,
+          376
+        ],
+        [
+          250,
+          378
+        ],
+        [
+          252,
+          380
+        ],
+        [
+          254,
+          382
+        ],
+        [
+          256,
+          384
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1_out_valid[0]"
+        ],
+        [
+          "copy2_out_valid[0]"
+        ]
+      ],
+      "activity_description": "Both multipliers assert result-valid",
+      "active_high_reset_ports": [],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2091
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.035723511000014696,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.02 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000010",
+        "copy2_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          920
+        ],
+        [
+          1450
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "c0709663ff1fb667c44101901b789abaebf04b2e1713c3c76812587b1a3193da",
+      "monitor_artifact": "artifacts/multiplier_miter/monitor.aig",
+      "witness_artifact": "artifacts/multiplier_miter/nonvacuity.cex"
+    },
+    "rsa_modexp_miter": {
+      "status": "PASS",
+      "original_sha256": "52ba889df21471ed1f0b59bfb23c920d0db16d5aaa49fc30522e38399588f633",
+      "map_sha256": "13be58df1fcdd0a566bccc49b6542f08e9934df5ed4453e4db46793a821cf729",
+      "relation_sha256": "e3e8a8c4a332d8ff69716fb473e14b3f90fb6b93503d6322e358b7da372ffbd8",
+      "monitor_sha256": "106dbe91b75c37e8961fc6833f9d9ec87e79441f398bf29c2eedaa0cfcd90b19",
+      "secret_ports": [
+        "exponent1",
+        "exponent2"
+      ],
+      "secret_pi_literals": [
+        [
+          132,
+          260
+        ],
+        [
+          134,
+          262
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          138,
+          266
+        ],
+        [
+          140,
+          268
+        ],
+        [
+          142,
+          270
+        ],
+        [
+          144,
+          272
+        ],
+        [
+          146,
+          274
+        ],
+        [
+          148,
+          276
+        ],
+        [
+          150,
+          278
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          154,
+          282
+        ],
+        [
+          156,
+          284
+        ],
+        [
+          158,
+          286
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          164,
+          292
+        ],
+        [
+          166,
+          294
+        ],
+        [
+          168,
+          296
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          300
+        ],
+        [
+          174,
+          302
+        ],
+        [
+          176,
+          304
+        ],
+        [
+          178,
+          306
+        ],
+        [
+          180,
+          308
+        ],
+        [
+          182,
+          310
+        ],
+        [
+          184,
+          312
+        ],
+        [
+          186,
+          314
+        ],
+        [
+          188,
+          316
+        ],
+        [
+          190,
+          318
+        ],
+        [
+          192,
+          320
+        ],
+        [
+          194,
+          322
+        ],
+        [
+          196,
+          324
+        ],
+        [
+          198,
+          326
+        ],
+        [
+          200,
+          328
+        ],
+        [
+          202,
+          330
+        ],
+        [
+          204,
+          332
+        ],
+        [
+          206,
+          334
+        ],
+        [
+          208,
+          336
+        ],
+        [
+          210,
+          338
+        ],
+        [
+          212,
+          340
+        ],
+        [
+          214,
+          342
+        ],
+        [
+          216,
+          344
+        ],
+        [
+          218,
+          346
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          222,
+          350
+        ],
+        [
+          224,
+          352
+        ],
+        [
+          226,
+          354
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          230,
+          358
+        ],
+        [
+          232,
+          360
+        ],
+        [
+          234,
+          362
+        ],
+        [
+          236,
+          364
+        ],
+        [
+          238,
+          366
+        ],
+        [
+          240,
+          368
+        ],
+        [
+          242,
+          370
+        ],
+        [
+          244,
+          372
+        ],
+        [
+          246,
+          374
+        ],
+        [
+          248,
+          376
+        ],
+        [
+          250,
+          378
+        ],
+        [
+          252,
+          380
+        ],
+        [
+          254,
+          382
+        ],
+        [
+          256,
+          384
+        ],
+        [
+          258,
+          386
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]"
+        ]
+      ],
+      "activity_description": "Both copies have left their all-zero controller state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        787
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.03111229099999946,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "1000000000000000000000000000000000000000000000000000000000000001",
+        "copy2_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          648
+        ],
+        [
+          780
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "98b7c16a7717931ede0ab232c9a6a2acf9357de115262d135af91d87dbf428dc",
+      "monitor_artifact": "artifacts/rsa_modexp_miter/monitor.aig",
+      "witness_artifact": "artifacts/rsa_modexp_miter/nonvacuity.cex"
+    },
+    "gcd_miter": {
+      "status": "PASS",
+      "original_sha256": "7a1985608f2faabcf78dbbd542e6ff094ce3f9287d9bc99fb2e11fe2c0f6b814",
+      "map_sha256": "85e14488e921521e2ac559dfc70d2b6b11b33bfe541f0be9375502d1b6118cc7",
+      "relation_sha256": "02c3bba36573c7293df107ed0acdabd9437c247de6f374c78791159c2c0652d6",
+      "monitor_sha256": "68f3f29b124822c7ed6f008300a8eaad97059a25e2e22ce9be26582d5d3ce2c3",
+      "secret_ports": [
+        "B_in_1",
+        "B_in_2"
+      ],
+      "secret_pi_literals": [
+        [
+          18,
+          34
+        ],
+        [
+          20,
+          36
+        ],
+        [
+          22,
+          38
+        ],
+        [
+          24,
+          40
+        ],
+        [
+          26,
+          42
+        ],
+        [
+          28,
+          44
+        ],
+        [
+          30,
+          46
+        ],
+        [
+          32,
+          48
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.fsm_controller.curr_state[0]",
+          "copy1.fsm_controller.curr_state[1]",
+          "copy1.fsm_controller.curr_state[2]"
+        ],
+        [
+          "copy2.fsm_controller.curr_state[0]",
+          "copy2.fsm_controller.curr_state[1]",
+          "copy2.fsm_controller.curr_state[2]"
+        ]
+      ],
+      "activity_description": "Both GCD controllers have advanced from their all-zero state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        589
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.028748769999992874,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "00100000",
+        "copy2_bits_lsb_first": "10000000"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          90
+        ],
+        [
+          128
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "baf094979fbdc74f5b54ed37634c0ff03dfd9e8a78ffda2e942af6f8a5825ca9",
+      "monitor_artifact": "artifacts/gcd_miter/monitor.aig",
+      "witness_artifact": "artifacts/gcd_miter/nonvacuity.cex"
+    },
+    "single_adder_ws_miter": {
+      "status": "PASS",
+      "original_sha256": "f77f7194922548931eafe1ca05553244218d56ce9d47b617603cd775e5315279",
+      "map_sha256": "0b68eac3b604c18287b46f85545125e09fc59222229e19eec778d40d69df277f",
+      "relation_sha256": "b5cd277d9b0489fe4fd51d153f63e6c60ca492f4d5fe7fa8c0b3555baf4947b4",
+      "monitor_sha256": "b13289c0bcd574149d93d75179b159f06fb548c88de7839099d5d8420764201a",
+      "secret_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_literals": [
+        [
+          134,
+          262
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          138,
+          266
+        ],
+        [
+          140,
+          268
+        ],
+        [
+          142,
+          270
+        ],
+        [
+          144,
+          272
+        ],
+        [
+          146,
+          274
+        ],
+        [
+          148,
+          276
+        ],
+        [
+          150,
+          278
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          154,
+          282
+        ],
+        [
+          156,
+          284
+        ],
+        [
+          158,
+          286
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          164,
+          292
+        ],
+        [
+          166,
+          294
+        ],
+        [
+          168,
+          296
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          300
+        ],
+        [
+          174,
+          302
+        ],
+        [
+          176,
+          304
+        ],
+        [
+          178,
+          306
+        ],
+        [
+          180,
+          308
+        ],
+        [
+          182,
+          310
+        ],
+        [
+          184,
+          312
+        ],
+        [
+          186,
+          314
+        ],
+        [
+          188,
+          316
+        ],
+        [
+          190,
+          318
+        ],
+        [
+          192,
+          320
+        ],
+        [
+          194,
+          322
+        ],
+        [
+          196,
+          324
+        ],
+        [
+          198,
+          326
+        ],
+        [
+          200,
+          328
+        ],
+        [
+          202,
+          330
+        ],
+        [
+          204,
+          332
+        ],
+        [
+          206,
+          334
+        ],
+        [
+          208,
+          336
+        ],
+        [
+          210,
+          338
+        ],
+        [
+          212,
+          340
+        ],
+        [
+          214,
+          342
+        ],
+        [
+          216,
+          344
+        ],
+        [
+          218,
+          346
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          222,
+          350
+        ],
+        [
+          224,
+          352
+        ],
+        [
+          226,
+          354
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          230,
+          358
+        ],
+        [
+          232,
+          360
+        ],
+        [
+          234,
+          362
+        ],
+        [
+          236,
+          364
+        ],
+        [
+          238,
+          366
+        ],
+        [
+          240,
+          368
+        ],
+        [
+          242,
+          370
+        ],
+        [
+          244,
+          372
+        ],
+        [
+          246,
+          374
+        ],
+        [
+          248,
+          376
+        ],
+        [
+          250,
+          378
+        ],
+        [
+          252,
+          380
+        ],
+        [
+          254,
+          382
+        ],
+        [
+          256,
+          384
+        ],
+        [
+          258,
+          386
+        ],
+        [
+          260,
+          388
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]",
+          "copy1.state[2]",
+          "copy1.state[3]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]",
+          "copy2.state[2]",
+          "copy2.state[3]"
+        ]
+      ],
+      "activity_description": "Both floating-point controllers have advanced from their all-zero state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2013
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.034404821999942214,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.02 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000010",
+        "copy2_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          682
+        ],
+        [
+          1106
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "490af80247b16896fc6453fff56bd8cf2cfcca68deace4971b6ece40e1dba08f",
+      "monitor_artifact": "artifacts/single_adder_ws_miter/monitor.aig",
+      "witness_artifact": "artifacts/single_adder_ws_miter/nonvacuity.cex"
+    },
+    "single_multiplier_ws_miter": {
+      "status": "PASS",
+      "original_sha256": "3964ec2d54e3cc31689d47814e48ae2b7790477ffb07cc1671142403b2d0ebde",
+      "map_sha256": "c4198f2458ea38f86b1cd6dbb2cdfd035eaecbec805db90251b3d6366956b947",
+      "relation_sha256": "18dafa2cf84b4c1df1cb346db088fa40bf90ec40efe6328ef93eb9e51c476339",
+      "monitor_sha256": "2122e8fe36b30321db431b56c00f5c43c9f442c496ca0784257b7829581909f1",
+      "secret_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_literals": [
+        [
+          134,
+          262
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          138,
+          266
+        ],
+        [
+          140,
+          268
+        ],
+        [
+          142,
+          270
+        ],
+        [
+          144,
+          272
+        ],
+        [
+          146,
+          274
+        ],
+        [
+          148,
+          276
+        ],
+        [
+          150,
+          278
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          154,
+          282
+        ],
+        [
+          156,
+          284
+        ],
+        [
+          158,
+          286
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          164,
+          292
+        ],
+        [
+          166,
+          294
+        ],
+        [
+          168,
+          296
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          300
+        ],
+        [
+          174,
+          302
+        ],
+        [
+          176,
+          304
+        ],
+        [
+          178,
+          306
+        ],
+        [
+          180,
+          308
+        ],
+        [
+          182,
+          310
+        ],
+        [
+          184,
+          312
+        ],
+        [
+          186,
+          314
+        ],
+        [
+          188,
+          316
+        ],
+        [
+          190,
+          318
+        ],
+        [
+          192,
+          320
+        ],
+        [
+          194,
+          322
+        ],
+        [
+          196,
+          324
+        ],
+        [
+          198,
+          326
+        ],
+        [
+          200,
+          328
+        ],
+        [
+          202,
+          330
+        ],
+        [
+          204,
+          332
+        ],
+        [
+          206,
+          334
+        ],
+        [
+          208,
+          336
+        ],
+        [
+          210,
+          338
+        ],
+        [
+          212,
+          340
+        ],
+        [
+          214,
+          342
+        ],
+        [
+          216,
+          344
+        ],
+        [
+          218,
+          346
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          222,
+          350
+        ],
+        [
+          224,
+          352
+        ],
+        [
+          226,
+          354
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          230,
+          358
+        ],
+        [
+          232,
+          360
+        ],
+        [
+          234,
+          362
+        ],
+        [
+          236,
+          364
+        ],
+        [
+          238,
+          366
+        ],
+        [
+          240,
+          368
+        ],
+        [
+          242,
+          370
+        ],
+        [
+          244,
+          372
+        ],
+        [
+          246,
+          374
+        ],
+        [
+          248,
+          376
+        ],
+        [
+          250,
+          378
+        ],
+        [
+          252,
+          380
+        ],
+        [
+          254,
+          382
+        ],
+        [
+          256,
+          384
+        ],
+        [
+          258,
+          386
+        ],
+        [
+          260,
+          388
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]",
+          "copy1.state[2]",
+          "copy1.state[3]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]",
+          "copy2.state[2]",
+          "copy2.state[3]"
+        ]
+      ],
+      "activity_description": "Both floating-point controllers have advanced from their all-zero state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2061
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.045291076000012254,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.03 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000010",
+        "copy2_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          762
+        ],
+        [
+          1210
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "9d8ea2339c9b442984324e2fd27115e89d675797f3a038653d8c9bf7384b7e3c",
+      "monitor_artifact": "artifacts/single_multiplier_ws_miter/monitor.aig",
+      "witness_artifact": "artifacts/single_multiplier_ws_miter/nonvacuity.cex"
+    },
+    "single_divider_ws_miter": {
+      "status": "PASS",
+      "original_sha256": "44d6a8a853d24f412c72693489d5ef4c0ab1325ba0aeb2cfef24bb5c360e40f4",
+      "map_sha256": "fa7e9fca9787c8fd700573e1bfb75f538d312d5a28bb9fb95173600c4e03ae54",
+      "relation_sha256": "e9e5b37545cb80bd2bd94aaa42a94982e166b0cd4daab273b99e3f5872f00039",
+      "monitor_sha256": "50e2337810b0beddc2f0986bf2f47cd4fa9877aa1afc0dd57ec3d3a89af9ec02",
+      "secret_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_literals": [
+        [
+          134,
+          262
+        ],
+        [
+          136,
+          264
+        ],
+        [
+          138,
+          266
+        ],
+        [
+          140,
+          268
+        ],
+        [
+          142,
+          270
+        ],
+        [
+          144,
+          272
+        ],
+        [
+          146,
+          274
+        ],
+        [
+          148,
+          276
+        ],
+        [
+          150,
+          278
+        ],
+        [
+          152,
+          280
+        ],
+        [
+          154,
+          282
+        ],
+        [
+          156,
+          284
+        ],
+        [
+          158,
+          286
+        ],
+        [
+          160,
+          288
+        ],
+        [
+          162,
+          290
+        ],
+        [
+          164,
+          292
+        ],
+        [
+          166,
+          294
+        ],
+        [
+          168,
+          296
+        ],
+        [
+          170,
+          298
+        ],
+        [
+          172,
+          300
+        ],
+        [
+          174,
+          302
+        ],
+        [
+          176,
+          304
+        ],
+        [
+          178,
+          306
+        ],
+        [
+          180,
+          308
+        ],
+        [
+          182,
+          310
+        ],
+        [
+          184,
+          312
+        ],
+        [
+          186,
+          314
+        ],
+        [
+          188,
+          316
+        ],
+        [
+          190,
+          318
+        ],
+        [
+          192,
+          320
+        ],
+        [
+          194,
+          322
+        ],
+        [
+          196,
+          324
+        ],
+        [
+          198,
+          326
+        ],
+        [
+          200,
+          328
+        ],
+        [
+          202,
+          330
+        ],
+        [
+          204,
+          332
+        ],
+        [
+          206,
+          334
+        ],
+        [
+          208,
+          336
+        ],
+        [
+          210,
+          338
+        ],
+        [
+          212,
+          340
+        ],
+        [
+          214,
+          342
+        ],
+        [
+          216,
+          344
+        ],
+        [
+          218,
+          346
+        ],
+        [
+          220,
+          348
+        ],
+        [
+          222,
+          350
+        ],
+        [
+          224,
+          352
+        ],
+        [
+          226,
+          354
+        ],
+        [
+          228,
+          356
+        ],
+        [
+          230,
+          358
+        ],
+        [
+          232,
+          360
+        ],
+        [
+          234,
+          362
+        ],
+        [
+          236,
+          364
+        ],
+        [
+          238,
+          366
+        ],
+        [
+          240,
+          368
+        ],
+        [
+          242,
+          370
+        ],
+        [
+          244,
+          372
+        ],
+        [
+          246,
+          374
+        ],
+        [
+          248,
+          376
+        ],
+        [
+          250,
+          378
+        ],
+        [
+          252,
+          380
+        ],
+        [
+          254,
+          382
+        ],
+        [
+          256,
+          384
+        ],
+        [
+          258,
+          386
+        ],
+        [
+          260,
+          388
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]",
+          "copy1.state[2]",
+          "copy1.state[3]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]",
+          "copy2.state[2]",
+          "copy2.state[3]"
+        ]
+      ],
+      "activity_description": "Both floating-point controllers have advanced from their all-zero state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2709
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.0350406010001052,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.02 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000010",
+        "copy2_bits_lsb_first": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          1086
+        ],
+        [
+          1858
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "c36f5e746496466dbf69d9b089ce65b861fb786265ff63ee6f9696e339cd2893",
+      "monitor_artifact": "artifacts/single_divider_ws_miter/monitor.aig",
+      "witness_artifact": "artifacts/single_divider_ws_miter/nonvacuity.cex"
+    },
+    "cache_miter": {
+      "status": "PASS",
+      "original_sha256": "b2f34f2a2c847010436373f3552d3105ceb538d14b342a9a7d143a36a6431158",
+      "map_sha256": "c7dbfcc30620f625e8b9fa5ab14c0a897e1fd4639f24126d452cb71fd3401bfb",
+      "relation_sha256": "81a07ac5fe243eaa0db38c0fecfc6b2b7a3c0e17bd4e0f727d2b489c54ba8a49",
+      "monitor_sha256": "20303d2b36f403f95486ff8e0a0562c0da047ac6c81c0ea0728a810a90e67fe3",
+      "secret_ports": [
+        "i_p_addr_1",
+        "i_p_addr_2"
+      ],
+      "secret_pi_literals": [
+        [
+          264,
+          314
+        ],
+        [
+          266,
+          316
+        ],
+        [
+          268,
+          318
+        ],
+        [
+          270,
+          320
+        ],
+        [
+          272,
+          322
+        ],
+        [
+          274,
+          324
+        ],
+        [
+          276,
+          326
+        ],
+        [
+          278,
+          328
+        ],
+        [
+          280,
+          330
+        ],
+        [
+          282,
+          332
+        ],
+        [
+          284,
+          334
+        ],
+        [
+          286,
+          336
+        ],
+        [
+          288,
+          338
+        ],
+        [
+          290,
+          340
+        ],
+        [
+          292,
+          342
+        ],
+        [
+          294,
+          344
+        ],
+        [
+          296,
+          346
+        ],
+        [
+          298,
+          348
+        ],
+        [
+          300,
+          350
+        ],
+        [
+          302,
+          352
+        ],
+        [
+          304,
+          354
+        ],
+        [
+          306,
+          356
+        ],
+        [
+          308,
+          358
+        ],
+        [
+          310,
+          360
+        ],
+        [
+          312,
+          362
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]",
+          "copy1.state[2]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]",
+          "copy2.state[2]"
+        ]
+      ],
+      "activity_description": "Both cache controllers have advanced from their all-zero state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2079
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.03163492999999562,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "0010001010100000001011011",
+        "copy2_bits_lsb_first": "1101110101011111110100100"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          894
+        ],
+        [
+          1612
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "849ee3fd4f2bbf147d5a3823737267d12505d35a2e1d9356ed0373db8071b4e6",
+      "monitor_artifact": "artifacts/cache_miter/monitor.aig",
+      "witness_artifact": "artifacts/cache_miter/nonvacuity.cex"
+    },
+    "sodor5_miter_clean": {
+      "status": "PASS",
+      "original_sha256": "a5f1c7d658e52f7f845df8591b5796285723aa3c4bab268dc2e186a01128ef06",
+      "map_sha256": "38ed737d190d3b6f66f5d51eadfc014a8cd66503b5ece62381e2a55175b7e07c",
+      "relation_sha256": "2e095f2fc1b6fde9fc60d5d56136f2c702a9a1521d252c278645d81a2fa3dbce",
+      "monitor_sha256": "fb02710ef64c3eafb690cb866b1f921d8c88ef684b321d03eb74b60116398776",
+      "secret_ports": [
+        "secret_1",
+        "secret_2"
+      ],
+      "secret_pi_literals": [
+        [
+          138,
+          202
+        ],
+        [
+          140,
+          204
+        ],
+        [
+          142,
+          206
+        ],
+        [
+          144,
+          208
+        ],
+        [
+          146,
+          210
+        ],
+        [
+          148,
+          212
+        ],
+        [
+          150,
+          214
+        ],
+        [
+          152,
+          216
+        ],
+        [
+          154,
+          218
+        ],
+        [
+          156,
+          220
+        ],
+        [
+          158,
+          222
+        ],
+        [
+          160,
+          224
+        ],
+        [
+          162,
+          226
+        ],
+        [
+          164,
+          228
+        ],
+        [
+          166,
+          230
+        ],
+        [
+          168,
+          232
+        ],
+        [
+          170,
+          234
+        ],
+        [
+          172,
+          236
+        ],
+        [
+          174,
+          238
+        ],
+        [
+          176,
+          240
+        ],
+        [
+          178,
+          242
+        ],
+        [
+          180,
+          244
+        ],
+        [
+          182,
+          246
+        ],
+        [
+          184,
+          248
+        ],
+        [
+          186,
+          250
+        ],
+        [
+          188,
+          252
+        ],
+        [
+          190,
+          254
+        ],
+        [
+          192,
+          256
+        ],
+        [
+          194,
+          258
+        ],
+        [
+          196,
+          260
+        ],
+        [
+          198,
+          262
+        ],
+        [
+          200,
+          264
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.d.exe_reg_valid[0]"
+        ],
+        [
+          "copy2.d.exe_reg_valid[0]"
+        ]
+      ],
+      "activity_description": "Both Sodor execute stages hold a valid instruction",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        8287
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.07745336799996494,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.05 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "10000000000000000000000000000000",
+        "copy2_bits_lsb_first": "00000000000000000000000000000000"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          1568
+        ],
+        [
+          5570
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "75156d24083bf10b507b83696df6af0b10c95d0f71eb32784ab7a2ed5044c7ab",
+      "monitor_artifact": "artifacts/sodor5_miter_clean/monitor.aig",
+      "witness_artifact": "artifacts/sodor5_miter_clean/nonvacuity.cex"
+    },
+    "ct_mac_pipe_miter": {
+      "status": "PASS",
+      "original_sha256": "a49fcc94a039979abbc6aa369a0470c77def560e1113e3c2aeeb62a1ccca1749",
+      "map_sha256": "558df6bcfe54d626f96240f89d1fcda8d1e6a89f14187a51dbaecba79c31b519",
+      "relation_sha256": "4c14c65a5cd2ae1fd8be4ae5771b472df1baf2b40156ca5a565f31cc312f0d2f",
+      "monitor_sha256": "341c8ab01454b5b752543dfe2c076c04ce7a7b452831586ac42234cee3b533a8",
+      "secret_ports": [
+        "input_b_1",
+        "input_b_2"
+      ],
+      "secret_pi_literals": [
+        [
+          40,
+          72
+        ],
+        [
+          42,
+          74
+        ],
+        [
+          44,
+          76
+        ],
+        [
+          46,
+          78
+        ],
+        [
+          48,
+          80
+        ],
+        [
+          50,
+          82
+        ],
+        [
+          52,
+          84
+        ],
+        [
+          54,
+          86
+        ],
+        [
+          56,
+          88
+        ],
+        [
+          58,
+          90
+        ],
+        [
+          60,
+          92
+        ],
+        [
+          62,
+          94
+        ],
+        [
+          64,
+          96
+        ],
+        [
+          66,
+          98
+        ],
+        [
+          68,
+          100
+        ],
+        [
+          70,
+          102
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]",
+          "copy1.state[2]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]",
+          "copy2.state[2]"
+        ]
+      ],
+      "activity_description": "Both copies have left their all-zero controller state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        2693
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.03349206400002913,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.02 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "0000000000000010",
+        "copy2_bits_lsb_first": "0000000000000000"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          624
+        ],
+        [
+          426
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "20f4da94ae1beca9b8c26163759e7198ddbb8e29d06364d7d1b7adac7a927983",
+      "monitor_artifact": "artifacts/ct_mac_pipe_miter/monitor.aig",
+      "witness_artifact": "artifacts/ct_mac_pipe_miter/nonvacuity.cex"
+    },
+    "ct_gf_round_miter": {
+      "status": "PASS",
+      "original_sha256": "3f92a818aeb95d61fc7642cd6ae3359674b7315b1c926b5d6c0722945b8629c5",
+      "map_sha256": "71b9f9a9cf68040e41acd00c7114c8f5df6c45e30f30b7b300f8fbba0bb1d8fd",
+      "relation_sha256": "78e268079cf3f9da2f61f26e0e823c6dfff61a8af59b57cf4ab3b9d3afad6e36",
+      "monitor_sha256": "a6e9d4637fcb6a6720d340554f53238fd435ac327a82351c56d27ae6191ade82",
+      "secret_ports": [
+        "key_1",
+        "key_2"
+      ],
+      "secret_pi_literals": [
+        [
+          74,
+          138
+        ],
+        [
+          76,
+          140
+        ],
+        [
+          78,
+          142
+        ],
+        [
+          80,
+          144
+        ],
+        [
+          82,
+          146
+        ],
+        [
+          84,
+          148
+        ],
+        [
+          86,
+          150
+        ],
+        [
+          88,
+          152
+        ],
+        [
+          90,
+          154
+        ],
+        [
+          92,
+          156
+        ],
+        [
+          94,
+          158
+        ],
+        [
+          96,
+          160
+        ],
+        [
+          98,
+          162
+        ],
+        [
+          100,
+          164
+        ],
+        [
+          102,
+          166
+        ],
+        [
+          104,
+          168
+        ],
+        [
+          106,
+          170
+        ],
+        [
+          108,
+          172
+        ],
+        [
+          110,
+          174
+        ],
+        [
+          112,
+          176
+        ],
+        [
+          114,
+          178
+        ],
+        [
+          116,
+          180
+        ],
+        [
+          118,
+          182
+        ],
+        [
+          120,
+          184
+        ],
+        [
+          122,
+          186
+        ],
+        [
+          124,
+          188
+        ],
+        [
+          126,
+          190
+        ],
+        [
+          128,
+          192
+        ],
+        [
+          130,
+          194
+        ],
+        [
+          132,
+          196
+        ],
+        [
+          134,
+          198
+        ],
+        [
+          136,
+          200
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]"
+        ]
+      ],
+      "activity_description": "Both copies have left their all-zero controller state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        5061
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.02993935999995756,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "00000000000000000000000000000010",
+        "copy2_bits_lsb_first": "00000000000000000000000000000000"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          512
+        ],
+        [
+          202
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "af36254197f27d496a97be38c7786d89c93fe7beb02905e1bf5f704c18371760",
+      "monitor_artifact": "artifacts/ct_gf_round_miter/monitor.aig",
+      "witness_artifact": "artifacts/ct_gf_round_miter/nonvacuity.cex"
+    },
+    "ct_sqrt_iter_miter": {
+      "status": "PASS",
+      "original_sha256": "50472357b744fe307146f537b9bea6d75c2d14511cda12c0ddb5cad052a77e7e",
+      "map_sha256": "306dcfc975cdc508caf5c72eb0702abda5492721e8fda9b080ce060fb759e712",
+      "relation_sha256": "594256790b2fac871ebeaaed8b776fbfb2ff1f2a57a3a80fd9c02dcd4840da58",
+      "monitor_sha256": "bd9c97fb89d4fd7a832b4b1b6eb4d73e99aa917df710effc42a5934239969008",
+      "secret_ports": [
+        "x_1",
+        "x_2"
+      ],
+      "secret_pi_literals": [
+        [
+          10,
+          74
+        ],
+        [
+          12,
+          76
+        ],
+        [
+          14,
+          78
+        ],
+        [
+          16,
+          80
+        ],
+        [
+          18,
+          82
+        ],
+        [
+          20,
+          84
+        ],
+        [
+          22,
+          86
+        ],
+        [
+          24,
+          88
+        ],
+        [
+          26,
+          90
+        ],
+        [
+          28,
+          92
+        ],
+        [
+          30,
+          94
+        ],
+        [
+          32,
+          96
+        ],
+        [
+          34,
+          98
+        ],
+        [
+          36,
+          100
+        ],
+        [
+          38,
+          102
+        ],
+        [
+          40,
+          104
+        ],
+        [
+          42,
+          106
+        ],
+        [
+          44,
+          108
+        ],
+        [
+          46,
+          110
+        ],
+        [
+          48,
+          112
+        ],
+        [
+          50,
+          114
+        ],
+        [
+          52,
+          116
+        ],
+        [
+          54,
+          118
+        ],
+        [
+          56,
+          120
+        ],
+        [
+          58,
+          122
+        ],
+        [
+          60,
+          124
+        ],
+        [
+          62,
+          126
+        ],
+        [
+          64,
+          128
+        ],
+        [
+          66,
+          130
+        ],
+        [
+          68,
+          132
+        ],
+        [
+          70,
+          134
+        ],
+        [
+          72,
+          136
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.state[0]",
+          "copy1.state[1]"
+        ],
+        [
+          "copy2.state[0]",
+          "copy2.state[1]"
+        ]
+      ],
+      "activity_description": "Both copies have left their all-zero controller state",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        5015
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.029924675999950523,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 1. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 1,
+        "copy1_bits_lsb_first": "00000000000000000000000000000010",
+        "copy2_bits_lsb_first": "00000000000000000000000000000000"
+      },
+      "activity_frame": 1,
+      "active_latches": [
+        [
+          480
+        ],
+        [
+          138
+        ]
+      ],
+      "legal_prefix_frames": 2,
+      "witness_sha256": "b073abad3e8c709a51f01f91cabab6cbe0a40b35a6f3088e423362b70341fb60",
+      "monitor_artifact": "artifacts/ct_sqrt_iter_miter/monitor.aig",
+      "witness_artifact": "artifacts/ct_sqrt_iter_miter/nonvacuity.cex"
+    },
+    "dualrail_spad_miter": {
+      "status": "PASS",
+      "original_sha256": "5aca98769a3f3ec19d5febd4d0e3b7790424699b4266a11d99e55297bec98979",
+      "map_sha256": "3187f83721465cac9ec6fa03a8acc0bc60669557867d6f19f9600d845a84ef18",
+      "relation_sha256": "2594628e7d4f4e19b6604b016583bffb9314c5045cfa572601905c2b75f2a4c4",
+      "monitor_sha256": "3f44676b5f472f4ff4d8f697951b05fdf6f31600fd045457529e82731970277c",
+      "secret_ports": [
+        "addr_1",
+        "addr_2"
+      ],
+      "secret_pi_literals": [
+        [
+          76,
+          80
+        ],
+        [
+          78,
+          82
+        ]
+      ],
+      "activity_latches": [
+        [
+          "copy1.mem[0][16]",
+          "copy1.mem[1][16]",
+          "copy1.mem[2][16]",
+          "copy1.mem[3][16]"
+        ],
+        [
+          "copy2.mem[3][16]",
+          "copy2.mem[2][16]",
+          "copy2.mem[1][16]",
+          "copy2.mem[0][16]"
+        ]
+      ],
+      "activity_description": "Each scratchpad has a written valid entry",
+      "active_high_reset_ports": [
+        "reset"
+      ],
+      "folded_violation_latches": [
+        "assume_1_violate[0]"
+      ],
+      "folded_violation_next_literals": [
+        1003
+      ],
+      "aiger_constraint_literals": [],
+      "bmc_wall_s": 0.027512907999948766,
+      "abc_output": "ABC command line: \"read \"<temp>/monitor.aig\"; bmc3 -F 64 -T 60; write_cex -a -t \"<temp>/witness.cex\"\".\n\nOutput 0 of miter \"<temp>/monitor\" was asserted in frame 2. Time =     0.01 sec",
+      "secret_divergence": {
+        "frame": 2,
+        "copy1_bits_lsb_first": "11",
+        "copy2_bits_lsb_first": "00"
+      },
+      "activity_frame": 2,
+      "active_latches": [
+        [
+          270
+        ],
+        [
+          192
+        ]
+      ],
+      "legal_prefix_frames": 3,
+      "witness_sha256": "8880500808b0396881fc9f8d060b9a6df4947696cd0cf7812d80bd1553788019",
+      "monitor_artifact": "artifacts/dualrail_spad_miter/monitor.aig",
+      "witness_artifact": "artifacts/dualrail_spad_miter/nonvacuity.cex"
+    }
+  }
+}

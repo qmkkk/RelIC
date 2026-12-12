@@ -11,12 +11,12 @@ from pathlib import Path
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument(
     "--exp", type=Path,
-    default=os.getenv("SYMLIFT_ABC_EXP", os.getenv("ABC_EXP_DIR", "/home/k/work/FormalSecIC3_build/abc_exp")),
+    default=os.getenv("SYMLIFT_ABC_EXP", os.getenv("ABC_EXP_DIR", Path(__file__).resolve().parents[1] / "sources/abc_exp")),
     help="frozen ABC source tree (default override: SYMLIFT_ABC_EXP)",
 )
 parser.add_argument(
     "--dev", type=Path,
-    default=os.getenv("SYMLIFT_ABC_DEV", os.getenv("ABC_DEV_DIR", "/home/k/work/FormalSecIC3_build/abc_dev")),
+    default=os.getenv("SYMLIFT_ABC_DEV", os.getenv("ABC_DEV_DIR", Path(__file__).resolve().parents[1] / "sources/abc_dev")),
     help="development ABC source tree (default override: SYMLIFT_ABC_DEV)",
 )
 args = parser.parse_args()
@@ -86,6 +86,7 @@ replace_once(
     int iLiveReg;            // s_live observer latch id (or -1 if not present)
     int nNzPredicates;
     int nNcomplPredicates;
+    unsigned long long rescueEpoch;
     int nOrbitAdded;
     int nLiftTries;
     int nLiftSucc;
@@ -747,39 +748,6 @@ static int Pdr_ManSatVarLookup(Pdr_Man_t *p, int k, Aig_Obj_t *pObj)
     return Vec_IntEntry(vMap, k);
 }
 
-static int Pdr_ManEvalObjFromSat_rec(Pdr_Man_t *p, int k, sat_solver *pSat, Aig_Obj_t *pObj)
-{
-    int iVar, val0, val1, val;
-    if (Aig_ObjIsConst1(pObj))
-        return 1;
-    if (Aig_ObjIsTravIdCurrent(p->pAig, pObj))
-        return pObj->fMarkA;
-    Aig_ObjSetTravIdCurrent(p->pAig, pObj);
-    iVar = Pdr_ManSatVarLookup(p, k, pObj);
-    if ((p->pPars->fMonoCnf ? (iVar >= 0) : (iVar > 0)) && iVar < sat_solver_nvars(pSat))
-    {
-        val = sat_solver_var_value(pSat, iVar);
-        pObj->fMarkA = (unsigned)(val & 1);
-        return pObj->fMarkA;
-    }
-    if (Aig_ObjIsCi(pObj))
-    {
-        pObj->fMarkA = 0;
-        return 0;
-    }
-    if (Aig_ObjIsCo(pObj))
-    {
-        val0 = Pdr_ManEvalObjFromSat_rec(p, k, pSat, Aig_ObjFanin0(pObj)) ^ Aig_ObjFaninC0(pObj);
-        pObj->fMarkA = (unsigned)(val0 & 1);
-        return pObj->fMarkA;
-    }
-    val0 = Pdr_ManEvalObjFromSat_rec(p, k, pSat, Aig_ObjFanin0(pObj)) ^ Aig_ObjFaninC0(pObj);
-    val1 = Pdr_ManEvalObjFromSat_rec(p, k, pSat, Aig_ObjFanin1(pObj)) ^ Aig_ObjFaninC1(pObj);
-    val = val0 & val1;
-    pObj->fMarkA = (unsigned)(val & 1);
-    return pObj->fMarkA;
-}
-
 int Pdr_ManEvalLiFromSat(Pdr_Man_t *p, int k, int regId)
 {
     sat_solver *pSat = Pdr_ManSolver(p, k);
@@ -791,8 +759,7 @@ int Pdr_ManEvalLiFromSat(Pdr_Man_t *p, int k, int regId)
         return 1 ^ fCompl;
     if ((p->pPars->fMonoCnf ? (iVar >= 0) : (iVar > 0)) && iVar < sat_solver_nvars(pSat))
         return (sat_solver_var_value(pSat, iVar) & 1) ^ fCompl;
-    Aig_ManIncrementTravId(p->pAig);
-    return Pdr_ManEvalObjFromSat_rec(p, k, pSat, pDriver) ^ fCompl;
+    return -1; // unencoded driver, no model value
 }
 
 // Safe SAT literal materializer for any internal AIG node (cut-root OR non-cut-root!)
@@ -905,6 +872,10 @@ void Pdr_ManEnsureAcccForCube(Pdr_Man_t *p, int k, Pdr_Set_t *pCube)
                 sat_solver_addclause(pSat, tBuf, tBuf + 3);
                 tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = dLit;
                 sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = Abc_LitNot(dLit);
+                sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = Abc_LitNot(dLit);
+                sat_solver_addclause(pSat, tBuf, tBuf + 3);
                 clBuf[nCl++] = dLit;
             }
             clBuf[nCl++] = Abc_Var2Lit(vLi, 1);
@@ -948,6 +919,10 @@ void Pdr_ManEnsureAcccForCube(Pdr_Man_t *p, int k, Pdr_Set_t *pCube)
                     tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = dLit;
                     sat_solver_addclause(pSat, tBuf, tBuf + 3);
                     tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = dLit;
+                    sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                    tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = Abc_LitNot(dLit);
+                    sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                    tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = Abc_LitNot(dLit);
                     sat_solver_addclause(pSat, tBuf, tBuf + 3);
                     clBuf[nCl++] = dLit;
                 }
@@ -1011,6 +986,10 @@ void Pdr_ManEnsureAcccForCube(Pdr_Man_t *p, int k, Pdr_Set_t *pCube)
                                 sat_solver_addclause(pSat, tBuf, tBuf + 3);
                                 tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = dLit;
                                 sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                                tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = Abc_LitNot(dLit);
+                                sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                                tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = Abc_LitNot(dLit);
+                                sat_solver_addclause(pSat, tBuf, tBuf + 3);
                                 clBuf[nBase++] = dLit;
                             }
                             clBuf[nBase] = Abc_Var2Lit(vLi1, 1); clBuf[nBase + 1] = Abc_Var2Lit(vLi2, 0);
@@ -1051,6 +1030,10 @@ void Pdr_ManEnsureAcccForCube(Pdr_Man_t *p, int k, Pdr_Set_t *pCube)
                             tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = dLit;
                             sat_solver_addclause(pSat, tBuf, tBuf + 3);
                             tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = dLit;
+                            sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                            tBuf[0] = Abc_Var2Lit(vA, 0); tBuf[1] = Abc_Var2Lit(vB, 0); tBuf[2] = Abc_LitNot(dLit);
+                            sat_solver_addclause(pSat, tBuf, tBuf + 3);
+                            tBuf[0] = Abc_Var2Lit(vA, 1); tBuf[1] = Abc_Var2Lit(vB, 1); tBuf[2] = Abc_LitNot(dLit);
                             sat_solver_addclause(pSat, tBuf, tBuf + 3);
                             clBuf[nBase++] = dLit;
                         }
@@ -1257,6 +1240,7 @@ static void Pdr_ManAddSoundLemmaAt(Pdr_Man_t *p, int kStart, Pdr_Set_t *pLemma)
         Vec_IntAddToEntry(p->vPrio, reg, 1 << p->nPrioShift);
     }
     Vec_VecPush(p->vClauses, kF, pLemma); // consumes ref
+    p->rescueEpoch++;
     p->nCubes++;
     for (i = 1; i <= kF; i++)
         Pdr_ManSolverAddClause(p, i, pLemma);
@@ -1429,6 +1413,7 @@ static int Pdr_ManWitnessPredicateLift(Pdr_Man_t *p, int k, Pdr_Set_t *pCubeMin,
     {
         Pdr_Set_t *pCand;
         Pdr_Set_t *pCtlPred = NULL;
+        unsigned long long beforeCtl = p->rescueEpoch;
         int wantCtl = (p->pPars->fCtlLift && k >= 1 && p->nCtlDepth < SYMLIFT_MAX_CTL_DEPTH
                        && ctlTriesMask < SYMLIFT_MAX_CTL_TRIES_MASK
                        && ctlTriesTotal < SYMLIFT_MAX_CTL_TRIES_TOTAL);
@@ -1518,11 +1503,19 @@ static int Pdr_ManWitnessPredicateLift(Pdr_Man_t *p, int k, Pdr_Set_t *pCubeMin,
                         pCand->Lits[i] = savedLit;
                 }
             }
+            if (Pdr_SetIsInit(pCand, -1) ||
+                Pdr_ManCheckCube(p, k, pCand, NULL, confLim, 0, 1) != 1)
+            {
+                Pdr_SetDeref(pCand);
+                if (p->timeToStop && Abc_Clock() > p->timeToStop) return -1;
+                return 0;
+            }
             *ppOutCube = pCand;
             return 1;
         }
 
-        // Exact Theorem 2 witness evaluation BEFORE any recursive solver call
+        // Witness-guided ordering only. Never count a missing driver as a bit.
+        int missingDriver = 0;
         uint64_t D = 0;
         for (g = 0; g < nGroups; g++)
         {
@@ -1533,9 +1526,11 @@ static int Pdr_ManWitnessPredicateLift(Pdr_Man_t *p, int k, Pdr_Set_t *pCubeMin,
                 int glit = groupLits[g][m];
                 int val = Pdr_ManEvalLiFromSat(p, k, Abc_Lit2Var(glit));
                 int want = !Abc_LitIsCompl(glit);
+                if (val < 0) { missingDriver = 1; break; }
                 if (val != want) { groupHolds = 0; break; }
             }
             if (!groupHolds) D |= (1ULL << g);
+            if (missingDriver) { D = 0; break; }
         }
 
         // Theorem 3: Co-Inductive CTL-Guided Recursive Predicate Lifting
@@ -1580,6 +1575,7 @@ static int Pdr_ManWitnessPredicateLift(Pdr_Man_t *p, int k, Pdr_Set_t *pCubeMin,
         Pdr_SetDeref(pCand);
 
     witness_drop:
+        if (beforeCtl != p->rescueEpoch) continue;
         if (D == 0)
         {
             uint64_t lsb = mask & (~mask + 1ULL);
@@ -1961,10 +1957,11 @@ static void Pdr_ManWordGfpOneContext(Pdr_Man_t *p, int kCheck, int kFrame, int *
                 else if (pCtci != NULL)
                     Pdr_SetDeref(pCtci);
             }
+            unsigned long long beforeCtci = p->rescueEpoch;
             int rescued = 0;
             for (int ci = 0; ci < nCtci; ci++)
             {
-                if (!rescued && ctciBudget > 0)
+                if (!rescued && beforeCtci == p->rescueEpoch && ctciBudget > 0)
                 {
                     ctciBudget--;
                     if (Pdr_ManTryBlockCtci(p, kCheck, pCtciList[ci]))
@@ -1972,7 +1969,7 @@ static void Pdr_ManWordGfpOneContext(Pdr_Man_t *p, int kCheck, int kFrame, int *
                 }
                 Pdr_SetDeref(pCtciList[ci]);
             }
-            if (rescued)
+            if (rescued || beforeCtci != p->rescueEpoch)
                 continue; // Re-test EXACT same active set S with strengthened F_{kCheck}!
         }
 

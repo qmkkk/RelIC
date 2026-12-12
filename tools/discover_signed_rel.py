@@ -39,7 +39,7 @@ def sample_valid_traces(aig, sticky, n_traces=64, n_cycles=64, seed=42):
     """Use Z3 CLI on ONLY the tiny combinational cone of viol_lit to sample valid PI assignments,
     then run 64-way bit-parallel simulation of original.aig!"""
     import subprocess, shutil
-    z3_bin = shutil.which("z3") or "/home/k/tools/oss-cad-suite-20261112/oss-cad-suite/bin/z3"
+    z3_bin = shutil.which("z3")
     rng = random.Random(seed)
     I, L = aig["I"], aig["L"]
     ands = aig["ands"]
@@ -83,55 +83,59 @@ def sample_valid_traces(aig, sticky, n_traces=64, n_cycles=64, seed=42):
         for vl in viol_lits:
             smt.append(f"(assert (not {slit(vl)}))")
 
-        # Launch persistent z3 -in to generate 128 diverse valid PI vectors via random XOR/phase hints
-        proc = subprocess.Popen([z3_bin, "-in"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        proc.stdin.write("\n".join(smt) + "\n")
-        proc.stdin.flush()
-
-        for _ in range(n_traces * 2):
-            # Randomly fix half the PIs; if unsat, fall back to fixing 1/4, or use soft random walk
-            perm = list(vp_list); rng.shuffle(perm)
-            # Pick a random subset of size 1..len//2 (since e.g. addr_1 == ~addr_2 has len/2 free bits!)
-            # Greedy binary-check: assert one random bit at a time? Too many roundtrips?
-            # Fast trick: assert half the variables with random values; if unsat, assert 1/3, etc.,
-            # OR simply assert a random subset of disjoint PIs! Even faster: batch with check-sat-assuming!
-            # Actually for 50 PIs, a single random half-cube of 20 vars might collide with p1 = ~p2;
-            # Instead, push one-by-one in persistent z3 (50 vars * 128 = 6400 trivial calls = 0.08s!).
-            # Even faster: just pick 16 random PIs? Wait: 6400 trivial calls on 50 vars in z3 -in is ~0.05s!
-            # Better yet: use z3's `(set-option :smt.random_seed ...)` + `(check-sat)` with random blocking clauses!
-            seed_i = rng.randint(1, 1000000)
-            # Add 1 random bit constraint on a random PI to diversify every sample!
-            rp = rng.choice(vp_list)
-            rv = "true" if rng.randint(0, 1) else "false"
-            # Better: try fixing 10 random PIs with check-sat-assuming? No, just fix 1..12 random non-conflicting!
-            # Actually: randomize ALL bits by adding (push) and trying 25 random bits one by one only for 32 samples,
-            # or simply check-sat-assuming with random phase!
-            proc.stdin.write(f"(set-option :smt.random_seed {seed_i})\n(push)\n")
-            # Try fixing 12 random PIs (if unsat, drop half)
-            chosen_k = rng.sample(vp_list, min(len(vp_list), 8))
-            assumps = [f"(assert (= p{p} {'true' if rng.randint(0,1) else 'false'}))" for p in chosen_k]
-            proc.stdin.write("\n".join(assumps) + "\n(check-sat)\n")
+        if not z3_bin:
+            raise RuntimeError("Z3 is required for input-constrained discovery")
+        proc = subprocess.Popen([z3_bin, "-T:60", "-in"], stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            proc.stdin.write("\n".join(smt) + "\n")
             proc.stdin.flush()
-            ans = proc.stdout.readline().strip()
-            if ans != "sat":
-                proc.stdin.write("(pop)\n(push)\n(check-sat)\n")
+
+            for _ in range(n_traces * 2):
+                perm = list(vp_list); rng.shuffle(perm)
+                seed_i = rng.randint(1, 1000000)
+                rp = rng.choice(vp_list)
+                rv = "true" if rng.randint(0, 1) else "false"
+                proc.stdin.write(f"(set-option :smt.random_seed {seed_i})\n(push)\n")
+                chosen_k = rng.sample(vp_list, min(len(vp_list), 8))
+                assumps = [f"(assert (= p{p} {'true' if rng.randint(0,1) else 'false'}))" for p in chosen_k]
+                proc.stdin.write("\n".join(assumps) + "\n(check-sat)\n")
                 proc.stdin.flush()
                 ans = proc.stdout.readline().strip()
-            if ans == "sat":
-                proc.stdin.write("(get-value (" + " ".join(f"p{p}" for p in vp_list) + "))\n")
-                proc.stdin.flush()
-                lines = []
-                while True:
-                    ln = proc.stdout.readline()
-                    lines.append(ln)
-                    if ln.strip().endswith("))"):
-                        break
-                txt = " ".join(lines)
-                import re
-                vec = {int(m.group(1)): (m.group(2) == "true") for m in re.finditer(r"\(p(\d+)\s+(true|false)\)", txt)}
-                pi_pool.append(vec)
-            proc.stdin.write("(pop)\n")
-        proc.stdin.write("(exit)\n"); proc.stdin.flush(); proc.wait(timeout=5)
+                if ans == "unsat":
+                    proc.stdin.write("(pop)\n(push)\n(check-sat)\n")
+                    proc.stdin.flush()
+                    ans = proc.stdout.readline().strip()
+                if ans != "sat":
+                    raise RuntimeError(f"No admissible stimulus from Z3: {ans!r}")
+                if ans == "sat":
+                    proc.stdin.write("(get-value (" + " ".join(f"p{p}" for p in vp_list) + "))\n")
+                    proc.stdin.flush()
+                    lines = []
+                    while True:
+                        ln = proc.stdout.readline()
+                        if not ln or ln.lstrip().startswith("(error"):
+                            raise RuntimeError(f"Incomplete Z3 response: {ln!r}")
+                        lines.append(ln)
+                        if ln.strip().endswith("))"):
+                            break
+                    txt = " ".join(lines)
+                    import re
+                    vec = {int(m.group(1)): (m.group(2) == "true") for m in re.finditer(r"\(p(\d+)\s+(true|false)\)", txt)}
+                    if set(vec) != set(vp_list):
+                        raise RuntimeError("Incomplete Z3 input assignment")
+                    pi_pool.append(vec)
+                proc.stdin.write("(pop)\n")
+            proc.stdin.write("(exit)\n")
+            proc.stdin.flush()
+            if proc.wait(timeout=5):
+                raise RuntimeError("Z3 exited with a nonzero status")
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+            proc.wait()
+            proc.stdin.close()
+            proc.stdout.close()
 
     # Bit-parallel 64-trace simulation
     MASK = (1 << n_traces) - 1

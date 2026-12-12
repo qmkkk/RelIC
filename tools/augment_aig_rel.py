@@ -432,8 +432,11 @@ def augment_aig(
         try:
             from discover_signed_rel import discover_signed_relations
             disc = discover_signed_relations(aig_in, rel_in)
-        except Exception:
-            disc = []
+        except Exception as exc:
+            raise RuntimeError(
+                f"Signed observer discovery failed for {aig_in}. Check discover_signed_rel.py "
+                "and Z3 on PATH. Retry without --discover-signed only for an explicit ablation."
+            ) from exc
         # Keep only non-trivial cross-word OR mixed-field discoveries (standard same-word full EQ/COMPL
         # is already covered by default observers!)
         for b1, b2, eq_bits, nc_bits in disc:

@@ -2,6 +2,19 @@
 
 RelIC checks whether two executions of a synchronous circuit can differ in observable timing. It extends ABC-PDR with passive observers, paired induction and guarded word relations. The independent checker tests the reconstructed invariant against the augmented circuit after checking its correspondence with the original.
 
+## Current implementation
+
+The main branch encodes each comparison as an exact XOR, keeps unassigned values unknown and rechecks affected queries after frame strengthening and generalization. Explicit signed discovery stops on failed sampling. The non-vacuity checker distinguishes a timeout message from an echoed solver command. These changes were tested separately from the timing comparison.
+
+For this branch, start in the repository root, verify the sources and run the small checks. Then follow the build commands below starting at `BUILD_JOBS`. Use a clean build directory per version.
+
+```bash
+sha256sum -c source.sha256
+python3 tests/test_accc_soundness.py
+python3 tests/test_discovery_errors.py
+python3 tests/test_finite_checks.py
+```
+
 ## Reproduce the timed implementation
 
 The tag `relic-eval-v2` identifies the solver patch, observer generator, model checks and configurations used for the timing comparison. To reproduce it, use a fresh checkout in a Linux directory without spaces. Do not mix model caches between revisions.

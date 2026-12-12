@@ -475,6 +475,15 @@ def replay(model, frames, design, cover, signals, pairs, folded):
             "joint_observation_frame": events["observe"]}
 
 
+_TIME_LIMIT = re.compile(r"\b(?:time\s+limit|time(?:d\s*)?out|time\s+out)\b", re.I)
+
+
+def bmc_limit(output):
+    """Look for runtime diagnostics only, ignoring command echoes."""
+    return any(_TIME_LIMIT.search(line) and "ABC command line" not in line
+               for line in output.splitlines())
+
+
 def check_cover(model, design, cover, signals, pairs, folded, abc, frames, timeout, artifact_dir):
     monitor, stages = make_monitor(model, design, cover, signals, pairs, folded)
     result = {"status": "NO_WITNESS_WITHIN_BOUND", "stages": stages,
@@ -502,7 +511,7 @@ def check_cover(model, design, cover, signals, pairs, folded, abc, frames, timeo
             result.update(status="PASS", witness_sha256=hashlib.sha256(witness.read_bytes()).hexdigest())
             if artifact_dir:
                 (artifact_dir / "nonvacuity.cex").write_bytes(witness.read_bytes())
-        elif "time limit" in process.stdout.lower():
+        elif bmc_limit(result["abc_output"]):
             result["status"] = "TIMEOUT"
     return result
 

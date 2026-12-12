@@ -1,65 +1,62 @@
-# RelIC: Relational IC3 with Independent Checks for Hardware Timing Noninterference
+# RelIC
 
-Official open-source artifact for:
-> **RelIC: Relational IC3 with Independent Checks for Hardware Timing Noninterference**  
-> Tianyu He, Yunhao Ma, and Xizhi Sun*
+RelIC checks whether two executions of a synchronous circuit can differ in observable timing. It extends ABC-PDR with passive observers, paired induction and guarded word relations. The independent checker tests the reconstructed invariant against the augmented circuit after checking its correspondence with the original.
 
-RelIC (Relational-Congruent IC3) extends Berkeley ABC-PDR with passive zero-fanout relational observers, cofactor-split Mux-ACCC transition congruence, orbit-strengthened relative induction with witness-pruned monotone lattice lifting, and guarded word-level greatest fixed-point (Word-GFP) loop cuts for verifying cycle-accurate hardware timing noninterference on two-copy AIGER miters.
+## Reproduce the timed implementation
 
-## Repository Layout
-
-- `setup.sh`, `versions.env`, `build_benchmarks.sh`: Build pinned Yosys 0.52, unmodified reference ABC (`ref_abc`), SecIC3 baselines (`abc_exp`, `rIC3_exp`), RelIC (`abc_dev`), and upstream DATE 2026 benchmarks.
-- `tools/augment_aig_rel.py`, `tools/discover_signed_rel.py`: Pure-AIGER trace-guided relational observer synthesis (zero RTL rewrites; zero-fanout isolation).
-- `tools/patch_abc_dev.py`: Source patch implementing RelIC (`-s -O -W -K -A -U`) on ABC-PDR.
-- `tools/verify_invariant.py`, `tools/certify_compositional.py`, `tools/certify_fpmul_w520_btor.py`, `certify_all.py`: Independent reference-ABC (`inv_check` / `read_cex`) invariant verification, witness replay, and standalone RTL-level word-congruence check for `FP_MUL w520`.
-- `benchmarks/custom_suite/`: Eight custom SystemVerilog two-copy security miters (four constant-time safe designs: `ct_sqrt_iter`, `ct_mac_pipe`, `ct_gf_round`, `dualrail_spad`; four deliberately leaky negative controls: `leaky_mac`, `leaky_sqrt`, `leaky_spad`, `leaky_gcd`).
-- `run_matrix.py`, `run_ric3_matrix.py`, `summarize.py`, `configs.json`, `benchmarks.tsv`: Same-host reproducible matrix runners and summary scripts.
-- `results_archive/`: Archived 3600 s same-host evaluation logs, reference-ABC certification receipts, 102 per-frame PDR trajectories (`frame_traces.json`), exact 10/10 AIGER headers (`aiger_sizes.json`), and leave-one-out / Rocket follow-up certification logs.
-- `tools/relic_schematic.py`, `tools/generate_relic_figures.py`: Publication figure generation scripts (PDF/PNG/SVG with automated overlap/clipping audit).
-
-## Build and Smoke Test
-
-Use Ubuntu 22.04 or 24.04 on x86-64 with Python 3.10+. Clone into a path without spaces. `setup.sh` installs build dependencies via APT and builds the pinned Yosys and ABC revisions in `versions.env` (pass `--no-apt` if dependencies are already installed).
+The tag `relic-eval-v2` identifies the solver patch, observer generator, model checks and configurations used for the timing comparison. To reproduce it, use a fresh checkout in a Linux directory without spaces. Do not mix model caches between revisions.
 
 ```bash
+git clone --branch relic-eval-v2 --depth 1 https://github.com/qmkkk/RelIC.git relic-eval
+cd relic-eval
+sha256sum -c evaluation.sha256
+python3 tests/test_accc_soundness.py
 BUILD_JOBS=8 bash setup.sh
 bash build_benchmarks.sh gcd_miter
+python3 tools/verify_model_binding.py --batch aig_cache --report binding.json
 python3 run_matrix.py --benchmarks gcd_miter --configs ABC-PDR,SymLift_Full \
     --jobs 1 --timeout 60 --memory-mib 4096 --out results/smoke
-python3 certify_all.py --results results/smoke/results.jsonl --timeout 60
+python3 certify_all.py --results results/smoke/results.jsonl --timeout 900
 python3 summarize.py --results results/smoke/results.jsonl
 ```
 
-The configuration key `SymLift_Full` is retained for command-line compatibility and invokes the full RelIC configuration (`-s -O -W -K -A -U`).
+Use Python 3.10 or later and a Linux x86-64 host. The setup script uses APT unless invoked with `--no-apt`. It builds Yosys, reference ABC, the SecIC3 ABC implementation and RelIC from the revisions in [versions.env](versions.env). It also fetches the SecIC3 benchmarks. The Rust baseline runner needs a separately built rIC3 binary. The preset does not install it.
 
-## Independent Verification & Boundaries
+The smoke test uses a short limit. For the evaluation, use 3,600 seconds per solver process with the default seed. Run RelIC and baseline groups separately. Use 4,800 MiB per process for the seven smaller published designs and the controls, and 18,000 MiB for Sodor, Enclave and Rocket. Use at most 12, 8 and 3 concurrent RelIC processes for the small designs, controls and large designs respectively. Preprocessing, independent proof checks and witness replay are timed separately. Local wall times depend on host and load.
 
-Solver outcomes and independent checks are always recorded separately:
-- `certify_all.py` / `tools/verify_invariant.py` validates candidate invariants with unmodified reference ABC (`inv_check`) on the folded augmented model and replays counterexamples via `read_cex`.
-- Across our archived 3600 s evaluation, reference ABC directly accepts **13/14** safe candidates (9/10 DATE 2026 author benchmarks including the 9,701-latch Rocket miter, plus 4/4 custom safe benchmarks), and **36/36** negative-control witnesses replay at their designated output and cycle on their recorded solver inputs.
-- For `FP_MUL`, `tools/certify_fpmul_w520_btor.py` verifies RTL-level product congruence for `w520`; mapped-netlist cofactor equivalence on the synthesized AIGER remains an explicit open boundary.
+## Configuration map
 
+Each row adds the named operation to the preceding row. All six use the same extended input for a given design.
 
-## Soundness Regression Suite & Executable Verifiers
+| Stage | Key in configurations | Operation |
+|---|---|---|
+| A0 | `SymLift_Sym` | Copy symmetry |
+| A1 | `SymLift_OSRI` | Paired induction hypothesis |
+| A2 | `SymLift_CP` | Lifting |
+| A3 | `SymLift_CTL` | Predecessor blocking for failed lifts |
+| A4 | `SymLift_ACCC` | Structural congruence for full cones and multiplexer branches |
+| A5 | `SymLift_Full` | Joint word induction and bounded predecessor blocking |
 
-To guard against spurious congruence rules and confirm end-to-end model correspondence:
+[configs.json](configs.json) lists the exact flags. The eight custom two-copy controls are in [benchmarks/custom_suite](benchmarks/custom_suite). Keep the generated map, relation and AIG files together in the directory named for the design.
+
+## Check an exported proof
+
+The reference check and witness replay use `certify_all.py`. For a separate SAT check of a RelIC proof, install [python-sat](https://pypi.org/project/python-sat/) with CaDiCaL 1.9.5 support in an isolated Python environment. The checker uses ABC only to recover the latch names for the PLA columns. It compares the original and augmented models, parses the AIGER graph and checks initiation, safety and consecution. An inconclusive SAT query does not count as a proof.
 
 ```bash
-# 1. Run ACCC & Mux-ACCC soundness regression suite (6 static + 5 dynamic checks,
-#    including the 2-bit swapped-PI counterexample r1'=(p & ~q), r2'=(q & ~p))
-python3 tests/test_accc_soundness.py
-
-# 2. Verify bit-for-bit original <-> augmented AIGER binding (zero observer fanout,
-#    identical original cones/PIs/POs/constraints, and all-zero initialization)
-python3 tools/verify_model_binding.py --help
-
-# 3. Verify non-vacuity on safe AIGER miters via bounded model checking (unequal secrets
-#    with active copies satisfying folded assumptions)
-python3 tools/check_nonvacuity.py --help
+python3 -m pip install python-sat==1.9.dev16
+pla=$(find results/smoke/runs/gcd_miter/SymLift_Full -name invariant.pla -print -quit)
+test -s "$pla" && python3 tools/check_proof.py --model aig_cache/gcd_miter --pla "$pla"
 ```
 
-Archived workstation verification reports (`16/16` model-binding PASS, `12/12` non-vacuity PASS, `48` unconfounded `A3`--`A5` trials with `30/30` `inv_check` PASS and `12/12` original-miter `read_cex` PASS) are in `results_archive/local_soundness_reverify/`.
+The JSON record distinguishes the exported clauses (R), their mirrors (M), observer semantics (E) and full closure (J). Only a completed check with `J_valid` true certifies the reconstructed proof. For a counterexample, replay the projected input trace on the original circuit.
+
+## Scope
+
+The timed A5 configuration solved nine of the ten SecIC3 designs within one hour. Floating-point multiplication timed out. A separate arithmetic argument is outside the timed comparison. The timed search uses a partial comparison encoding and may reuse partial assignments after frame changes. Check its results independently.
+
+The existing `results_archive/` and figure generator describe earlier experiments. Do not use those logs as the timing results for this tag. The source checksums in `evaluation.sha256` cover the solver patch, experiment and verification scripts and configuration. They do not attest to compiler output or identical timings.
 
 ## License
 
-RelIC contributions are released under the MIT license ([LICENSE](LICENSE)). The ABC portions retain their original license notice in [LICENSE-ABC.txt](LICENSE-ABC.txt). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream sources.
+RelIC contributions use the [MIT license](LICENSE). ABC code retains its [original notice](LICENSE-ABC.txt). See [third-party notices](THIRD_PARTY_NOTICES.md) for the dependencies.

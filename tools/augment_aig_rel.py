@@ -256,6 +256,74 @@ def pi_symmetry(aig, relation: Path) -> dict[int, int]:
             if unique.get(partner) == index and (index != partner or index not in private)}
 
 
+# The server's write_aiger -map flow omits PI symbols and # pi annotations.
+# These are the paired ports and the complete shared-port lists of its tops.
+# Never infer fixedness from the absence of a partner or a naming convention.
+_FP = ("input_b_1", "input_b_2", "clock reset input_a input_a_stb input_b_stb output_z_ack")
+_MAC = ("input_b_1", "input_b_2", "clock reset start input_a")
+_SQRT = ("x_1", "x_2", "clock reset start input_en")
+_SPAD = ("addr_1", "addr_2", "clock reset write_en write_dirty write_valid write_offset read_tag write_tag")
+_GCD = ("B_in_1", "B_in_2", "clock reset gcd_start A_in")
+CAMPAIGN_INPUTS = {
+    "multiplier_miter": ("in_b_1", "in_b_2", "in_a in_clk in_in_valid"),
+    "rsa_modexp_miter": ("exponent1", "exponent2", "base clk modulo reset"),
+    "gcd_miter": _GCD,
+    "single_adder_ws_miter": _FP,
+    "single_multiplier_ws_miter": _FP,
+    "single_divider_ws_miter": _FP,
+    "ct_mac_pipe_miter": _MAC,
+    "ct_sqrt_iter_miter": _SQRT,
+    "dualrail_spad_miter": _SPAD,
+    "ct_gf_round_miter": ("key_1", "key_2", "clock reset start mode data"),
+    "leaky_mac_miter": _MAC,
+    "leaky_sqrt_miter": _SQRT,
+    "leaky_spad_miter": _SPAD,
+    "leaky_gcd_miter": _GCD,
+    "cache_miter": ("i_p_addr_1", "i_p_addr_2", "clock reset i_m_readdata i_m_readdata_valid "
+                    "i_m_waitrequest i_p_byte_en i_p_read i_p_write i_p_writedata"),
+    "sodor5_miter_clean": ("secret_1", "secret_2", "clock reset dmem_req_resp_data dmem_resp_valid "
+                           "imem_req_resp_data imem_resp_valid"),
+    "SE_leakymul_miter": ("in_io_in_op2_1", "in_io_in_op2_2", "in_clk in_reset in_io_in_op1 "
+                          "in_io_in_cond in_io_in_inst in_io_in_valid in_io_out_ready"),
+    "rocket_clean": ("secret_1", "secret_2", "clock reset io_imem_resp_valid io_imem_resp_bits_btb_taken "
+                     "io_imem_resp_bits_btb_bridx io_imem_resp_bits_btb_entry io_imem_resp_bits_btb_bht_history "
+                     "io_imem_resp_bits_pc io_imem_resp_bits_data io_imem_resp_bits_xcpt_pf_inst "
+                     "io_imem_resp_bits_xcpt_ae_inst io_imem_resp_bits_replay io_dmem_req_ready io_dmem_s2_nack "
+                     "io_dmem_resp_valid io_dmem_resp_bits_tag io_dmem_resp_bits_size io_dmem_resp_bits_data "
+                     "io_dmem_resp_bits_replay io_dmem_resp_bits_has_data io_dmem_resp_bits_data_word_bypass "
+                     "io_dmem_replay_next io_dmem_s2_xcpt_ma_ld io_dmem_s2_xcpt_ma_st io_dmem_s2_xcpt_pf_ld "
+                     "io_dmem_s2_xcpt_pf_st io_dmem_s2_xcpt_ae_ld io_dmem_s2_xcpt_ae_st io_dmem_ordered "
+                     "io_dmem_perf_release io_dmem_perf_grant io_fpu_fcsr_flags_valid io_fpu_fcsr_flags_bits "
+                     "io_fpu_store_data io_fpu_toint_data io_fpu_fcsr_rdy io_fpu_nack_mem io_fpu_illegal_rm "
+                     "io_fpu_dec_wen io_fpu_dec_ren1 io_fpu_dec_ren2 io_fpu_dec_ren3 io_fpu_sboard_set "
+                     "io_fpu_sboard_clr io_fpu_sboard_clra"),
+}
+
+
+def campaign_pi_symmetry(aig_in, count):
+    layout = CAMPAIGN_INPUTS.get(aig_in.parent.name)
+    path = aig_in.with_suffix(".map")
+    if not layout or aig_in.name != "original.aig" or not path.is_file():
+        return {}
+    left, right, shared = layout
+    ports = {}
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.startswith("input "):
+                _, index, bit, name = line.split()
+                if int(bit) in ports.setdefault(name, {}):
+                    raise ValueError(f"Duplicate input bit in {path}: {line}")
+                ports[name][int(bit)] = int(index)
+    if (set(ports) != {left, right, *shared.split()} or ports[left].keys() != ports[right].keys()
+            or sorted(i for word in ports.values() for i in word.values()) != list(range(count))):
+        raise ValueError(f"Unexpected campaign PI layout in {path}")
+    result = {i: i for name in shared.split() for i in ports[name].values()}
+    for bit, i in ports[left].items():
+        j = ports[right][bit]
+        result[i], result[j] = j, i
+    return result
+
+
 def canonical_transition_cones(aig, sym_map, fixed_pis):
     """Intern both AIGs in one exact structural key space, under identity and sigma."""
     n_inputs, n_latches = aig["I"], aig["L"]
@@ -298,8 +366,17 @@ def augment_aig(
     aig = parse_aig(aig_in)
     I, L, A = aig["I"], aig["L"], aig["A"]
     rows = parse_relation(rel_in, L)
+    sigma = [r[1] for r in rows]
+    if any(r[0] != i or not 0 <= j < L or sigma[j] != i
+           for i, (r, j) in enumerate(zip(rows, sigma))):
+        raise ValueError("Expected a total involution on original latch IDs")
     sym_pi = pi_symmetry(aig, rel_in)
     fixed_pis = {pi for pi, partner in sym_pi.items() if pi == partner}
+    # Supply the observer check with the campaign permutation without
+    # expanding ACCC's fixed-PI proof hypotheses or masking conflicts.
+    if not sym_pi and not aig["sym_lines"] and not any(
+            line.split()[:2] == ["#", "pi"] for line in rel_in.read_text(encoding="utf-8").splitlines()):
+        sym_pi = campaign_pi_symmetry(aig_in, I)
 
     # Group latches into RTL words by base name (stripping trailing [bit])
     words: Dict[str, List[Tuple[int, int, int, str, str]]] = {}
@@ -324,7 +401,11 @@ def augment_aig(
         items.sort(key=lambda x: x[0])
         flops = [x[1] for x in items]
         syms = [x[2] for x in items]
-        sbase, _ = split_word_bit(items[0][4])
+        # A word name is only a label. Its entire member set must map onto
+        # the destination word, even for unary NZ and partial discoveries.
+        sbase, _ = split_word_bit(rows[syms[0]][4])
+        if set(syms) != {item[1] for item in words[sbase]}:
+            continue
         word_flops[base] = flops
         word_sym_base[base] = sbase
 
@@ -344,8 +425,7 @@ def augment_aig(
 
     # Optional Theorem 5: Domain-Agnostic Valid-Trace Signed & Cross-Word Discovery
     # Discovers cross-index pairings (e.g. mem[0] <-> mem[1]) and mixed-field splits (EQ + COMPL)
-    discovered_eq_specs = []   # list of (key, mirror_key, name, sym_name, pairs)
-    discovered_nc_specs = []   # list of (key, mirror_key, name, sym_name, pairs)
+    discoveries = {"neq": [], "ncompl": []}
     overridden_bases = set()
 
     if discover_signed and L <= 2000:
@@ -356,8 +436,6 @@ def augment_aig(
             disc = []
         # Keep only non-trivial cross-word OR mixed-field discoveries (standard same-word full EQ/COMPL
         # is already covered by default observers!)
-        seen_eq_keys = set()
-        seen_nc_keys = set()
         for b1, b2, eq_bits, nc_bits in disc:
             if b1 not in word_flops or b2 not in word_flops:
                 continue
@@ -373,30 +451,18 @@ def augment_aig(
                 continue
             overridden_bases.update([b1, sb1, b2, sb2])
             f1s, f2s = word_flops[b1], word_flops[b2]
-            # Under sigma: b1 <-> sb1, b2 <-> sb2, so unordered pair {b1, b2} maps to {sb1, sb2}
-            sf1s, sf2s = word_flops[sb2], word_flops[sb1]
-            # Add BOTH {b1, b2} and its sigma-mirror {sb2, sb1} (if distinct!)
-            for (u1, u2, fa, fb, mu1, mu2) in [
-                (b1, b2, f1s, f2s, sb2, sb1),
-                (sb2, sb1, sf1s, sf2s, b1, b2),
-            ]:
-                ekey = (u1, u2, tuple(eq_bits))
-                m_ekey = (mu1, mu2, tuple(eq_bits))
-                if len(eq_bits) >= 2 and ekey not in seen_eq_keys and (u2, u1, tuple(eq_bits)) not in seen_eq_keys:
-                    seen_eq_keys.add(ekey)
-                    pairs = [(fa[bi], fb[bi]) for bi in eq_bits]
-                    discovered_eq_specs.append((ekey, m_ekey, f"__symlift_xneq__{u1}__{u2}[0]", f"__symlift_xneq__{mu1}__{mu2}[0]", pairs))
-                nkey = (u1, u2, tuple(nc_bits))
-                m_nkey = (mu1, mu2, tuple(nc_bits))
-                if len(nc_bits) >= 2 and nkey not in seen_nc_keys and (u2, u1, tuple(nc_bits)) not in seen_nc_keys:
-                    seen_nc_keys.add(nkey)
-                    pairs = [(fa[bi], fb[bi]) for bi in nc_bits]
-                    discovered_nc_specs.append((nkey, m_nkey, f"__symlift_xnc__{u1}__{u2}[0]", f"__symlift_xnc__{mu1}__{mu2}[0]", pairs))
+            for kind, tag, bits in (("neq", "xneq", eq_bits), ("ncompl", "xnc", nc_bits)):
+                if len(bits) < 2:
+                    continue
+                pairs = [(f1s[i], f2s[i]) for i in bits]
+                name = f"__symlift_{tag}__{b1}__{b2}[0]"
+                other = f"__symlift_{tag}__{sb2}__{sb1}[0]"
+                discoveries[kind].append((name, other, pairs))
 
     # Plan observer latches (indices L .. L + K - 1)
     obs_specs = []  # list of dicts: {kind, name, sym_name, bits, ...}
     live_idx = -1
-    if enable_ncompl and (sym_word_pairs or discovered_nc_specs):
+    if enable_ncompl and (sym_word_pairs or discoveries["ncompl"]):
         live_idx = L + len(obs_specs)
         obs_specs.append({
             "kind": "live",
@@ -411,6 +477,38 @@ def augment_aig(
     nz_map = [-1] * L
     ncompl_map = [-1] * L
     ncompl_partner = [r[1] for r in rows]
+
+    def pair_set(pairs):
+        # XOR and XNOR are symmetric, and their OR reduction is order independent.
+        return frozenset((min(a, b), max(a, b)) for a, b in pairs)
+
+    def mirror_pairs(pairs):
+        return [(sigma[a], sigma[b]) for a, b in pairs]
+
+    def allocate_discoveries(kind, mapping, partners):
+        names = set()
+        for name, other, pairs in discoveries[kind]:
+            # Keep the reduction order. Only the IDs, never the word positions,
+            # determine the second member of the orbit.
+            mirror = mirror_pairs(pairs)
+            same = pair_set(pairs) == pair_set(mirror)
+            orbit = [(name, pairs)] if same else [(name, pairs), (other, mirror)]
+            members = [i for _, group in orbit for pair in group for i in pair]
+            # The relation has one partner slot per bit and operator.
+            # Skip the entire orbit if either direction cannot be represented.
+            if (len(set(members)) != len(members) or any(mapping[i] >= 0 for i in members)
+                    or (not same and name == other) or {name, other} & names):
+                continue
+            for label, group in orbit:
+                names.add(label)
+                q = L + len(obs_specs)
+                target = q if same else q + (1 if label == name else -1)
+                obs_specs.append(dict(kind=kind, latch=q, name=label, sym=target,
+                                      sym_name=label if same else other if label == name else name,
+                                      pairs=group, is_standard=False))
+                for a, b in group:
+                    mapping[a] = mapping[b] = q
+                    partners[a], partners[b] = b, a
 
     # 1a. Standard same-word NEQ observers (skipping words overridden by cross/mixed discovery)
     if enable_neq:
@@ -431,44 +529,7 @@ def augment_aig(
                 neq_map[f1] = q; neq_partner[f1] = f2
                 neq_map[f2] = q; neq_partner[f2] = f1
 
-        # 1b. Discovered cross-word / mixed-field NEQ observers (atomic sigma-mirror allocation!)
-        eq_key_to_q = {}
-        eq_by_key = {ekey: (m_ekey, nm, snm, pairs) for ekey, m_ekey, nm, snm, pairs in discovered_eq_specs}
-        done_ekeys = set()
-        for ekey, m_ekey, nm, snm, pairs in discovered_eq_specs:
-            if ekey in done_ekeys:
-                continue
-            mk_rev = (m_ekey[1], m_ekey[0], m_ekey[2])
-            mirror_k = m_ekey if m_ekey in eq_by_key else (mk_rev if mk_rev in eq_by_key else None)
-            if mirror_k == ekey:
-                # Self-symmetric pair (e.g. mixed-field on same-name word)
-                if any(neq_map[f1] >= 0 or neq_map[f2] >= 0 for f1, f2 in pairs):
-                    continue
-                q = L + len(obs_specs)
-                eq_key_to_q[ekey] = q
-                obs_specs.append({"kind": "neq", "latch": q, "name": nm, "sym_name": snm, "sym": q, "pairs": pairs, "is_standard": False})
-                for f1, f2 in pairs:
-                    neq_map[f1] = q; neq_partner[f1] = f2
-                    neq_map[f2] = q; neq_partner[f2] = f1
-                done_ekeys.add(ekey)
-            elif mirror_k is not None and mirror_k not in done_ekeys:
-                _, m_nm, m_snm, m_pairs = eq_by_key[mirror_k]
-                # Atomic check: BOTH orbits must be conflict-free and disjoint!
-                used_a = {x for p in pairs for x in p}
-                used_b = {x for p in m_pairs for x in p}
-                if (used_a & used_b) or any(neq_map[x] >= 0 for x in used_a | used_b):
-                    continue
-                q1 = L + len(obs_specs)
-                q2 = q1 + 1
-                obs_specs.append({"kind": "neq", "latch": q1, "name": nm, "sym_name": m_nm, "sym": q2, "pairs": pairs, "is_standard": False})
-                obs_specs.append({"kind": "neq", "latch": q2, "name": m_nm, "sym_name": nm, "sym": q1, "pairs": m_pairs, "is_standard": False})
-                for f1, f2 in pairs:
-                    neq_map[f1] = q1; neq_partner[f1] = f2
-                    neq_map[f2] = q1; neq_partner[f2] = f1
-                for f1, f2 in m_pairs:
-                    neq_map[f1] = q2; neq_partner[f1] = f2
-                    neq_map[f2] = q2; neq_partner[f2] = f1
-                done_ekeys.add(ekey); done_ekeys.add(mirror_k)
+        allocate_discoveries("neq", neq_map, neq_partner)
 
     # 2a. Standard same-word NCOMPL observers (width >= 2 only, skipping overridden bases)
     if enable_ncompl:
@@ -489,52 +550,17 @@ def augment_aig(
                 ncompl_map[f1] = q; ncompl_partner[f1] = f2
                 ncompl_map[f2] = q; ncompl_partner[f2] = f1
 
-        # 2b. Discovered cross-word / mixed-field NCOMPL observers (atomic sigma-mirror allocation!)
-        nc_by_key = {nkey: (m_nkey, nm, snm, pairs) for nkey, m_nkey, nm, snm, pairs in discovered_nc_specs}
-        done_nkeys = set()
-        for nkey, m_nkey, nm, snm, pairs in discovered_nc_specs:
-            if nkey in done_nkeys:
-                continue
-            mk_rev = (m_nkey[1], m_nkey[0], m_nkey[2])
-            mirror_k = m_nkey if m_nkey in nc_by_key else (mk_rev if mk_rev in nc_by_key else None)
-            if mirror_k == nkey:
-                if any(ncompl_map[f1] >= 0 or ncompl_map[f2] >= 0 for f1, f2 in pairs):
-                    continue
-                q = L + len(obs_specs)
-                obs_specs.append({"kind": "ncompl", "latch": q, "name": nm, "sym_name": snm, "sym": q, "pairs": pairs, "is_standard": False})
-                for f1, f2 in pairs:
-                    ncompl_map[f1] = q; ncompl_partner[f1] = f2
-                    ncompl_map[f2] = q; ncompl_partner[f2] = f1
-                done_nkeys.add(nkey)
-            elif mirror_k is not None and mirror_k not in done_nkeys:
-                _, m_nm, m_snm, m_pairs = nc_by_key[mirror_k]
-                used_a = {x for p in pairs for x in p}
-                used_b = {x for p in m_pairs for x in p}
-                if (used_a & used_b) or any(ncompl_map[x] >= 0 for x in used_a | used_b):
-                    continue
-                q1 = L + len(obs_specs)
-                q2 = q1 + 1
-                obs_specs.append({"kind": "ncompl", "latch": q1, "name": nm, "sym_name": m_nm, "sym": q2, "pairs": pairs, "is_standard": False})
-                obs_specs.append({"kind": "ncompl", "latch": q2, "name": m_nm, "sym_name": nm, "sym": q1, "pairs": m_pairs, "is_standard": False})
-                for f1, f2 in pairs:
-                    ncompl_map[f1] = q1; ncompl_partner[f1] = f2
-                    ncompl_map[f2] = q1; ncompl_partner[f2] = f1
-                for f1, f2 in m_pairs:
-                    ncompl_map[f1] = q2; ncompl_partner[f1] = f2
-                    ncompl_map[f2] = q2; ncompl_partner[f2] = f1
-                done_nkeys.add(nkey); done_nkeys.add(mirror_k)
+        allocate_discoveries("ncompl", ncompl_map, ncompl_partner)
 
     # 3. NZ observers (preserve symmetry: sym(v_nz(w)) = v_nz(sym(w)))
-    nz_latch_by_base: Dict[str, int] = {}
+    nz_by_members = {}
     if enable_nz:
         for base, sbase, flops in nz_words:
             q = L + len(obs_specs)
-            nz_latch_by_base[base] = q
+            nz_by_members[frozenset(flops)] = q
             obs_specs.append({
                 "kind": "nz",
                 "latch": q,
-                "base": base,
-                "sbase": sbase,
                 "name": f"__symlift_nz__{base}[0]",
                 "sym_name": f"__symlift_nz__{sbase}[0]",
                 "sym": q,  # patched below once all nz_words are registered
@@ -544,7 +570,20 @@ def augment_aig(
                 nz_map[f] = q
         for spec in obs_specs:
             if spec["kind"] == "nz":
-                spec["sym"] = nz_latch_by_base.get(spec["sbase"], spec["latch"])
+                image = [sigma[f] for f in spec["flops"]]
+                spec["sym"] = nz_by_members[frozenset(image)]
+                if spec["latch"] < spec["sym"]:
+                    obs_specs[spec["sym"] - L]["flops"] = image
+
+    # Validate the complete plan, including standard and self-mirrored observers,
+    # before emitting either the graph or its partner columns.
+    for spec in obs_specs:
+        mate = obs_specs[spec["sym"] - L]
+        if mate["sym"] != spec["latch"] or mate["kind"] != spec["kind"]:
+            raise ValueError(f"Invalid observer involution for {spec['name']}")
+        if spec["kind"] in ("neq", "ncompl"):
+            if pair_set(mirror_pairs(spec["pairs"])) != pair_set(mate["pairs"]):
+                raise ValueError(f"Incorrect observer member pairs for {spec['name']}")
 
     K = len(obs_specs)
     old_and_start_lit = 2 * (I + L + 1)

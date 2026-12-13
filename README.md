@@ -4,38 +4,34 @@ RelIC checks whether two executions of a synchronous circuit can differ in obser
 
 ## Current implementation
 
-The main branch encodes each comparison as an exact XOR, keeps unassigned values unknown and rechecks affected queries after frame strengthening and generalization. Explicit signed discovery stops on failed sampling. The non-vacuity checker distinguishes a timeout message from an echoed solver command. These changes were tested separately from the timing comparison.
+RelIC uses an exact XOR for each explicit comparison, preserves unknown values and repeats a query after relevant frame clauses are installed. The solver, observer generator and verifier used in the matched timing study are pinned at [16a7e759231fc95edb4c65654538d256e058ddee](https://github.com/qmkkk/RelIC/tree/16a7e759231fc95edb4c65654538d256e058ddee). The repository also provides the two compatibility patches for the SecIC3 rIC3 baseline.
 
-For this branch, start in the repository root, verify the sources and run the small checks. Then follow the build commands below starting at `BUILD_JOBS`. Use a clean build directory per version.
+On a Linux x86-64 host, check the inputs and build the solvers in a directory without spaces. The setup script uses APT unless invoked with `--no-apt`.
 
 ```bash
 sha256sum -c source.sha256
 python3 tests/test_accc_soundness.py
 python3 tests/test_discovery_errors.py
 python3 tests/test_finite_checks.py
-```
-
-## Reproduce the timed implementation
-
-The tag `relic-eval-v2` identifies the solver patch, observer generator, model checks and configurations used for the timing comparison. To reproduce it, use a fresh checkout in a Linux directory without spaces. Do not mix model caches between revisions.
-
-```bash
-git clone --branch relic-eval-v2 --depth 1 https://github.com/qmkkk/RelIC.git relic-eval
-cd relic-eval
-sha256sum -c evaluation.sha256
-python3 tests/test_accc_soundness.py
 BUILD_JOBS=8 bash setup.sh
 bash build_benchmarks.sh gcd_miter
 python3 tools/verify_model_binding.py --batch aig_cache --report binding.json
-python3 run_matrix.py --benchmarks gcd_miter --configs ABC-PDR,SymLift_Full \
-    --jobs 1 --timeout 60 --memory-mib 4096 --out results/smoke
+python3 run_matrix.py --benchmarks gcd_miter --configs Sym+Maximal,SymLift_Full \
+    --jobs 1 --timeout 60 --memory-mib 4800 --out results/smoke
 python3 certify_all.py --results results/smoke/results.jsonl --timeout 900
-python3 summarize.py --results results/smoke/results.jsonl
 ```
 
-Use Python 3.10 or later and a Linux x86-64 host. The setup script uses APT unless invoked with `--no-apt`. It builds Yosys, reference ABC, the SecIC3 ABC implementation and RelIC from the revisions in [versions.env](versions.env). It also fetches the SecIC3 benchmarks. The Rust baseline runner needs a separately built rIC3 binary. The preset does not install it.
+[The baseline build notes](reproduction/rIC3/README.md) give the Rust toolchain and patches. To run its eight configurations on an example:
 
-The smoke test uses a short limit. For the evaluation, use 3,600 seconds per solver process with the default seed. Run RelIC and baseline groups separately. Use 4,800 MiB per process for the seven smaller published designs and the controls, and 18,000 MiB for Sodor, Enclave and Rocket. Use at most 12, 8 and 3 concurrent RelIC processes for the small designs, controls and large designs respectively. Preprocessing, independent proof checks and witness replay are timed separately. Local wall times depend on host and load.
+```bash
+bash reproduction/build_ric3.sh
+python3 run_ric3_matrix.py --cache aig_cache --ric3 tools/rIC3_compat \
+    --benchmarks gcd_miter --jobs 1 --timeout 60 --memory-mib 4800 --out results/ric3-smoke
+```
+
+The two scripts above provide smoke tests. The matched study uses fixed profiles `Sym+Maximal`, `rIC3-Sym+Maximal` and `SymLift_Full` on ten published designs at 3,600 seconds each. A separate sweep uses all profiles at 1,800 seconds each. Address-space limits are 18,000 MiB for Sodor, Enclave and Rocket and 4,800 MiB elsewhere. Use the default seeds, pin each run to one CPU and preserve each original model, selected variant, relation file and solver command. Times depend on the host.
+
+The tag [relic-eval-v2](https://github.com/qmkkk/RelIC/tree/relic-eval-v2) preserves an earlier implementation and scripts. Use a clean build and model cache for each source revision.
 
 ## Configuration map
 
@@ -66,9 +62,7 @@ The JSON record distinguishes the exported clauses (R), their mirrors (M), obser
 
 ## Scope
 
-The timed A5 configuration solved nine of the ten SecIC3 designs within one hour. Floating-point multiplication timed out. A separate arithmetic argument is outside the timed comparison. The timed search uses a partial comparison encoding and may reuse partial assignments after frame changes. Check its results independently.
-
-The existing `results_archive/` and figure generator describe earlier experiments. Do not use those logs as the timing results for this tag. The source checksums in `evaluation.sha256` cover the solver patch, experiment and verification scripts and configuration. They do not attest to compiler output or identical timings.
+Timing claims depend on the selected input contract, observation and resource budget. The existing `results_archive/` documents earlier evaluations. The independent checker validates each safety candidate against its bound graph.
 
 ## License
 

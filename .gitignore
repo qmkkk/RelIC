@@ -3,6 +3,7 @@
 /tools/ref_abc
 /tools/abc_exp
 /tools/abc_dev
+/tools/rIC3_compat
 /aig_cache/
 /results/
 /build-info.txt

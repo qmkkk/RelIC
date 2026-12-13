@@ -1,0 +1,26 @@
+--- a/src/ic3/mod.rs
++++ b/src/ic3/mod.rs
+@@ -225,6 +225,11 @@
+             }
+         }
+ 
++        // A failed or empty predicate replacement must retain the MIC
++        // proved by the caller. Otherwise generalize() installs no lemma.
++        if result.is_empty() {
++            result.push(cube.clone());
++        }
+         result
+     }
+ 
+@@ -392,6 +397,11 @@
+         }
+ 
+ 
++        // A failed or empty predicate replacement must retain the MIC
++        // proved by the caller. Otherwise generalize() installs no lemma.
++        if result.is_empty() {
++            result.push(cube.clone());
++        }
+         result
+     }
+ 

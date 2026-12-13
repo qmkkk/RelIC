@@ -1,0 +1,39 @@
+--- a/src/transys/simp.rs
++++ b/src/transys/simp.rs
+@@ -52,17 +52,26 @@
+             }
+         }
+ 
+-        // retain the predicates of marked latches
++        // var2name uses IDs from the front-end until FrTs finishes. Each
++        // rearrange() changes the live IDs, and rst maps them back to that
++        // front-end domain. Translate both directions before marking a
++        // predicate. A removed latch must never become an unrelated live ID.
+         let relation = RelationData::get_relation_data();
+-        for v in self.latch.iter() {
+-             if !mark.contains(v) {
+-                    continue;
+-                }
+-            if let Some(predicate) = relation.get_equiv_predicate_new((*v).0 as usize) {
+-                let predicate_var = Var::new(predicate);
+-                if !mark.contains(&predicate_var) {
+-                    mark.insert(predicate_var);
+-                    queue.push(predicate_var);
++        let mut live_latches = VarVMap::new();
++        for &v in self.latch.iter() {
++            let original = *rst.get(&v).expect("live latch missing from restoration map");
++            assert!(live_latches.insert(original, v).is_none(), "duplicate latch origin");
++        }
++        for &v in self.latch.iter() {
++            if !mark.contains(&v) {
++                continue;
++            }
++            let frontend = rst[v];
++            if let Some(id) = relation.get_equiv_predicate_new(frontend.0 as usize) {
++                if let Some(&predicate_var) = live_latches.get(&Var::new(id)) {
++                    if mark.insert(predicate_var) {
++                        queue.push(predicate_var);
++                    }
+                 }
+             }
+         }
